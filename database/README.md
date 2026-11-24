@@ -32,8 +32,10 @@ Migration tooling is wired to `database/migrations`. The initial migration creat
 npm run db:migrate
 ```
 
-The Week 1 sales-validation adapter currently expects `medicines(id, name, selling_price, is_active)`.
-This is a provisional field mapping for synthetic testing only; confirm it with the medicine/batch
-owner before treating the endpoint as integrated. It does not write stock or create a sale.
-Inventory-linked sales migrations must follow the agreed `medicines`/`batches` schema and must not
-duplicate or pre-empt the medicine/batch owner's migration.
+The Week 1 sales-validation adapter currently assumes
+`medicines(id, selling_price, is_active)`; it does not read a medicine name. This is a provisional
+field mapping for synthetic testing only. The initial migration does not create `medicines` or
+`batches`, so the adapter is not yet integrated with the development database. Confirm the schema
+with the medicine/batch owner before treating the endpoint as integrated. It does not write stock or
+create a sale. Inventory-linked sales migrations must follow the agreed `medicines`/`batches` schema
+and must not duplicate or pre-empt the medicine/batch owner's migration.
