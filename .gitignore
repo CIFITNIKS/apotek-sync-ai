@@ -1,0 +1,24 @@
+/agent/faishal/
+
+# Node.js workspaces
+node_modules/
+dist/
+coverage/
+.vite/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# Editor and OS files
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+
+# Python
+__pycache__/
+.pytest_cache/
+.venv/
+venv/
