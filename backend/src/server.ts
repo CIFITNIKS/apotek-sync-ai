@@ -2,18 +2,27 @@ import { Pool } from "pg";
 import { createApp } from "./app.js";
 import { createPgAuthRepository } from "./auth/repository.js";
 import { loadConfig } from "./config/env.js";
-import { createPgSalesValidationRepository } from "./sales/repository.js";
+import { createPgInventoryRepository } from "./inventory/repository.js";
+import { createPgSalesRepository } from "./sales/repository.js";
 
 const config = loadConfig();
-const pool = new Pool({ connectionString: config.databaseUrl });
+const pool = new Pool({
+  connectionString: config.databaseUrl,
+  max: 10,
+  idleTimeoutMillis: 30_000,
+  connectionTimeoutMillis: 5_000,
+  query_timeout: 20_000,
+  statement_timeout: 15_000,
+});
 const app = createApp({
   authRepository: createPgAuthRepository(pool),
   checkDatabase: async () => {
     await pool.query("SELECT 1");
   },
   frontendOrigin: config.frontendOrigin,
+  inventoryRepository: createPgInventoryRepository(pool),
   jwtSecret: config.jwtSecret,
-  salesValidationRepository: createPgSalesValidationRepository(pool),
+  salesRepository: createPgSalesRepository(pool),
 });
 
 const server = app.listen(config.port, () => {

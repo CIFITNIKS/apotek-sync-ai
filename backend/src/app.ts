@@ -5,8 +5,10 @@ import { createAuthRouter } from "./auth/routes.js";
 import { AuthService } from "./auth/service.js";
 import type { AuthRepository } from "./auth/types.js";
 import { apiErrorHandler } from "./errors/api-error-handler.js";
-import { createSalesValidationRouter } from "./sales/routes.js";
-import type { SalesValidationRepository } from "./sales/types.js";
+import { createInventoryRouter } from "./inventory/routes.js";
+import type { InventoryRepository } from "./inventory/types.js";
+import { createSalesRouter } from "./sales/routes.js";
+import type { SalesRepository } from "./sales/types.js";
 
 const apiPrefix = "/api/v1";
 
@@ -14,16 +16,18 @@ export interface AppDependencies {
   authRepository: AuthRepository;
   checkDatabase: () => Promise<void>;
   frontendOrigin: string;
+  inventoryRepository: InventoryRepository;
   jwtSecret: string;
-  salesValidationRepository: SalesValidationRepository;
+  salesRepository: SalesRepository;
 }
 
 export function createApp({
   authRepository,
   checkDatabase,
   frontendOrigin,
+  inventoryRepository,
   jwtSecret,
-  salesValidationRepository,
+  salesRepository,
 }: AppDependencies): Express {
   const app = express();
   const authService = new AuthService(authRepository, jwtSecret);
@@ -33,10 +37,8 @@ export function createApp({
   app.use(cors({ origin: frontendOrigin }));
   app.use(express.json({ limit: "100kb" }));
   app.use(`${apiPrefix}/auth`, createAuthRouter(authService));
-  app.use(
-    `${apiPrefix}/sales`,
-    createSalesValidationRouter(authService, salesValidationRepository),
-  );
+  app.use(`${apiPrefix}/sales`, createSalesRouter(authService, salesRepository));
+  app.use(apiPrefix, createInventoryRouter(authService, inventoryRepository));
 
   app.get(`${apiPrefix}/health`, (_request, response) => {
     response.status(200).json({ status: "ok" });

@@ -2,15 +2,67 @@ import request from "supertest";
 import { describe, expect, it, vi } from "vitest";
 import { createApp } from "./app.js";
 import type { AuthRepository } from "./auth/types.js";
-import type { SalesValidationRepository } from "./sales/types.js";
+import type { InventoryRepository } from "./inventory/types.js";
+import type { SalesRepository } from "./sales/types.js";
 
 const authRepository: AuthRepository = {
   findById: vi.fn(async () => null),
   findByUsername: vi.fn(async () => null),
   recordFailedLogin: vi.fn(async () => undefined),
 };
-const salesValidationRepository: SalesValidationRepository = {
+const salesRepository: SalesRepository = {
   findMedicines: vi.fn(async () => []),
+  createSale: vi.fn(async () => ({
+    id: "00000000-0000-4000-8000-000000000301",
+    invoiceNo: "00000000-0000-4000-8000-000000000301",
+    status: "selesai",
+    total: 0,
+    isSynthetic: false,
+    items: [],
+  })),
+  listSales: vi.fn(async ({ page, limit }) => ({ items: [], page, limit, total: 0 })),
+  getSalesSummary: vi.fn(async ({ from, to }) => ({
+    from,
+    to,
+    currency: "IDR" as const,
+    transactionCount: 0,
+    unitsSold: 0,
+    dataSource: "empty" as const,
+    revenue: 0,
+    cogs: 0,
+    grossProfit: 0,
+    grossMargin: null,
+  })),
+  findSaleById: vi.fn(async () => null),
+  listStockMovements: vi.fn(async ({ page, limit }) => ({ items: [], page, limit, total: 0 })),
+};
+const inventoryRepository: InventoryRepository = {
+  listCategories: vi.fn(async () => []),
+  createCategory: vi.fn(async (name) => ({ id: "category-id", name })),
+  updateCategory: vi.fn(async () => null),
+  listSuppliers: vi.fn(async () => []),
+  createSupplier: vi.fn(async (name) => ({ id: "supplier-id", name, isActive: true })),
+  updateSupplier: vi.fn(async () => null),
+  listMedicines: vi.fn(async ({ page, limit }) => ({ items: [], page, limit, total: 0 })),
+  listStock: vi.fn(async ({ page, limit }) => ({ items: [], page, limit, total: 0 })),
+  createMedicine: vi.fn(async (input) => ({
+    id: "medicine-id",
+    categoryId: input.categoryId,
+    categoryName: "Kategori",
+    name: input.name,
+    unit: input.unit,
+    sellingPrice: input.sellingPrice,
+    isActive: true,
+    isSynthetic: input.isSynthetic,
+  })),
+  updateMedicine: vi.fn(async () => null),
+  listPriceHistory: vi.fn(async (_id, page, limit) => ({ items: [], page, limit, total: 0 })),
+  createGoodsReceipt: vi.fn(async (input) => ({
+    id: "receipt-id",
+    invoiceNo: input.invoiceNo,
+    items: [],
+  })),
+  listExpiringBatches: vi.fn(async () => []),
 };
 
 function createTestApp(checkDatabase: () => Promise<void>) {
@@ -18,8 +70,9 @@ function createTestApp(checkDatabase: () => Promise<void>) {
     authRepository,
     checkDatabase,
     frontendOrigin: "http://localhost:5173",
+    inventoryRepository,
     jwtSecret: "0123456789abcdef0123456789abcdef",
-    salesValidationRepository,
+    salesRepository,
   });
 }
 

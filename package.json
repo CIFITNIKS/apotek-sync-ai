@@ -20,7 +20,9 @@
     "test": "npm run test --workspace=@apotek-sync/backend",
     "db:up": "docker compose --env-file .env -f database/compose.yaml up -d",
     "db:down": "docker compose --env-file .env -f database/compose.yaml down",
-    "db:migrate": "dotenv -e .env -- node-pg-migrate -m database/migrations up"
+    "db:migrate": "dotenv -e .env -- node-pg-migrate -m database/migrations up",
+    "db:seed": "dotenv -e .env -- node database/seed-synthetic.mjs",
+    "data:synthetic:generate": "node data/synthetic/generate-sales-daily.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
