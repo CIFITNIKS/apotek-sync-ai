@@ -1,8 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { api, type Session } from "./api";
-import CashierPanel from "./features/sales/CashierPanel";
+import Dashboard from "./features/dashboard/Dashboard";
 import { errorMessage } from "./format";
-import ManagerPanel from "./features/inventory/ManagerPanel";
 
 function LoginForm({ onLogin }: { onLogin: (session: Session) => void }) {
   const [username, setUsername] = useState("");
@@ -99,13 +98,7 @@ export default function App() {
           </div>
         </div>
       </header>
-      <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-        {isCashier ? (
-          <CashierPanel token={session.accessToken} />
-        ) : (
-          <ManagerPanel token={session.accessToken} />
-        )}
-      </main>
+      <Dashboard role={session.user.role} token={session.accessToken} />
       <footer className="mx-auto max-w-7xl px-4 pb-8 text-xs leading-5 text-slate-500 sm:px-6 lg:px-8">
         Data demo yang ditandai SINTETIS bukan data aktual Apotek Gen Z. AI belum terhubung dan
         aplikasi tidak memberikan saran diagnosis, terapi, atau dosis.
