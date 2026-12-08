@@ -28,5 +28,6 @@ td{padding:.55rem .5rem;border-bottom:1px solid var(--line)}.num{text-align:righ
 .empty,.state{color:var(--mute);margin:0}.state.err{color:var(--hot)}
 .cta{display:flex;flex-wrap:wrap;gap:1rem;align-items:stretch;margin-bottom:1rem}.cta .stats{flex:1;margin:0}
 .cta button{background:var(--ok);color:#fff;border:0;border-radius:14px;font:700 1.15rem 'Bricolage Grotesque',sans-serif;padding:1.2rem 1.8rem;cursor:pointer;min-height:48px}
+.cta button:disabled{opacity:.5;cursor:not-allowed}
 .dash button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 @media(max-width:560px){.expiry li{grid-template-columns:1fr auto}.track{grid-column:1/-1;order:3}}

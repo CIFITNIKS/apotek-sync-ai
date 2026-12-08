@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react';
-import type { BatchED } from './types';
+import type { BatchED, Part } from './types';
 
 export const rupiah = (n: number) => 'Rp' + Number(n).toLocaleString('id-ID');
 export const tgl = (s: string) => new Date(s).toLocaleDateString('id-ID', { day: 'numeric', month: 'short' });
@@ -42,7 +42,7 @@ export const Stat = ({ label, value, hint }: { label: string; value: string | nu
 export const Empty = ({ children }: { children: ReactNode }) => <p className="empty">{children}</p>;
 
 export function SalesBars({ data }: { data: { tanggal: string; omzet: number }[] }) {
-  const max = Math.max(...data.map((d) => d.omzet));
+  const max = Math.max(1, ...data.map((d) => d.omzet));
   return (
     <div className="bars" role="img" aria-label="Omzet 7 hari terakhir">
       {data.map((d, i) => (
@@ -62,12 +62,13 @@ export function ExpiryTrack({ items }: { items: BatchED[] }) {
     <ul className="expiry">
       {items.map((b) => {
         const d = sisaHari(b.ed);
-        const level = d <= 30 ? 'hot' : d <= 60 ? 'warm' : 'ok';
+        const gone = b.expired || d <= 0;
+        const level = gone || d <= 30 ? 'hot' : d <= 60 ? 'warm' : 'ok';
         return (
-          <li key={b.batch}>
+          <li key={`${b.obat}-${b.batch}`}>
             <div><strong>{b.obat}</strong><small>Batch {b.batch} · sisa {b.sisa}</small></div>
-            <div className="track" aria-hidden="true"><i className={level} style={{ width: `${Math.max(4, Math.min(100, (d / 90) * 100))}%` }} /></div>
-            <b className={level}>{d} hari</b>
+            <div className="track" aria-hidden="true"><i className={level} style={{ width: `${gone ? 4 : Math.max(4, Math.min(100, (d / 90) * 100))}%` }} /></div>
+            <b className={level}>{gone ? 'Sudah ED' : `${d} hari`}</b>
           </li>
         );
       })}
@@ -85,3 +86,12 @@ export function Table<T>({ cols, rows, empty }: { cols: Col<T>[]; rows: T[]; emp
     </table></div>
   );
 }
+
+export function PartView<T>({ part, children }: { part: Part<T>; children: (d: T) => ReactNode }) {
+  if (part.status === 'ok') return <>{children(part.data)}</>;
+  return <p className="state err" role="alert">{part.message}</p>;
+}
+
+export const Unavailable = ({ children }: { children: ReactNode }) => (
+  <p className="empty">Belum tersedia. {children}</p>
+);

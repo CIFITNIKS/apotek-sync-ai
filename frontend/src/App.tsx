@@ -1,7 +1,9 @@
 import { useState, type FormEvent } from "react";
 import { api, type Session } from "./api";
 import Dashboard from "./features/dashboard/Dashboard";
+import CashierPanel from "./features/sales/CashierPanel";
 import { errorMessage } from "./format";
+import ManagerPanel from "./features/inventory/ManagerPanel";
 
 function LoginForm({ onLogin }: { onLogin: (session: Session) => void }) {
   const [username, setUsername] = useState("");
@@ -69,6 +71,7 @@ function LoginForm({ onLogin }: { onLogin: (session: Session) => void }) {
 
 export default function App() {
   const [session, setSession] = useState<Session | null>(null);
+  const [view, setView] = useState<"dashboard" | "kerja">("dashboard");
 
   if (!session) {
     return <LoginForm onLogin={setSession} />;
@@ -92,13 +95,50 @@ export default function App() {
               <p className="text-sm font-semibold">{session.user.name}</p>
               <p className="text-xs capitalize text-slate-500">{roleName}</p>
             </div>
-            <button className="button-secondary" onClick={() => setSession(null)} type="button">
+            {!isCashier && view === "dashboard" ? (
+              <button
+                className="button-secondary"
+                onClick={() => setView("kerja")}
+                type="button"
+              >
+                Kelola operasional
+              </button>
+            ) : null}
+            <button
+              className="button-secondary"
+              onClick={() => {
+                setSession(null);
+                setView("dashboard");
+              }}
+              type="button"
+            >
               Keluar
             </button>
           </div>
         </div>
       </header>
-      <Dashboard role={session.user.role} token={session.accessToken} />
+      {view === "dashboard" ? (
+        <Dashboard
+          role={session.user.role}
+          token={session.accessToken}
+          onNewSale={() => setView("kerja")}
+        />
+      ) : (
+        <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+          <button
+            className="button-secondary mb-6"
+            onClick={() => setView("dashboard")}
+            type="button"
+          >
+            Kembali ke dashboard
+          </button>
+          {isCashier ? (
+            <CashierPanel token={session.accessToken} />
+          ) : (
+            <ManagerPanel token={session.accessToken} />
+          )}
+        </main>
+      )}
       <footer className="mx-auto max-w-7xl px-4 pb-8 text-xs leading-5 text-slate-500 sm:px-6 lg:px-8">
         Data demo yang ditandai SINTETIS bukan data aktual Apotek Gen Z. AI belum terhubung dan
         aplikasi tidak memberikan saran diagnosis, terapi, atau dosis.
