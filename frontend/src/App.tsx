@@ -1,4 +1,4 @@
-import { useState } from "react";
+﻿import { useState } from "react";
 import type { Session } from "./api";
 import { AppShell } from "./app/AppShell";
 import { LoginForm } from "./features/auth/LoginForm";
@@ -10,5 +10,5 @@ export default function App() {
     return <LoginForm onLogin={setSession} />;
   }
 
-  return <AppShell onLogout={() => setSession(null)} session={session} />;
+  return <AppShell session={session} onLogout={() => setSession(null)} />;
 }

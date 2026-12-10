@@ -79,13 +79,18 @@ npm install
 npm run db:up
 npm run db:migrate
 npm run db:seed
+npm run db:seed:demo-users
 npm run dev
 ```
 
 Frontend tersedia di `http://localhost:5173`, backend di `http://localhost:4000`. Seed hanya
-memasukkan contoh sintetis berlabel `[SINTETIS]`; seed tidak membuat akun login. Akun harus
-diprovisikan melalui mekanisme yang disetujui tim. Jangan jalankan seed atau migration pada database
-bersama/production tanpa review.
+`db:seed` memasukkan data contoh sintetis berlabel `[SINTETIS]` dan tidak membuat akun login. Untuk
+login lokal, isi `LOCAL_DEMO_AIMAR1_PASSWORD`, `LOCAL_DEMO_AIMAR2_PASSWORD`, dan
+`LOCAL_DEMO_AIMAR3_PASSWORD` di `.env` dengan password berbeda minimal 12 karakter, lalu jalankan
+`npm run db:seed:demo-users`. Akun `aimar1` adalah Pemilik, `aimar2` Admin, dan `aimar3` Kasir.
+Password tidak ditampilkan atau disimpan ke source control. Seed akun demo ditolak saat
+`NODE_ENV=production`, dan tidak akan menimpa akun non-sintetis. Jangan jalankan seed atau migration
+pada database bersama/production tanpa review.
 
 Untuk menghentikan database lokal: `npm run db:down`.
 

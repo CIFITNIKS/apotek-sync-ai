@@ -155,6 +155,19 @@ export interface UpdateMedicineInput {
   reason?: string;
 }
 
+export interface SalesSummary {
+  from: string;
+  to: string;
+  currency: "IDR";
+  transactionCount: number;
+  unitsSold: number;
+  dataSource: "synthetic" | "operational" | "mixed" | "empty";
+  revenue: number;
+  cogs: number;
+  grossProfit: number;
+  grossMargin: number | null;
+}
+
 export interface ReceiptInput {
   supplierId: string;
   invoiceNo: string;
@@ -168,7 +181,9 @@ export interface ReceiptInput {
   }>;
 }
 
-const apiBaseUrl = import.meta.env.VITE_API_BASE_URL ?? "http://localhost:4000/api/v1";
+const apiBaseUrl =
+  (import.meta as ImportMeta & { env?: { VITE_API_BASE_URL?: string } }).env?.VITE_API_BASE_URL ??
+  "http://localhost:4000/api/v1";
 
 async function request<T>(
   path: string,
@@ -289,6 +304,10 @@ export const api = {
     withinDays: number,
   ): Promise<{ items: ExpiringBatch[]; withinDays: number }> {
     return request(`/expiry?withinDays=${withinDays}`, token);
+  },
+  getSalesSummary(token: string, from: string, to: string): Promise<SalesSummary> {
+    const params = new URLSearchParams({ from, to });
+    return request(`/sales/summary?${params.toString()}`, token);
   },
   validateSale(token: string, items: SaleCartItem[]): Promise<ValidatedCart> {
     return request("/sales/validate", token, { items });
