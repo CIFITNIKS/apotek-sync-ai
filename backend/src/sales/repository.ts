@@ -9,6 +9,7 @@ import type {
   SaleMedicine,
   SaleReceipt,
   SaleSummary,
+  MonthlySalesSummary,
   SalesSummary,
   SalesSummaryQuery,
   SalesListQuery,
@@ -21,6 +22,8 @@ import type {
 
 interface MedicineRow {
   id: string;
+  name: string;
+  unit: string;
   sellingPrice: string;
   isActive: boolean;
   isSynthetic: boolean;
@@ -50,9 +53,15 @@ interface SalesSummaryRow {
   cogs: string;
 }
 
+interface MonthlySalesSummaryRow extends SalesSummaryRow {
+  month: string;
+}
+
 interface SaleDetailItemRow {
   medicineId: string;
   batchId: string;
+  medicineName: string;
+  unit: string;
   qty: number;
   unitPrice: string;
 }
@@ -83,12 +92,31 @@ function getSummaryDataSource(
   return syntheticTransactionCount === transactionCount ? "synthetic" : "mixed";
 }
 
+function mapMonthlySalesSummary(row: MonthlySalesSummaryRow): MonthlySalesSummary {
+  const revenueMinorUnits = parseMoneyToMinorUnits(row.revenue);
+  const cogsMinorUnits = parseMoneyToMinorUnits(row.cogs);
+  const grossProfitMinorUnits = revenueMinorUnits - cogsMinorUnits;
+
+  return {
+    month: row.month,
+    transactionCount: row.transactionCount,
+    unitsSold: Number(row.unitsSold),
+    revenue: minorUnitsToNumber(revenueMinorUnits),
+    cogs: minorUnitsToNumber(cogsMinorUnits),
+    grossProfit: minorUnitsToNumber(grossProfitMinorUnits),
+    grossMargin:
+      revenueMinorUnits === 0n ? null : Number(grossProfitMinorUnits) / Number(revenueMinorUnits),
+  };
+}
+
 export function createPgSalesRepository(pool: Pool): SalesRepository {
   return {
     async findMedicines(ids): Promise<SaleMedicine[]> {
       const result = await pool.query<MedicineRow>(
         `SELECT
            id::text,
+           name,
+           unit,
            selling_price::text AS "sellingPrice",
           is_active AS "isActive"
          FROM medicines
@@ -132,20 +160,44 @@ export function createPgSalesRepository(pool: Pool): SalesRepository {
     },
 
     async getSalesSummary({ from, to }: SalesSummaryQuery): Promise<SalesSummary> {
-      const result = await pool.query<SalesSummaryRow>(
-        `SELECT
-           count(DISTINCT s.id)::int AS "transactionCount",
-           count(DISTINCT s.id) FILTER (WHERE s.is_synthetic)::int AS "syntheticTransactionCount",
-           COALESCE(sum(si.qty), 0)::text AS "unitsSold",
-           COALESCE(sum(si.qty * si.unit_price_snapshot), 0)::text AS revenue,
-           COALESCE(sum(si.qty * si.unit_cost_snapshot), 0)::text AS cogs
-         FROM sales s
-         JOIN sale_items si ON si.sale_id = s.id
-         WHERE s.status = 'selesai'
-           AND s.created_at >= $1::date
-           AND s.created_at < ($2::date + INTERVAL '1 day')`,
-        [from, to],
-      );
+      const dateRange = [
+        "s.created_at >= ($1::date::timestamp AT TIME ZONE 'Asia/Jakarta')",
+        "s.created_at < (($2::date + INTERVAL '1 day')::timestamp AT TIME ZONE 'Asia/Jakarta')",
+      ].join("\n           AND ");
+      const [result, monthlyResult] = await Promise.all([
+        pool.query<SalesSummaryRow>(
+          `SELECT
+             count(DISTINCT s.id)::int AS "transactionCount",
+             count(DISTINCT s.id) FILTER (WHERE s.is_synthetic)::int AS "syntheticTransactionCount",
+             COALESCE(sum(si.qty), 0)::text AS "unitsSold",
+             COALESCE(sum(si.qty * si.unit_price_snapshot), 0)::text AS revenue,
+             COALESCE(sum(si.qty * si.unit_cost_snapshot), 0)::text AS cogs
+           FROM sales s
+           JOIN sale_items si ON si.sale_id = s.id
+           WHERE s.status = 'selesai'
+             AND ${dateRange}`,
+          [from, to],
+        ),
+        pool.query<MonthlySalesSummaryRow>(
+          `SELECT
+             to_char(
+               date_trunc('month', s.created_at AT TIME ZONE 'Asia/Jakarta'),
+               'YYYY-MM-DD'
+             ) AS month,
+             count(DISTINCT s.id)::int AS "transactionCount",
+             count(DISTINCT s.id) FILTER (WHERE s.is_synthetic)::int AS "syntheticTransactionCount",
+             COALESCE(sum(si.qty), 0)::text AS "unitsSold",
+             COALESCE(sum(si.qty * si.unit_price_snapshot), 0)::text AS revenue,
+             COALESCE(sum(si.qty * si.unit_cost_snapshot), 0)::text AS cogs
+           FROM sales s
+           JOIN sale_items si ON si.sale_id = s.id
+           WHERE s.status = 'selesai'
+             AND ${dateRange}
+           GROUP BY 1
+           ORDER BY 1`,
+          [from, to],
+        ),
+      ]);
       const row = result.rows[0];
       if (!row) {
         throw new Error("Database did not return sales summary metrics");
@@ -170,6 +222,7 @@ export function createPgSalesRepository(pool: Pool): SalesRepository {
           revenueMinorUnits === 0n
             ? null
             : Number(grossProfitMinorUnits) / Number(revenueMinorUnits),
+        monthlyBreakdown: monthlyResult.rows.map(mapMonthlySalesSummary),
       };
     },
 
@@ -195,9 +248,12 @@ export function createPgSalesRepository(pool: Pool): SalesRepository {
         `SELECT
            medicine_id::text AS "medicineId",
            batch_id::text AS "batchId",
+           medicines.name AS "medicineName",
+           medicines.unit AS unit,
            qty,
            unit_price_snapshot::text AS "unitPrice"
          FROM sale_items
+         JOIN medicines ON medicines.id = sale_items.medicine_id
          WHERE sale_id = $1
          ORDER BY medicine_id, batch_id`,
         [id],
@@ -211,6 +267,8 @@ export function createPgSalesRepository(pool: Pool): SalesRepository {
           return {
             medicineId: item.medicineId,
             batchId: item.batchId,
+            medicineName: item.medicineName,
+            unit: item.unit,
             qty: item.qty,
             unitPrice: minorUnitsToNumber(unitPriceMinorUnits),
             subtotal: minorUnitsToNumber(subtotalMinorUnits),
@@ -316,6 +374,8 @@ export function createPgSalesRepository(pool: Pool): SalesRepository {
         const medicineResult = await client.query<MedicineRow>(
           `SELECT
              id::text,
+             name,
+             unit,
              selling_price::text AS "sellingPrice",
              is_active AS "isActive",
              is_synthetic AS "isSynthetic"
@@ -375,6 +435,8 @@ export function createPgSalesRepository(pool: Pool): SalesRepository {
 
           return {
             medicineId: item.medicineId,
+            medicineName: medicine.name,
+            unit: medicine.unit,
             qty: item.qty,
             unitPrice: minorUnitsToNumber(unitPriceMinorUnits),
             subtotal: minorUnitsToNumber(subtotalMinorUnits),
@@ -388,11 +450,12 @@ export function createPgSalesRepository(pool: Pool): SalesRepository {
               batchResult.rows.find((batch) => batch.id === allocation.batchId)?.isSynthetic,
           );
 
-        await client.query(
+        const saleResult = await client.query<{ createdAt: string }>(
           `INSERT INTO sales (
              id, invoice_no, cashier_id, status, total, idempotency_key, is_synthetic
            )
-           VALUES ($1, $2, $3, 'selesai', $4, $5, $6)`,
+             VALUES ($1, $2, $3, 'selesai', $4, $5, $6)
+             RETURNING created_at::text AS "createdAt"`,
           [
             saleId,
             invoiceNo,
@@ -402,6 +465,10 @@ export function createPgSalesRepository(pool: Pool): SalesRepository {
             isSynthetic,
           ],
         );
+        const createdAt = saleResult.rows[0]?.createdAt;
+        if (!createdAt) {
+          throw new Error("Database did not return the sale creation time");
+        }
 
         for (const allocation of allocations) {
           const medicine = medicines.get(allocation.medicineId);
@@ -446,6 +513,7 @@ export function createPgSalesRepository(pool: Pool): SalesRepository {
         const receipt: SaleReceipt = {
           id: saleId,
           invoiceNo,
+          createdAt,
           status: "selesai",
           total,
           isSynthetic,

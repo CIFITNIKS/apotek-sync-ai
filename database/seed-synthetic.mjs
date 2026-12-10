@@ -27,17 +27,35 @@ const ids = {
   receiptItemA1: "00000000-0000-4000-8000-000000000411",
   receiptItemA2: "00000000-0000-4000-8000-000000000412",
   receiptItemB: "00000000-0000-4000-8000-000000000413",
+  userOwner: "00000000-0000-4000-8000-000000000414",
+  userAdmin: "00000000-0000-4000-8000-000000000415",
+  userCashier: "00000000-0000-4000-8000-000000000416",
 };
 
 const client = await pool.connect();
 try {
   await client.query("BEGIN");
   const disabledPasswordHash = await bcrypt.hash(randomBytes(32).toString("base64url"), 12);
+  const testingPasswordHash = await bcrypt.hash("12345", 12);
   await client.query(
     `INSERT INTO users (id, name, username, password_hash, role, is_active, is_synthetic)
      VALUES ($1, 'Seed Sistem [SINTETIS]', 'synthetic_seed_system', $2, 'admin', false, true)
      ON CONFLICT (id) DO NOTHING`,
     [ids.systemUser, disabledPasswordHash],
+  );
+  await client.query(
+    `INSERT INTO users (id, name, username, password_hash, role, is_active, is_synthetic)
+     VALUES
+       ($1, 'Owner Testing [SINTETIS]', 'owner', $4, 'pemilik', true, true),
+       ($2, 'Admin Testing [SINTETIS]', 'admin', $4, 'admin', true, true),
+       ($3, 'Kasir Testing [SINTETIS]', 'kasir', $4, 'kasir', true, true)
+     ON CONFLICT (username) DO UPDATE
+       SET name = EXCLUDED.name,
+           password_hash = EXCLUDED.password_hash,
+           role = EXCLUDED.role,
+           is_active = EXCLUDED.is_active,
+           is_synthetic = EXCLUDED.is_synthetic`,
+    [ids.userOwner, ids.userAdmin, ids.userCashier, testingPasswordHash],
   );
   await client.query(
     `INSERT INTO categories (id, name)

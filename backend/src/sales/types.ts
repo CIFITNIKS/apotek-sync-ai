@@ -8,6 +8,8 @@ export interface SaleCartItem {
 
 export interface SaleMedicine {
   id: string;
+  name: string;
+  unit: string;
   sellingPrice: string;
   isActive: boolean;
 }
@@ -18,6 +20,8 @@ export interface SalesValidationRepository {
 
 export interface SaleReceiptItem {
   medicineId: string;
+  medicineName: string;
+  unit: string;
   qty: number;
   unitPrice: number;
   subtotal: number;
@@ -26,6 +30,7 @@ export interface SaleReceiptItem {
 export interface SaleReceipt {
   id: string;
   invoiceNo: string;
+  createdAt: string;
   status: "selesai";
   total: number;
   isSynthetic: boolean;
@@ -63,6 +68,16 @@ export interface SalesSummaryQuery {
   to: string;
 }
 
+export interface MonthlySalesSummary {
+  month: string;
+  transactionCount: number;
+  unitsSold: number;
+  revenue: number;
+  cogs: number;
+  grossProfit: number;
+  grossMargin: number | null;
+}
+
 export interface SalesSummary {
   from: string;
   to: string;
@@ -74,6 +89,7 @@ export interface SalesSummary {
   cogs: number;
   grossProfit: number;
   grossMargin: number | null;
+  monthlyBreakdown: MonthlySalesSummary[];
 }
 
 export interface StockMovement {

@@ -79,6 +79,7 @@ async function createInventoryFixture(role: UserRole = "admin") {
       cogs: 0,
       grossProfit: 0,
       grossMargin: null,
+      monthlyBreakdown: [],
     })),
     findSaleById: vi.fn(async () => null),
     listStockMovements: vi.fn(async ({ page, limit }) => ({ items: [], page, limit, total: 0 })),
@@ -148,6 +149,102 @@ describe("inventory endpoints", () => {
     expect(receiptResponse.status).toBe(403);
     expect(inventoryRepository.createMedicine).not.toHaveBeenCalled();
     expect(inventoryRepository.createGoodsReceipt).not.toHaveBeenCalled();
+  });
+
+  it("updates category names for managers", async () => {
+    const { accessToken, app, inventoryRepository } = await createInventoryFixture("admin");
+    vi.mocked(inventoryRepository.updateCategory).mockResolvedValueOnce({
+      id: categoryId,
+      name: "Kategori Baru",
+    });
+
+    const response = await request(app)
+      .patch(`/api/v1/categories/${categoryId}`)
+      .set("Authorization", `Bearer ${accessToken}`)
+      .send({ name: "Kategori Baru" });
+
+    expect(response.status).toBe(200);
+    expect(response.body).toEqual({ id: categoryId, name: "Kategori Baru" });
+    expect(inventoryRepository.updateCategory).toHaveBeenCalledWith(categoryId, "Kategori Baru");
+  });
+
+  it("allows managers to rename or deactivate a supplier", async () => {
+    const { accessToken, app, inventoryRepository } = await createInventoryFixture("pemilik");
+    vi.mocked(inventoryRepository.updateSupplier).mockResolvedValueOnce({
+      id: supplierId,
+      name: "Pemasok Nonaktif",
+      isActive: false,
+    });
+
+    const response = await request(app)
+      .patch(`/api/v1/suppliers/${supplierId}`)
+      .set("Authorization", `Bearer ${accessToken}`)
+      .send({ name: "Pemasok Nonaktif", isActive: false });
+
+    expect(response.status).toBe(200);
+    expect(response.body).toEqual({
+      id: supplierId,
+      name: "Pemasok Nonaktif",
+      isActive: false,
+    });
+    expect(inventoryRepository.updateSupplier).toHaveBeenCalledWith(supplierId, {
+      name: "Pemasok Nonaktif",
+      isActive: false,
+    });
+  });
+
+  it("allows managers to update medicine fields and deactivate it", async () => {
+    const { accessToken, app, inventoryRepository } = await createInventoryFixture("admin");
+    vi.mocked(inventoryRepository.updateMedicine).mockResolvedValueOnce({
+      id: medicineId,
+      categoryId,
+      categoryName: "Sintetis",
+      name: "Obat Nonaktif",
+      unit: "tablet",
+      sellingPrice: 1200,
+      isActive: false,
+      isSynthetic: true,
+    });
+
+    const response = await request(app)
+      .patch(`/api/v1/medicines/${medicineId}`)
+      .set("Authorization", `Bearer ${accessToken}`)
+      .send({ name: "Obat Nonaktif", unit: "tablet", isActive: false });
+
+    expect(response.status).toBe(200);
+    expect(response.body).toMatchObject({
+      id: medicineId,
+      name: "Obat Nonaktif",
+      isActive: false,
+    });
+    expect(inventoryRepository.updateMedicine).toHaveBeenCalledWith(
+      medicineId,
+      { name: "Obat Nonaktif", unit: "tablet", isActive: false },
+      userId,
+    );
+  });
+
+  it("rejects master updates from cashiers", async () => {
+    const { accessToken, app, inventoryRepository } = await createInventoryFixture("kasir");
+    const responses = await Promise.all([
+      request(app)
+        .patch(`/api/v1/categories/${categoryId}`)
+        .set("Authorization", `Bearer ${accessToken}`)
+        .send({ name: "Tidak Diizinkan" }),
+      request(app)
+        .patch(`/api/v1/suppliers/${supplierId}`)
+        .set("Authorization", `Bearer ${accessToken}`)
+        .send({ isActive: false }),
+      request(app)
+        .patch(`/api/v1/medicines/${medicineId}`)
+        .set("Authorization", `Bearer ${accessToken}`)
+        .send({ isActive: false }),
+    ]);
+
+    expect(responses.map((response) => response.status)).toEqual([403, 403, 403]);
+    expect(inventoryRepository.updateCategory).not.toHaveBeenCalled();
+    expect(inventoryRepository.updateSupplier).not.toHaveBeenCalled();
+    expect(inventoryRepository.updateMedicine).not.toHaveBeenCalled();
   });
 
   it("rejects invalid receipt quantities and dates before repository access", async () => {

@@ -10,11 +10,13 @@ describe("loadConfig", () => {
         FRONTEND_ORIGIN: "http://localhost:5173",
       }),
     ).toEqual({
+      aiServiceUrl: "",
       databaseUrl: "postgres://user:password@localhost:5432/apotek_sync",
       frontendOrigin: "http://localhost:5173",
       jwtSecret: "0123456789abcdef0123456789abcdef",
       nodeEnv: "development",
       port: 4000,
+      serviceApiToken: "",
     });
   });
 

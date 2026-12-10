@@ -1,30 +1,38 @@
 import cors from "cors";
 import express, { type Express } from "express";
 import helmet from "helmet";
+import { createAiRouter } from "./ai/routes.js";
+import type { AiServiceConfig } from "./ai/types.js";
 import { createAuthRouter } from "./auth/routes.js";
 import { AuthService } from "./auth/service.js";
 import type { AuthRepository } from "./auth/types.js";
 import { apiErrorHandler } from "./errors/api-error-handler.js";
 import { createInventoryRouter } from "./inventory/routes.js";
 import type { InventoryRepository } from "./inventory/types.js";
+import { createInsightsRouter } from "./insights/routes.js";
+import type { InsightsRepository } from "./insights/types.js";
 import { createSalesRouter } from "./sales/routes.js";
 import type { SalesRepository } from "./sales/types.js";
 
 const apiPrefix = "/api/v1";
 
 export interface AppDependencies {
+  aiService: AiServiceConfig;
   authRepository: AuthRepository;
   checkDatabase: () => Promise<void>;
   frontendOrigin: string;
+  insightsRepository: InsightsRepository;
   inventoryRepository: InventoryRepository;
   jwtSecret: string;
   salesRepository: SalesRepository;
 }
 
 export function createApp({
+  aiService,
   authRepository,
   checkDatabase,
   frontendOrigin,
+  insightsRepository,
   inventoryRepository,
   jwtSecret,
   salesRepository,
@@ -37,8 +45,10 @@ export function createApp({
   app.use(cors({ origin: frontendOrigin }));
   app.use(express.json({ limit: "100kb" }));
   app.use(`${apiPrefix}/auth`, createAuthRouter(authService));
+  app.use(apiPrefix, createAiRouter(authService, aiService));
   app.use(`${apiPrefix}/sales`, createSalesRouter(authService, salesRepository));
   app.use(apiPrefix, createInventoryRouter(authService, inventoryRepository));
+  app.use(apiPrefix, createInsightsRouter(authService, insightsRepository));
 
   app.get(`${apiPrefix}/health`, (_request, response) => {
     response.status(200).json({ status: "ok" });

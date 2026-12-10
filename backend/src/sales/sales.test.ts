@@ -32,10 +32,20 @@ async function createSalesFixture(role: UserRole = "kasir", medicines: SaleMedic
     createSale: vi.fn(async () => ({
       id: "00000000-0000-4000-8000-000000000301",
       invoiceNo: "00000000-0000-4000-8000-000000000301",
+      createdAt: "2026-12-06T10:00:00.000Z",
       status: "selesai",
       total: 100,
       isSynthetic: false,
-      items: [{ medicineId: firstMedicineId, qty: 1, unitPrice: 100, subtotal: 100 }],
+      items: [
+        {
+          medicineId: firstMedicineId,
+          medicineName: "Obat Uji",
+          unit: "tablet",
+          qty: 1,
+          unitPrice: 100,
+          subtotal: 100,
+        },
+      ],
     })),
     listSales: vi.fn(async ({ page, limit }) => ({ items: [], page, limit, total: 0 })),
     getSalesSummary: vi.fn(async ({ from, to }) => ({
@@ -49,6 +59,7 @@ async function createSalesFixture(role: UserRole = "kasir", medicines: SaleMedic
       cogs: 0,
       grossProfit: 0,
       grossMargin: null,
+      monthlyBreakdown: [],
     })),
     findSaleById: vi.fn(async () => null),
     listStockMovements: vi.fn(async ({ page, limit }) => ({ items: [], page, limit, total: 0 })),
@@ -158,6 +169,17 @@ describe("GET /api/v1/sales/summary", () => {
       cogs: 80000,
       grossProfit: 45000,
       grossMargin: 0.36,
+      monthlyBreakdown: [
+        {
+          month: "2026-12-01",
+          transactionCount: 2,
+          unitsSold: 5,
+          revenue: 125000,
+          cogs: 80000,
+          grossProfit: 45000,
+          grossMargin: 0.36,
+        },
+      ],
     });
 
     const response = await request(owner.app)
@@ -176,6 +198,17 @@ describe("GET /api/v1/sales/summary", () => {
       cogs: 80000,
       grossProfit: 45000,
       grossMargin: 0.36,
+      monthlyBreakdown: [
+        {
+          month: "2026-12-01",
+          transactionCount: 2,
+          unitsSold: 5,
+          revenue: 125000,
+          cogs: 80000,
+          grossProfit: 45000,
+          grossMargin: 0.36,
+        },
+      ],
     });
     expect(owner.salesRepository.getSalesSummary).toHaveBeenCalledWith({
       from: "2026-12-01",
@@ -229,10 +262,20 @@ describe("POST /api/v1/sales", () => {
     expect(response.body).toEqual({
       id: "00000000-0000-4000-8000-000000000301",
       invoiceNo: "00000000-0000-4000-8000-000000000301",
+      createdAt: "2026-12-06T10:00:00.000Z",
       status: "selesai",
       total: 100,
       isSynthetic: false,
-      items: [{ medicineId: firstMedicineId, qty: 1, unitPrice: 100, subtotal: 100 }],
+      items: [
+        {
+          medicineId: firstMedicineId,
+          medicineName: "Obat Uji",
+          unit: "tablet",
+          qty: 1,
+          unitPrice: 100,
+          subtotal: 100,
+        },
+      ],
     });
     expect(salesRepository.createSale).toHaveBeenCalledWith({
       cashierId: "c371b03c-01cb-4d18-83ec-3189812e9dd9",
@@ -268,8 +311,20 @@ describe("POST /api/v1/sales", () => {
 describe("POST /api/v1/sales/validate", () => {
   it("calculates subtotals and total using prices from the repository", async () => {
     const medicines: SaleMedicine[] = [
-      { id: firstMedicineId, sellingPrice: "1250.00", isActive: true },
-      { id: secondMedicineId, sellingPrice: "100.30", isActive: true },
+      {
+        id: firstMedicineId,
+        name: "Obat Pertama",
+        unit: "tablet",
+        sellingPrice: "1250.00",
+        isActive: true,
+      },
+      {
+        id: secondMedicineId,
+        name: "Obat Kedua",
+        unit: "botol",
+        sellingPrice: "100.30",
+        isActive: true,
+      },
     ];
     const { accessToken, app, salesRepository } = await createSalesFixture("kasir", medicines);
 
@@ -341,7 +396,13 @@ describe("POST /api/v1/sales/validate", () => {
 
   it("rejects missing or inactive medicines without exposing which condition failed", async () => {
     const medicines: SaleMedicine[] = [
-      { id: firstMedicineId, sellingPrice: "1250.00", isActive: false },
+      {
+        id: firstMedicineId,
+        name: "Obat Pertama",
+        unit: "tablet",
+        sellingPrice: "1250.00",
+        isActive: false,
+      },
     ];
     const { accessToken, app, salesRepository } = await createSalesFixture("kasir", medicines);
 

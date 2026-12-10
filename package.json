@@ -22,6 +22,7 @@
     "db:down": "docker compose --env-file .env -f database/compose.yaml down",
     "db:migrate": "dotenv -e .env -- node-pg-migrate -m database/migrations up",
     "db:seed": "dotenv -e .env -- node database/seed-synthetic.mjs",
+    "db:import-apotek": "dotenv -e .env -- node database/import-apotek.mjs",
     "data:synthetic:generate": "node data/synthetic/generate-sales-daily.mjs"
   },
   "devDependencies": {

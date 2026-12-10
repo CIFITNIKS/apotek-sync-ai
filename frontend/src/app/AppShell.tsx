@@ -1,0 +1,97 @@
+import { useState } from "react";
+import type { Session } from "../api";
+import { AppShellLayout } from "../components/layouts/AppShellLayout";
+import { PageHeader } from "../components/molecules/PageHeader";
+import type { ShellNavItem } from "../components/molecules/NavItem";
+import ManagerPanel, { type ManagerTab } from "../features/inventory/ManagerPanel";
+import CashierPanel from "../features/sales/CashierPanel";
+
+const ownerNav: ShellNavItem[] = [
+  { key: "dashboard", icon: "dashboard", label: "Dashboard" },
+  { key: "sales", icon: "history", label: "Penjualan" },
+  { key: "master", icon: "medication", label: "Master data" },
+  { key: "receipt", icon: "package", label: "Penerimaan" },
+  { key: "stock", icon: "inventory", label: "Stok & Batch" },
+  { key: "ai", icon: "ai", label: "Asisten AI", disabled: true },
+  { key: "usulan", icon: "tag", label: "Usulan harga", disabled: true },
+];
+
+const adminNav: ShellNavItem[] = [
+  { key: "sales", icon: "history", label: "Penjualan" },
+  { key: "master", icon: "medication", label: "Master data" },
+  { key: "receipt", icon: "package", label: "Penerimaan" },
+  { key: "stock", icon: "inventory", label: "Stok & Batch" },
+  { key: "opname", icon: "clipboard", label: "Opname", disabled: true },
+  { key: "usulan", icon: "tag", label: "Usulan harga", disabled: true },
+];
+
+const cashierNav: ShellNavItem[] = [
+  { key: "pos", icon: "cart", label: "Transaksi" },
+  { key: "struk", icon: "receipt", label: "Struk" },
+];
+
+const managerTabKeys: ManagerTab[] = ["dashboard", "sales", "master", "receipt", "stock"];
+
+function isManagerTab(key: string): key is ManagerTab {
+  return managerTabKeys.includes(key as ManagerTab);
+}
+
+export function AppShell({ session, onLogout }: { session: Session; onLogout: () => void }) {
+  const role = session.user.role;
+  const isCashier = role === "kasir";
+  const items = isCashier ? cashierNav : role === "pemilik" ? ownerNav : adminNav;
+  const roleLabel = isCashier ? "Kasir" : role === "pemilik" ? "Pemilik" : "Admin";
+  const [activeView, setActiveView] = useState<string>(
+    isCashier ? "pos" : role === "pemilik" ? "dashboard" : "master",
+  );
+
+  const header = isCashier
+    ? activeView === "struk"
+      ? {
+          eyebrow: "Kasir",
+          title: "Struk penjualan",
+          description: "Struk terakhir pada sesi ini; cetak saat pelanggan membutuhkannya.",
+        }
+      : {
+          eyebrow: "Kasir",
+          title: "Transaksi penjualan",
+          description:
+            "Cari obat, periksa total, lalu simpan penjualan. Struk muncul setelah transaksi berhasil.",
+        }
+    : activeView === "dashboard"
+      ? {
+          eyebrow: "Area pemilik",
+          title: "Dashboard pemilik",
+          description: "Pantau omzet, aktivitas penjualan, dan performa bulanan.",
+        }
+      : {
+          eyebrow: "Operasional",
+          title: "Manajemen apotek",
+          description: "Kelola obat, penerimaan, penjualan, dan persediaan sesuai hak akses.",
+        };
+
+  return (
+    <AppShellLayout
+      activeKey={activeView}
+      items={items}
+      onLogout={onLogout}
+      onNavigate={setActiveView}
+      user={{ name: session.user.name, roleLabel }}
+    >
+      <PageHeader description={header.description} eyebrow={header.eyebrow} title={header.title} />
+      {isCashier ? (
+        <CashierPanel
+          onReceiptReady={() => setActiveView("struk")}
+          token={session.accessToken}
+          view={activeView === "struk" ? "struk" : "pos"}
+        />
+      ) : isManagerTab(activeView) ? (
+        <ManagerPanel
+          activeTab={activeView}
+          role={role === "pemilik" ? "pemilik" : "admin"}
+          token={session.accessToken}
+        />
+      ) : null}
+    </AppShellLayout>
+  );
+}

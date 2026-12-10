@@ -117,7 +117,6 @@ export function createPgInventoryRepository(pool: Pool): InventoryRepository {
       const result = await pool.query<Supplier>(
         `SELECT id::text, name, is_active AS "isActive"
          FROM suppliers
-         WHERE is_active = true
          ORDER BY name`,
       );
       return result.rows;

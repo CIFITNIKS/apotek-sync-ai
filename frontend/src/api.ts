@@ -17,6 +17,7 @@ export interface Category {
 export interface Supplier {
   id: string;
   name: string;
+  isActive: boolean;
 }
 
 export interface Medicine {
@@ -38,6 +39,34 @@ export interface ExpiringBatch {
   qtyOnHand: number;
   expiresOn: string;
   isExpired: boolean;
+}
+
+export interface StockBatch {
+  id: string;
+  batchNumber: string;
+  qtyOnHand: number;
+  expiresOn: string;
+  isExpired: boolean;
+  isSynthetic: boolean;
+}
+
+export interface MedicineStock {
+  medicineId: string;
+  categoryId: string;
+  categoryName: string;
+  medicineName: string;
+  unit: string;
+  isActive: boolean;
+  isSynthetic: boolean;
+  stockTotal: number;
+  batches: StockBatch[];
+}
+
+export interface StockListResult {
+  items: MedicineStock[];
+  page: number;
+  limit: number;
+  total: number;
 }
 
 export interface PriceHistoryEntry {
@@ -63,9 +92,67 @@ export interface ValidatedCart {
 export interface SaleReceipt {
   id: string;
   invoiceNo: string;
+  createdAt: string;
   status: "selesai";
   total: number;
-  items: Array<{ medicineId: string; qty: number; unitPrice: number; subtotal: number }>;
+  isSynthetic: boolean;
+  items: Array<{
+    medicineId: string;
+    medicineName: string;
+    unit: string;
+    qty: number;
+    unitPrice: number;
+    subtotal: number;
+  }>;
+}
+
+export interface MonthlySalesSummary {
+  month: string;
+  transactionCount: number;
+  unitsSold: number;
+  revenue: number;
+  cogs: number;
+  grossProfit: number;
+  grossMargin: number | null;
+}
+
+export interface SalesSummary {
+  from: string;
+  to: string;
+  currency: "IDR";
+  transactionCount: number;
+  unitsSold: number;
+  dataSource: "synthetic" | "operational" | "mixed" | "empty";
+  revenue: number;
+  cogs: number;
+  grossProfit: number;
+  grossMargin: number | null;
+  monthlyBreakdown: MonthlySalesSummary[];
+}
+
+export interface SaleSummary {
+  id: string;
+  invoiceNo: string;
+  status: "selesai" | "dibatalkan";
+  total: number;
+  isSynthetic: boolean;
+  createdAt: string;
+}
+
+export interface SalesListResult {
+  items: SaleSummary[];
+  page: number;
+  limit: number;
+  total: number;
+}
+
+export interface UpdateMedicineInput {
+  categoryId?: string;
+  name?: string;
+  unit?: string;
+  sellingPrice?: number;
+  isActive?: boolean;
+  reason?: string;
 }
 
 export interface ReceiptInput {
@@ -131,11 +218,21 @@ export const api = {
   createCategory(token: string, name: string): Promise<Category> {
     return request("/categories", token, { name });
   },
+  updateCategory(token: string, categoryId: string, name: string): Promise<Category> {
+    return request(`/categories/${categoryId}`, token, { name }, "PATCH");
+  },
   listSuppliers(token: string): Promise<{ items: Supplier[] }> {
     return request("/suppliers", token);
   },
   createSupplier(token: string, name: string, isSynthetic: boolean): Promise<Supplier> {
     return request("/suppliers", token, { name, isSynthetic });
+  },
+  updateSupplier(
+    token: string,
+    supplierId: string,
+    input: { name?: string; isActive?: boolean },
+  ): Promise<Supplier> {
+    return request(`/suppliers/${supplierId}`, token, input, "PATCH");
   },
   listMedicines(
     token: string,
@@ -147,6 +244,13 @@ export const api = {
       params.set("search", search.trim());
     }
     return request(`/medicines?${params.toString()}`, token);
+  },
+  listInventoryStock(token: string, search = "", page = 1): Promise<StockListResult> {
+    const params = new URLSearchParams({ page: String(page), limit: "20" });
+    if (search.trim()) {
+      params.set("search", search.trim());
+    }
+    return request(`/inventory/stock?${params.toString()}`, token);
   },
   createMedicine(
     token: string,
@@ -168,6 +272,9 @@ export const api = {
   ): Promise<Medicine> {
     return request(`/medicines/${medicineId}`, token, { sellingPrice, reason }, "PATCH");
   },
+  updateMedicine(token: string, medicineId: string, input: UpdateMedicineInput): Promise<Medicine> {
+    return request(`/medicines/${medicineId}`, token, input, "PATCH");
+  },
   listPriceHistory(
     token: string,
     medicineId: string,
@@ -188,5 +295,13 @@ export const api = {
   },
   createSale(token: string, idempotencyKey: string, items: SaleCartItem[]): Promise<SaleReceipt> {
     return request("/sales", token, { items }, "POST", { "Idempotency-Key": idempotencyKey });
+  },
+  getSalesSummary(token: string, from: string, to: string): Promise<SalesSummary> {
+    const params = new URLSearchParams({ from, to });
+    return request(`/sales/summary?${params.toString()}`, token);
+  },
+  listSales(token: string, page = 1): Promise<SalesListResult> {
+    const params = new URLSearchParams({ page: String(page), limit: "20" });
+    return request(`/sales?${params.toString()}`, token);
   },
 };
