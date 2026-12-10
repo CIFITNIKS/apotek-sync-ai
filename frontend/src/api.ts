@@ -1,4 +1,4 @@
-export interface AuthUser {
+﻿export interface AuthUser {
   id: string;
   name: string;
   role: "pemilik" | "admin" | "kasir";
@@ -314,10 +314,6 @@ export const api = {
   },
   createSale(token: string, idempotencyKey: string, items: SaleCartItem[]): Promise<SaleReceipt> {
     return request("/sales", token, { items }, "POST", { "Idempotency-Key": idempotencyKey });
-  },
-  getSalesSummary(token: string, from: string, to: string): Promise<SalesSummary> {
-    const params = new URLSearchParams({ from, to });
-    return request(`/sales/summary?${params.toString()}`, token);
   },
   listSales(token: string, page = 1): Promise<SalesListResult> {
     const params = new URLSearchParams({ page: String(page), limit: "20" });

@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from "react";
+﻿import { useEffect, useState, type FormEvent } from "react";
 import { api, type MonthlySalesSummary, type SalesSummary } from "../../api";
 import { errorMessage } from "../../format";
 import { Icon } from "../../components/atoms/Icon";
@@ -100,7 +100,7 @@ function getMonthlyBuckets(summary: SalesSummary): MonthlySalesSummary[] {
   return months;
 }
 
-export default function OwnerDashboard({ token }: { token: string }) {
+export default function OwnerDashboard({ token = '' }: { token?: string }) {
   const [periodMode, setPeriodMode] = useState<PeriodMode>("year");
   const [selectedYear, setSelectedYear] = useState(currentYear);
   const [fromMonth, setFromMonth] = useState(`${currentYear}-01`);
@@ -315,7 +315,7 @@ export default function OwnerDashboard({ token }: { token: string }) {
           </div>
         </div>
         <p className="mt-3 text-xs leading-5 text-light-on-surface-variant">
-          Ekspor Excel berisi ringkasan omzet bulanan. Untuk PDF, pilih “Simpan sebagai PDF” pada
+          Ekspor Excel berisi ringkasan omzet bulanan. Untuk PDF, pilih â€œSimpan sebagai PDFâ€ pada
           dialog cetak.
         </p>
         {hasUnappliedFilters ? (
