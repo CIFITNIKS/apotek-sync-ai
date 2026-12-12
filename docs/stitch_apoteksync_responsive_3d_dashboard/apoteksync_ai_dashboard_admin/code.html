@@ -1,0 +1,897 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ApotekSync AI — Dashboard Admin</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+      /** @type {import('tailwindcss').Config} */
+      globalThis.tailwind = globalThis.tailwind || {};
+      globalThis.tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              accent: "#D9822B",
+              success: "#1B695F",
+              warning: "#B26306",
+              critical: "#BA1A1A",
+              "light-primary": "#004941",
+              "light-on-primary": "#FFFFFF",
+              "light-primary-container": "#0F6258",
+              "light-on-primary-container": "#93DBCE",
+              "light-secondary": "#49635E",
+              "light-on-secondary": "#FFFFFF",
+              "light-secondary-container": "#CCE9E2",
+              "light-on-secondary-container": "#4F6964",
+              "light-tertiary": "#633400",
+              "light-on-tertiary": "#FFFFFF",
+              "light-tertiary-container": "#854800",
+              "light-on-tertiary-container": "#FFC18F",
+              "light-error": "#BA1A1A",
+              "light-on-error": "#FFFFFF",
+              "light-error-container": "#FFDAD6",
+              "light-on-error-container": "#93000A",
+              "light-background": "#F7FAF8",
+              "light-on-background": "#191C1B",
+              "light-surface": "#F7FAF8",
+              "light-surface-dim": "#D8DBD9",
+              "light-surface-bright": "#F7FAF8",
+              "light-surface-container-lowest": "#FFFFFF",
+              "light-surface-container-low": "#F2F4F2",
+              "light-surface-container": "#ECEEEC",
+              "light-surface-container-high": "#E6E9E7",
+              "light-surface-container-highest": "#E0E3E1",
+              "light-on-surface": "#191C1B",
+              "light-surface-variant": "#DAE5E1",
+              "light-on-surface-variant": "#3F4946",
+              "light-outline": "#6F7976",
+              "light-outline-variant": "#BEC9C5",
+              "light-inverse-surface": "#2D3130",
+              "light-inverse-on-surface": "#EFF1EF",
+              "light-inverse-primary": "#8CD4C7",
+              "dark-primary": "#8CD4C7",
+              "dark-on-primary": "#003731",
+              "dark-primary-container": "#0F6258",
+              "dark-on-primary-container": "#93DBCE",
+              "dark-secondary": "#B0CCC6",
+              "dark-on-secondary": "#1B3531",
+              "dark-secondary-container": "#324C47",
+              "dark-on-secondary-container": "#9FBBB5",
+              "dark-tertiary": "#FFB77A",
+              "dark-on-tertiary": "#4C2700",
+              "dark-tertiary-container": "#854800",
+              "dark-on-tertiary-container": "#FFC18F",
+              "dark-error": "#FFB4AB",
+              "dark-on-error": "#690005",
+              "dark-error-container": "#93000A",
+              "dark-on-error-container": "#FFDAD6",
+              "dark-background": "#101413",
+              "dark-on-background": "#E0E3E1",
+              "dark-surface": "#101413",
+              "dark-surface-dim": "#101413",
+              "dark-surface-bright": "#363A39",
+              "dark-surface-container-lowest": "#0B0F0E",
+              "dark-surface-container-low": "#191C1B",
+              "dark-surface-container": "#1D201F",
+              "dark-surface-container-high": "#272B2A",
+              "dark-surface-container-highest": "#323634",
+              "dark-on-surface": "#E0E3E1",
+              "dark-surface-variant": "#3F4946",
+              "dark-on-surface-variant": "#BEC9C5",
+              "dark-outline": "#899390",
+              "dark-outline-variant": "#3F4946",
+              "dark-inverse-surface": "#E0E3E1",
+              "dark-inverse-on-surface": "#2D3130",
+              "dark-inverse-primary": "#1B695F",
+            },
+            borderRadius: {
+              sm: "6px",
+              DEFAULT: "12px",
+              md: "16px",
+              lg: "20px",
+              xl: "24px",
+              full: "9999px",
+            },
+            spacing: {
+              "gutter-xs": "4px",
+              "gutter-sm": "8px",
+              "gutter-md": "16px",
+              "gutter-lg": "24px",
+              "gutter-xl": "32px",
+              section: "32px",
+              "page-margin": "20px",
+            },
+            fontFamily: {
+              display: ['"Plus Jakarta Sans"', "sans-serif"],
+              headline: ['"Plus Jakarta Sans"', "sans-serif"],
+              title: ['"Plus Jakarta Sans"', "sans-serif"],
+              body: ['"Instrument Sans"', "sans-serif"],
+              label: ['"Instrument Sans"', "sans-serif"],
+              mono: ['"Source Code Pro"', "monospace"],
+            },
+            fontSize: {
+              "display-lg": [
+                "36px",
+                { lineHeight: "44px", letterSpacing: "-0.75px", fontWeight: "700" },
+              ],
+              "display-lg-mobile": [
+                "28px",
+                { lineHeight: "34px", letterSpacing: "-0.5px", fontWeight: "700" },
+              ],
+              "headline-lg": [
+                "24px",
+                { lineHeight: "32px", letterSpacing: "-0.25px", fontWeight: "700" },
+              ],
+              "headline-md": [
+                "18px",
+                { lineHeight: "26px", letterSpacing: "0px", fontWeight: "600" },
+              ],
+              "title-md": ["15px", { lineHeight: "22px", letterSpacing: "0px", fontWeight: "600" }],
+              "body-md": ["14px", { lineHeight: "21px", letterSpacing: "0px", fontWeight: "400" }],
+              "body-sm": [
+                "12px",
+                { lineHeight: "18px", letterSpacing: "0.1px", fontWeight: "400" },
+              ],
+              "label-lg": [
+                "13px",
+                { lineHeight: "18px", letterSpacing: "0.1px", fontWeight: "600" },
+              ],
+              "label-sm": [
+                "11px",
+                { lineHeight: "16px", letterSpacing: "0.3px", fontWeight: "600" },
+              ],
+              "mono-md": ["13px", { lineHeight: "18px", letterSpacing: "0px", fontWeight: "500" }],
+              "mono-sm": ["11px", { lineHeight: "16px", letterSpacing: "0px", fontWeight: "500" }],
+            },
+            transitionDuration: {
+              "state-change": "120ms",
+              "card-tilt": "180ms",
+              "surface-enter": "240ms",
+              "surface-exit": "150ms",
+            },
+            transitionDelay: {
+              "state-change": "0ms",
+              "card-tilt": "0ms",
+              "surface-enter": "0ms",
+              "surface-exit": "0ms",
+            },
+            transitionTimingFunction: {
+              "state-change": "ease-out",
+              "card-tilt": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+              "surface-enter": "cubic-bezier(0.2, 0, 0, 1)",
+              "surface-exit": "cubic-bezier(0.3, 0, 1, 1)",
+            },
+          },
+        },
+      };
+      if (typeof module !== "undefined") module.exports = globalThis.tailwind.config;
+    </script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+      rel="stylesheet"
+    />
+    <style>
+      .material-symbols-outlined,
+      .material-symbols-rounded,
+      .material-symbols-sharp,
+      .material-icons {
+        display: inline-block;
+        width: 1em;
+        height: 1em;
+        line-height: 1 !important;
+        box-sizing: content-box;
+        overflow: hidden;
+        white-space: nowrap;
+        direction: ltr;
+        vertical-align: middle;
+      }
+      .tilt-stage {
+        perspective: 1100px;
+      }
+      .tilt-card {
+        transform-style: preserve-3d;
+        transition:
+          transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
+          box-shadow 180ms ease-out;
+        box-shadow:
+          0 10px 28px -10px rgba(0, 73, 65, 0.1),
+          0 2px 6px -1px rgba(0, 73, 65, 0.05);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .tilt-card {
+          transition: none;
+          transform: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body class="bg-light-surface text-light-on-surface font-body antialiased">
+    <div
+      class="min-h-[1024px] flex bg-light-surface"
+      data-stitch-vh="min-h-[1024px]===min-h-screen"
+    >
+      <!-- Left Navigation Rail (Admin Role) -->
+      <aside
+        class="hidden lg:flex w-64 shrink-0 min-h-[1024px] bg-light-surface-container-low border-r border-light-outline-variant/60 flex-col justify-between p-gutter-lg"
+        data-stitch-vh="min-h-[1024px]===min-h-screen"
+      >
+        <div class="flex flex-col gap-gutter-xl">
+          <div class="flex items-center gap-gutter-sm">
+            <div
+              class="w-10 h-10 rounded bg-light-primary text-light-on-primary flex items-center justify-center shadow-sm"
+            >
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true"
+                >inventory</span
+              >
+            </div>
+            <div>
+              <span
+                class="font-headline text-title-md text-light-on-surface block"
+                data-design-text-token="title-md"
+                >ApotekSync AI</span
+              >
+              <span
+                class="font-body text-body-sm text-light-on-surface-variant block"
+                data-design-text-token="body-sm"
+                >Panel Admin Gudang</span
+              >
+            </div>
+          </div>
+
+          <nav aria-label="Navigasi Admin" class="flex flex-col gap-gutter-xs">
+            <a
+              href="#admin-top"
+              class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded bg-light-primary text-light-on-primary shadow-sm"
+            >
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true"
+                >package_2</span
+              >
+              <span class="font-label text-label-lg" data-design-text-token="label-lg"
+                >Penerimaan &amp; Batch</span
+              >
+            </a>
+            <a
+              href="#admin-master"
+              class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change"
+            >
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true"
+                >medication</span
+              >
+              <span class="font-label text-label-lg" data-design-text-token="label-lg"
+                >Master Obat &amp; PBF</span
+              >
+            </a>
+            <a
+              href="#admin-opname"
+              class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change"
+            >
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true"
+                >fact_check</span
+              >
+              <span class="font-label text-label-lg" data-design-text-token="label-lg"
+                >Opname Fisik</span
+              >
+            </a>
+            <a
+              href="#admin-harga"
+              class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change"
+            >
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">sell</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg"
+                >Usulan Harga</span
+              >
+            </a>
+          </nav>
+        </div>
+
+        <!-- Admin RBAC Boundary Notice (PRD Bab 7) -->
+        <div class="flex flex-col gap-gutter-sm">
+          <div
+            class="rounded-md bg-light-surface-container p-gutter-md border border-light-outline-variant/60"
+          >
+            <span
+              class="font-label text-label-sm text-light-primary block mb-1"
+              data-design-text-token="label-sm"
+              >Batas Akses Admin</span
+            >
+            <p
+              class="font-body text-body-sm text-light-on-surface-variant text-pretty"
+              data-design-text-token="body-sm"
+            >
+              Mengelola master, penerimaan batch, opname, dan usulan harga. Data laba bersih tetap
+              khusus Pemilik.
+            </p>
+          </div>
+          <div
+            class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant/60 p-gutter-md flex items-center gap-gutter-sm"
+          >
+            <div
+              class="w-9 h-9 rounded-full bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center font-label text-label-lg"
+            >
+              AD
+            </div>
+            <div>
+              <span
+                class="font-title text-title-md text-light-on-surface block"
+                data-design-text-token="title-md"
+                >Raka (Admin)</span
+              >
+              <span
+                class="font-body text-body-sm text-light-on-surface-variant block"
+                data-design-text-token="body-sm"
+                >Gudang &amp; PBF</span
+              >
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Admin Workspace -->
+      <main
+        id="admin-top"
+        class="flex-1 min-w-0 p-gutter-xl max-w-[1280px] mx-auto flex flex-col gap-gutter-lg"
+      >
+        <header class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div>
+            <div class="flex items-center gap-gutter-sm mb-1">
+              <span
+                class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-sm"
+                data-design-text-token="mono-sm"
+                >SINTETIS · ROLE: ADMIN</span
+              >
+              <span
+                class="font-body text-body-sm text-light-on-surface-variant"
+                data-design-text-token="body-sm"
+                >FR-02, FR-03, FR-05, FR-07, FR-08</span
+              >
+            </div>
+            <h1
+              class="font-headline text-headline-lg text-light-on-surface"
+              data-design-text-token="headline-lg"
+            >
+              Operasional Gudang, Penerimaan &amp; Batch
+            </h1>
+          </div>
+          <button
+            type="button"
+            onclick="document.getElementById(&#39;form-penerimaan&#39;).scrollIntoView({behavior:&#39;smooth&#39;})"
+            class="inline-flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded bg-light-primary text-light-on-primary shadow-sm font-label text-label-lg"
+          >
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_box</span>
+            <span data-design-text-token="label-lg">Catat Penerimaan Faktur</span>
+          </button>
+        </header>
+
+        <!-- Admin KPI Strip (Operational only — NO Laba/Profit per PRD Bab 7) -->
+        <section
+          aria-label="Metrik Gudang Admin"
+          class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch tilt-stage"
+        >
+          <article
+            class="js-tilt-card tilt-card rounded-md bg-light-surface-container-lowest border border-light-outline-variant/60 p-gutter-md flex flex-col justify-between gap-gutter-xs"
+          >
+            <div class="flex items-center justify-between">
+              <span
+                class="font-title text-title-md text-light-on-surface"
+                data-design-text-token="title-md"
+                >Master Obat</span
+              >
+              <span
+                class="material-symbols-outlined text-light-primary text-[20px]"
+                aria-hidden="true"
+                >medication</span
+              >
+            </div>
+            <div>
+              <p
+                class="font-headline text-headline-md text-light-on-surface tabular-nums"
+                data-design-text-token="headline-md"
+              >
+                348 SKU
+              </p>
+              <p
+                class="font-body text-body-sm text-light-on-surface-variant"
+                data-design-text-token="body-sm"
+              >
+                14 Pemasok (PBF) aktif
+              </p>
+            </div>
+          </article>
+
+          <article
+            class="js-tilt-card tilt-card rounded-md bg-light-surface-container-lowest border border-light-outline-variant/60 p-gutter-md flex flex-col justify-between gap-gutter-xs"
+          >
+            <div class="flex items-center justify-between">
+              <span
+                class="font-title text-title-md text-light-on-surface"
+                data-design-text-token="title-md"
+                >Penerimaan</span
+              >
+              <span
+                class="material-symbols-outlined text-light-secondary text-[20px]"
+                aria-hidden="true"
+                >local_shipping</span
+              >
+            </div>
+            <div>
+              <p
+                class="font-headline text-headline-md text-light-on-surface tabular-nums"
+                data-design-text-token="headline-md"
+              >
+                18 Faktur
+              </p>
+              <p
+                class="font-body text-body-sm text-light-on-surface-variant"
+                data-design-text-token="body-sm"
+              >
+                Bulan ini tercatat per batch
+              </p>
+            </div>
+          </article>
+
+          <article
+            class="js-tilt-card tilt-card rounded-md bg-light-surface-container-lowest border border-light-outline-variant/60 p-gutter-md flex flex-col justify-between gap-gutter-xs"
+          >
+            <div class="flex items-center justify-between">
+              <span
+                class="font-title text-title-md text-light-on-surface"
+                data-design-text-token="title-md"
+                >Expiry Alert</span
+              >
+              <span
+                class="material-symbols-outlined text-light-error text-[20px]"
+                aria-hidden="true"
+                >event_busy</span
+              >
+            </div>
+            <div>
+              <p
+                class="font-headline text-headline-md text-light-error tabular-nums"
+                data-design-text-token="headline-md"
+              >
+                3 Batch
+              </p>
+              <p
+                class="font-body text-body-sm text-light-on-surface-variant"
+                data-design-text-token="body-sm"
+              >
+                ≤30 hari · 2 stok rendah
+              </p>
+            </div>
+          </article>
+
+          <article
+            class="js-tilt-card tilt-card rounded-md bg-light-surface-container-lowest border border-light-outline-variant/60 p-gutter-md flex flex-col justify-between gap-gutter-xs"
+          >
+            <div class="flex items-center justify-between">
+              <span
+                class="font-title text-title-md text-light-on-surface"
+                data-design-text-token="title-md"
+                >Usulan Harga</span
+              >
+              <span
+                class="material-symbols-outlined text-light-tertiary text-[20px]"
+                aria-hidden="true"
+                >pending_actions</span
+              >
+            </div>
+            <div>
+              <p
+                class="font-headline text-headline-md text-light-tertiary tabular-nums"
+                data-design-text-token="headline-md"
+              >
+                2 Menunggu
+              </p>
+              <p
+                class="font-body text-body-sm text-light-on-surface-variant"
+                data-design-text-token="body-sm"
+              >
+                Perlu persetujuan Pemilik
+              </p>
+            </div>
+          </article>
+        </section>
+
+        <!-- 2-Column Split: Form Penerimaan Batch (FR-03) + Opname & Usulan Harga (FR-07, FR-08) -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+          <!-- Left 7 Cols: Penerimaan Per Batch -->
+          <div
+            id="form-penerimaan"
+            class="lg:col-span-7 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant/60 shadow-sm p-gutter-lg flex flex-col gap-gutter-md"
+          >
+            <div
+              class="flex items-center justify-between border-b border-light-outline-variant/60 pb-gutter-sm"
+            >
+              <div>
+                <h2
+                  class="font-headline text-headline-md text-light-on-surface"
+                  data-design-text-token="headline-md"
+                >
+                  Penerimaan Barang per Batch (FR-03)
+                </h2>
+                <p
+                  class="font-body text-body-sm text-light-on-surface-variant"
+                  data-design-text-token="body-sm"
+                >
+                  Validasi qty &gt; 0, nomor batch, harga modal, dan tanggal kedaluwarsa.
+                </p>
+              </div>
+              <span
+                class="font-mono text-mono-sm text-light-primary"
+                data-design-text-token="mono-sm"
+                >FAK-2026-115</span
+              >
+            </div>
+
+            <form
+              onsubmit="submitPenerimaan(event)"
+              class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md"
+            >
+              <div>
+                <label
+                  for="adm-pbf"
+                  class="font-label text-label-sm text-light-on-surface-variant block mb-1"
+                  >Pemasok (PBF)</label
+                >
+                <select
+                  id="adm-pbf"
+                  class="w-full rounded bg-light-surface-container-low border border-light-outline-variant/60 px-3 py-2 font-body text-body-md text-light-on-surface"
+                >
+                  <option>PT Kimia Farma Trading</option>
+                  <option>PT Anugrah Argon Medica</option>
+                  <option>PT Enseval Putera Megatrading</option>
+                </select>
+              </div>
+              <div>
+                <label
+                  for="adm-obat"
+                  class="font-label text-label-sm text-light-on-surface-variant block mb-1"
+                  >Obat (Master SKU)</label
+                >
+                <select
+                  id="adm-obat"
+                  class="w-full rounded bg-light-surface-container-low border border-light-outline-variant/60 px-3 py-2 font-body text-body-md text-light-on-surface"
+                >
+                  <option>Paracetamol 500mg (Strip)</option>
+                  <option>Amoxicillin 500mg (Strip)</option>
+                  <option>Vitamin C 1000mg (Botol)</option>
+                </select>
+              </div>
+              <div>
+                <label
+                  for="adm-batch"
+                  class="font-label text-label-sm text-light-on-surface-variant block mb-1"
+                  >Nomor Batch</label
+                >
+                <input
+                  id="adm-batch"
+                  type="text"
+                  value="BCH-2612X"
+                  required
+                  class="w-full rounded bg-light-surface-container-low border border-light-outline-variant/60 px-3 py-2 font-mono text-mono-md text-light-on-surface"
+                />
+              </div>
+              <div>
+                <label
+                  for="adm-exp"
+                  class="font-label text-label-sm text-light-on-surface-variant block mb-1"
+                  >Tanggal Expired</label
+                >
+                <input
+                  id="adm-exp"
+                  type="date"
+                  value="2027-08-15"
+                  required
+                  class="w-full rounded bg-light-surface-container-low border border-light-outline-variant/60 px-3 py-2 font-mono text-mono-md text-light-on-surface"
+                />
+              </div>
+              <div>
+                <label
+                  for="adm-qty"
+                  class="font-label text-label-sm text-light-on-surface-variant block mb-1"
+                  >Jumlah Masuk (Qty)</label
+                >
+                <input
+                  id="adm-qty"
+                  type="number"
+                  min="1"
+                  value="50"
+                  required
+                  class="w-full rounded bg-light-surface-container-low border border-light-outline-variant/60 px-3 py-2 font-mono text-mono-md text-light-on-surface"
+                />
+              </div>
+              <div>
+                <label
+                  for="adm-modal"
+                  class="font-label text-label-sm text-light-on-surface-variant block mb-1"
+                  >Harga Modal Satuan (Rp)</label
+                >
+                <input
+                  id="adm-modal"
+                  type="number"
+                  min="100"
+                  value="3200"
+                  required
+                  class="w-full rounded bg-light-surface-container-low border border-light-outline-variant/60 px-3 py-2 font-mono text-mono-md text-light-on-surface"
+                />
+              </div>
+              <div class="sm:col-span-2 flex items-center justify-between gap-gutter-sm pt-1">
+                <span
+                  id="adm-msg"
+                  class="font-body text-body-sm text-light-primary"
+                  data-design-text-token="body-sm"
+                ></span>
+                <button
+                  type="submit"
+                  class="px-gutter-md py-2.5 rounded bg-light-primary text-light-on-primary shadow-sm font-label text-label-lg"
+                >
+                  <span data-design-text-token="label-lg">Simpan Batch &amp; Tambah Stok</span>
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Right 5 Cols: Usulan Harga & Opname Fisik -->
+          <div id="admin-harga" class="lg:col-span-5 flex flex-col gap-gutter-md">
+            <div
+              class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant/60 shadow-sm p-gutter-lg flex flex-col gap-gutter-md"
+            >
+              <div>
+                <h2
+                  class="font-headline text-headline-md text-light-on-surface"
+                  data-design-text-token="headline-md"
+                >
+                  Ajukan Usulan Harga (FR-08)
+                </h2>
+                <p
+                  class="font-body text-body-sm text-light-on-surface-variant"
+                  data-design-text-token="body-sm"
+                >
+                  Harga jual baru tidak aktif sebelum disetujui Pemilik.
+                </p>
+              </div>
+              <div
+                class="rounded-md bg-light-surface-container-low p-gutter-md flex flex-wrap items-center justify-between gap-gutter-sm"
+              >
+                <div>
+                  <span
+                    class="font-title text-title-md text-light-on-surface block"
+                    data-design-text-token="title-md"
+                    >Paracetamol 500mg</span
+                  >
+                  <span
+                    class="font-body text-body-sm text-light-on-surface-variant"
+                    data-design-text-token="body-sm"
+                    >Modal baru Rp 3.200 → Usul Rp 4.800</span
+                  >
+                </div>
+                <span
+                  class="shrink-0 px-2.5 py-1 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm"
+                  data-design-text-token="label-sm"
+                  >Menunggu Pemilik</span
+                >
+              </div>
+            </div>
+
+            <div
+              id="admin-opname"
+              class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant/60 shadow-sm p-gutter-lg flex flex-col gap-gutter-sm"
+            >
+              <h2
+                class="font-headline text-headline-md text-light-on-surface"
+                data-design-text-token="headline-md"
+              >
+                Opname Fisik Terakhir (FR-07)
+              </h2>
+              <p
+                class="font-body text-body-sm text-light-on-surface-variant"
+                data-design-text-token="body-sm"
+              >
+                Selisih stok &amp; alasan tercatat ke audit trail dengan actor &amp; waktu.
+              </p>
+              <div
+                class="rounded-md bg-light-surface-container-low p-gutter-md flex items-center justify-between"
+              >
+                <div>
+                  <span
+                    class="font-title text-title-md text-light-on-surface block"
+                    data-design-text-token="title-md"
+                    >Vitamin C 1000mg</span
+                  >
+                  <span
+                    class="font-body text-body-sm text-light-on-surface-variant"
+                    data-design-text-token="body-sm"
+                    >Selisih -1 botol (rusak segel)</span
+                  >
+                </div>
+                <span
+                  class="font-mono text-mono-sm text-light-primary"
+                  data-design-text-token="mono-sm"
+                  >OPN-2026-09</span
+                >
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- Master Obat & PBF + Expiry Alert (FR-02, FR-05, FR-09) -->
+        <section
+          id="admin-master"
+          class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start"
+        >
+          <div
+            class="lg:col-span-6 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant/60 shadow-sm p-gutter-lg flex flex-col gap-gutter-md"
+          >
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div>
+                <h2
+                  class="font-headline text-headline-md text-light-on-surface"
+                  data-design-text-token="headline-md"
+                >
+                  Master Obat &amp; Pemasok (FR-02)
+                </h2>
+                <p
+                  class="font-body text-body-sm text-light-on-surface-variant"
+                  data-design-text-token="body-sm"
+                >
+                  Cari SKU, kategori, dan pemasok terdaftar.
+                </p>
+              </div>
+              <input
+                type="text"
+                oninput="filterAdminSku(this.value)"
+                placeholder="Cari SKU..."
+                aria-label="Cari SKU Admin"
+                class="rounded-full bg-light-surface-container-low border border-light-outline-variant/60 px-3 py-1.5 font-body text-body-sm text-light-on-surface"
+              />
+            </div>
+            <div id="admin-sku-list" class="flex flex-col gap-gutter-xs">
+              <div
+                data-sku="amoxicillin 500mg"
+                class="rounded bg-light-surface-container-low p-3 flex items-center justify-between"
+              >
+                <div>
+                  <span
+                    class="font-title text-title-md text-light-on-surface block"
+                    data-design-text-token="title-md"
+                    >Amoxicillin 500mg</span
+                  >
+                  <span
+                    class="font-body text-body-sm text-light-on-surface-variant"
+                    data-design-text-token="body-sm"
+                    >Antibiotik · PT Kimia Farma</span
+                  >
+                </div>
+                <span
+                  class="font-mono text-mono-sm text-light-primary"
+                  data-design-text-token="mono-sm"
+                  >SKU-001</span
+                >
+              </div>
+              <div
+                data-sku="paracetamol 500mg"
+                class="rounded bg-light-surface-container-low p-3 flex items-center justify-between"
+              >
+                <div>
+                  <span
+                    class="font-title text-title-md text-light-on-surface block"
+                    data-design-text-token="title-md"
+                    >Paracetamol 500mg</span
+                  >
+                  <span
+                    class="font-body text-body-sm text-light-on-surface-variant"
+                    data-design-text-token="body-sm"
+                    >Analgesik · PT Kalbe Farma</span
+                  >
+                </div>
+                <span
+                  class="font-mono text-mono-sm text-light-primary"
+                  data-design-text-token="mono-sm"
+                  >SKU-002</span
+                >
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="lg:col-span-6 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant/60 shadow-sm p-gutter-lg flex flex-col gap-gutter-md"
+          >
+            <div>
+              <h2
+                class="font-headline text-headline-md text-light-on-surface"
+                data-design-text-token="headline-md"
+              >
+                Pantau Batch Expiry &amp; Stok Rendah (FR-09)
+              </h2>
+              <p
+                class="font-body text-body-sm text-light-on-surface-variant"
+                data-design-text-token="body-sm"
+              >
+                Batch prioritas FEFO dan item di bawah ambang minimum.
+              </p>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <div
+                class="rounded bg-light-surface-container-low p-3 flex items-center justify-between"
+              >
+                <div>
+                  <span
+                    class="font-title text-title-md text-light-on-surface block"
+                    data-design-text-token="title-md"
+                    >Amoxicillin 500mg · BCH-2604A</span
+                  >
+                  <span
+                    class="font-body text-body-sm text-light-on-surface-variant"
+                    data-design-text-token="body-sm"
+                    >Sisa 42 strip</span
+                  >
+                </div>
+                <span
+                  class="px-2.5 py-0.5 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm"
+                  data-design-text-token="label-sm"
+                  >12 hari</span
+                >
+              </div>
+              <div
+                class="rounded bg-light-surface-container-low p-3 flex items-center justify-between"
+              >
+                <div>
+                  <span
+                    class="font-title text-title-md text-light-on-surface block"
+                    data-design-text-token="title-md"
+                    >Vitamin C 1000mg · BCH-2605F</span
+                  >
+                  <span
+                    class="font-body text-body-sm text-light-on-surface-variant"
+                    data-design-text-token="body-sm"
+                    >Stok rendah: 8 botol (ambang 15)</span
+                  >
+                </div>
+                <span
+                  class="px-2.5 py-0.5 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm"
+                  data-design-text-token="label-sm"
+                  >Stok Rendah</span
+                >
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      function filterAdminSku(q) {
+        var val = (q || "").toLowerCase();
+        document.querySelectorAll("#admin-sku-list [data-sku]").forEach(function (el) {
+          el.style.display = el.getAttribute("data-sku").indexOf(val) !== -1 ? "flex" : "none";
+        });
+      }
+      function submitPenerimaan(e) {
+        e.preventDefault();
+        var qty = document.getElementById("adm-qty").value;
+        var batch = document.getElementById("adm-batch").value;
+        document.getElementById("adm-msg").textContent =
+          "Tersimpan: +" + qty + " unit ke batch " + batch + " (audit movement tercatat).";
+      }
+      (function () {
+        document.querySelectorAll(".js-tilt-card").forEach(function (card) {
+          card.addEventListener("mousemove", function (e) {
+            var rect = card.getBoundingClientRect();
+            var x = (e.clientX - rect.left) / rect.width - 0.5;
+            var y = (e.clientY - rect.top) / rect.height - 0.5;
+            card.style.transform =
+              "rotateY(" + (x * 6).toFixed(2) + "deg) rotateX(" + (-y * 5).toFixed(2) + "deg)";
+          });
+          card.addEventListener("mouseleave", function () {
+            card.style.transform = "rotateY(0deg) rotateX(0deg)";
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>

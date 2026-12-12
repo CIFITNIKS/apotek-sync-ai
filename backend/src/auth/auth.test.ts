@@ -29,6 +29,7 @@ async function createAuthFixture() {
     ),
     findByUsername: vi.fn(async (username) => (username === account.username ? account : null)),
     recordFailedLogin: vi.fn(async () => undefined),
+    recordLoginSuccess: vi.fn(async () => undefined),
   };
   const authService = new AuthService(repository, jwtSecret);
   const salesRepository: SalesRepository = {
@@ -36,6 +37,7 @@ async function createAuthFixture() {
     createSale: vi.fn(async () => ({
       id: "00000000-0000-4000-8000-000000000301",
       invoiceNo: "00000000-0000-4000-8000-000000000301",
+      createdAt: "2026-12-06T10:00:00.000Z",
       status: "selesai",
       total: 0,
       isSynthetic: false,
@@ -53,6 +55,7 @@ async function createAuthFixture() {
       cogs: 0,
       grossProfit: 0,
       grossMargin: null,
+      monthlyBreakdown: [],
     })),
     findSaleById: vi.fn(async () => null),
     listStockMovements: vi.fn(async ({ page, limit }) => ({ items: [], page, limit, total: 0 })),

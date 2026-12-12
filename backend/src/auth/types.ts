@@ -17,5 +17,6 @@ export interface UserAccount extends AuthUser {
 export interface AuthRepository {
   findById(id: string): Promise<AuthUser | null>;
   findByUsername(username: string): Promise<UserAccount | null>;
-  recordFailedLogin(): Promise<void>;
+  recordFailedLogin(username: string): Promise<void>;
+  recordLoginSuccess(userId: string, username: string): Promise<void>;
 }

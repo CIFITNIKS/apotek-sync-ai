@@ -6,10 +6,29 @@ import {
   type SaleReceipt,
   type ValidatedCart,
 } from "../../api";
-import { errorMessage, formatCurrency } from "../../format";
+import { errorMessage } from "../../format";
+import { PosView } from "./views/PosView";
+import { StrukView } from "./views/StrukView";
+import { useDebouncedValue } from "../../hooks/useDebouncedValue";
 
-export default function CashierPanel({ token }: { token: string }) {
+export default function CashierPanel({
+  token,
+  view,
+  onReceiptReady,
+  onNewSale,
+}: {
+  token: string;
+  view: "pos" | "struk";
+  onReceiptReady?: () => void;
+  onNewSale?: () => void;
+}) {
   const [medicines, setMedicines] = useState<Medicine[]>([]);
+  const [knownMedicines, setKnownMedicines] = useState<Map<string, Medicine>>(() => new Map());
+  const [catalogSearchInput, setCatalogSearchInput] = useState("");
+  const [catalogSearch, setCatalogSearch] = useState("");
+  const [catalogPage, setCatalogPage] = useState(1);
+  const [catalogLimit, setCatalogLimit] = useState(100);
+  const [catalogTotal, setCatalogTotal] = useState(0);
   const [medicineId, setMedicineId] = useState("");
   const [qty, setQty] = useState(1);
   const [cart, setCart] = useState<SaleCartItem[]>([]);
@@ -20,14 +39,24 @@ export default function CashierPanel({ token }: { token: string }) {
   const [isLoading, setIsLoading] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const idempotencyKeyRef = useRef<string | null>(null);
+  const debouncedCatalogSearch = useDebouncedValue(catalogSearchInput, 250);
+  const firstCatalog = useRef(true);
 
   useEffect(() => {
     let isCurrent = true;
+    setIsLoading(true);
     api
-      .listMedicines(token)
+      .listMedicines(token, catalogSearch, catalogPage, { activeOnly: true })
       .then((result) => {
         if (isCurrent) {
-          setMedicines(result.items.filter((medicine) => medicine.isActive));
+          setMedicines(result.items);
+          setKnownMedicines((current) => {
+            const next = new Map(current);
+            result.items.forEach((medicine) => next.set(medicine.id, medicine));
+            return next;
+          });
+          setCatalogLimit(result.limit);
+          setCatalogTotal(result.total);
         }
       })
       .catch((loadError: unknown) => {
@@ -44,13 +73,36 @@ export default function CashierPanel({ token }: { token: string }) {
     return () => {
       isCurrent = false;
     };
-  }, [token]);
+  }, [catalogPage, catalogSearch, token]);
+
+  useEffect(() => {
+    if (firstCatalog.current) {
+      firstCatalog.current = false;
+      return;
+    }
+    setMedicineId("");
+    setCatalogPage(1);
+    setCatalogSearch(debouncedCatalogSearch.trim());
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [debouncedCatalogSearch]);
 
   function invalidatePreview() {
     setPreview(null);
     setReceipt(null);
     setSuccess("");
     idempotencyKeyRef.current = null;
+  }
+
+  function submitCatalogSearch(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setMedicineId("");
+    setCatalogPage(1);
+    setCatalogSearch(catalogSearchInput.trim());
+  }
+
+  function changeCatalogPage(page: number) {
+    setMedicineId("");
+    setCatalogPage(page);
   }
 
   function addToCart(event: FormEvent<HTMLFormElement>) {
@@ -119,7 +171,9 @@ export default function CashierPanel({ token }: { token: string }) {
       setCart([]);
       setPreview(null);
       idempotencyKeyRef.current = null;
-      setSuccess("Transaksi berhasil disimpan dan stok diperbarui.");
+      setSuccess("Transaksi berhasil disimpan. Struk siap dicetak.");
+      onReceiptReady?.();
+      window.setTimeout(() => window.print(), 350);
     } catch (saleError) {
       setError(errorMessage(saleError));
     } finally {
@@ -127,17 +181,20 @@ export default function CashierPanel({ token }: { token: string }) {
     }
   }
 
-  const medicineById = new Map(medicines.map((medicine) => [medicine.id, medicine]));
+  function startNewSale() {
+    setCart([]);
+    setPreview(null);
+    setReceipt(null);
+    setError("");
+    setSuccess("");
+    setMedicineId("");
+    setQty(1);
+    idempotencyKeyRef.current = null;
+    onNewSale?.();
+  }
 
   return (
     <section>
-      <div className="mb-6">
-        <p className="text-sm font-semibold text-emerald-700">Kasir</p>
-        <h2 className="mt-1 text-2xl font-bold tracking-tight">Transaksi penjualan</h2>
-        <p className="mt-2 text-sm text-slate-600">
-          Harga dihitung backend; stok dikurangi dengan FEFO saat transaksi disimpan.
-        </p>
-      </div>
       {error ? (
         <p className="notice-error mb-4" role="alert">
           {error}
@@ -148,160 +205,38 @@ export default function CashierPanel({ token }: { token: string }) {
           {success}
         </p>
       ) : null}
-      {isLoading ? <p className="mb-4 text-sm text-slate-500">Memuat katalog obat...</p> : null}
+      {isLoading ? (
+        <p className="mb-4 text-sm text-light-on-surface-variant">Memuat katalog obat...</p>
+      ) : null}
 
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1.3fr)_minmax(18rem,0.7fr)]">
-        <div className="panel">
-          <h3 className="panel-title">Keranjang</h3>
-          <form
-            className="mt-4 grid gap-3 sm:grid-cols-[minmax(0,1fr)_7rem_auto]"
-            onSubmit={addToCart}
-          >
-            <label className="field-label">
-              Obat
-              <select
-                className="field"
-                onChange={(event) => setMedicineId(event.target.value)}
-                required
-                value={medicineId}
-              >
-                <option value="">Pilih obat</option>
-                {medicines.map((medicine) => (
-                  <option key={medicine.id} value={medicine.id}>
-                    {medicine.name} — {formatCurrency(medicine.sellingPrice)}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label className="field-label">
-              Jumlah
-              <input
-                className="field"
-                max="100"
-                min="1"
-                onChange={(event) => setQty(Number(event.target.value))}
-                required
-                type="number"
-                value={qty}
-              />
-            </label>
-            <button className="button-secondary self-end" disabled={!medicineId} type="submit">
-              Tambah
-            </button>
-          </form>
-
-          <div className="mt-6 overflow-x-auto">
-            <table className="data-table">
-              <thead>
-                <tr>
-                  <th>Obat</th>
-                  <th>Jumlah</th>
-                  <th>Harga</th>
-                  <th />
-                </tr>
-              </thead>
-              <tbody>
-                {cart.map((item) => {
-                  const medicine = medicineById.get(item.medicineId);
-                  return (
-                    <tr key={item.medicineId}>
-                      <td className="font-semibold">{medicine?.name ?? "Obat tidak ditemukan"}</td>
-                      <td>
-                        <input
-                          aria-label={`Jumlah ${medicine?.name ?? "obat"}`}
-                          className="field w-20"
-                          max="100"
-                          min="1"
-                          onChange={(event) =>
-                            updateQty(item.medicineId, Number(event.target.value))
-                          }
-                          type="number"
-                          value={item.qty}
-                        />
-                      </td>
-                      <td>{formatCurrency(medicine?.sellingPrice ?? 0)}</td>
-                      <td className="text-right">
-                        <button
-                          aria-label={`Hapus ${medicine?.name ?? "obat"} dari keranjang`}
-                          className="text-sm font-semibold text-rose-700 hover:text-rose-900"
-                          onClick={() => removeFromCart(item.medicineId)}
-                          type="button"
-                        >
-                          Hapus
-                        </button>
-                      </td>
-                    </tr>
-                  );
-                })}
-                {cart.length === 0 ? (
-                  <tr>
-                    <td className="py-6 text-center text-slate-500" colSpan={4}>
-                      Keranjang masih kosong.
-                    </td>
-                  </tr>
-                ) : null}
-              </tbody>
-            </table>
-          </div>
-          <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-4">
-            <p className="text-sm text-slate-600">
-              {cart.length} jenis obat · total final dihitung backend
-            </p>
-            <form onSubmit={validateCart}>
-              <button
-                className="button-primary"
-                disabled={cart.length === 0 || isSubmitting}
-                type="submit"
-              >
-                {isSubmitting ? "Memvalidasi..." : "Validasi keranjang"}
-              </button>
-            </form>
-          </div>
-        </div>
-
-        <aside className="space-y-5">
-          {preview ? (
-            <section className="panel">
-              <h3 className="panel-title">Ringkasan validasi</h3>
-              <ul className="mt-4 space-y-3">
-                {preview.items.map((item) => (
-                  <li className="flex justify-between gap-3 text-sm" key={item.medicineId}>
-                    <span>
-                      {medicineById.get(item.medicineId)?.name ?? "Obat"} × {item.qty}
-                    </span>
-                    <span className="font-semibold">{formatCurrency(item.subtotal)}</span>
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-4 flex justify-between border-t border-slate-200 pt-4">
-                <span className="font-semibold">Total</span>
-                <span className="text-lg font-bold">{formatCurrency(preview.total)}</span>
-              </div>
-              <button
-                className="button-primary mt-5 w-full"
-                disabled={isSubmitting}
-                onClick={submitSale}
-                type="button"
-              >
-                {isSubmitting ? "Menyimpan..." : "Simpan penjualan"}
-              </button>
-              <p className="mt-3 text-xs leading-5 text-slate-500">
-                Jika request gagal karena koneksi, coba lagi tanpa mengubah keranjang agar
-                Idempotency-Key tetap sama.
-              </p>
-            </section>
-          ) : null}
-
-          {receipt ? (
-            <section className="panel border-emerald-200">
-              <p className="text-sm font-semibold text-emerald-700">Transaksi tersimpan</p>
-              <h3 className="mt-1 panel-title">Struk penjualan</h3>
-              <p className="mt-3 text-sm text-slate-600">No. {receipt.invoiceNo}</p>
-              <p className="mt-4 text-2xl font-bold">{formatCurrency(receipt.total)}</p>
-            </section>
-          ) : null}
-        </aside>
-      </div>
+      {view === "struk" ? (
+        <StrukView onNewSale={startNewSale} receipt={receipt} />
+      ) : (
+        <PosView
+          cart={cart}
+          catalogLimit={catalogLimit}
+          catalogPage={catalogPage}
+          catalogSearchInput={catalogSearchInput}
+          catalogTotal={catalogTotal}
+          isSubmitting={isSubmitting}
+          isLoading={isLoading}
+          knownMedicines={knownMedicines}
+          medicineId={medicineId}
+          medicines={medicines}
+          onAddToCart={addToCart}
+          onCatalogPageChange={changeCatalogPage}
+          onCatalogSearchInputChange={setCatalogSearchInput}
+          onCatalogSearchSubmit={submitCatalogSearch}
+          onMedicineChange={setMedicineId}
+          onQtyChange={setQty}
+          onRemoveFromCart={removeFromCart}
+          onUpdateQty={updateQty}
+          onValidate={validateCart}
+          onSubmitSale={() => void submitSale()}
+          preview={preview}
+          qty={qty}
+        />
+      )}
     </section>
   );
 }

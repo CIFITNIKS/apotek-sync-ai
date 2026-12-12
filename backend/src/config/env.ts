@@ -10,14 +10,21 @@ const schema = Joi.object({
   FRONTEND_ORIGIN: Joi.string()
     .uri({ scheme: ["http", "https"] })
     .required(),
+  AI_SERVICE_URL: Joi.string()
+    .uri({ scheme: ["http", "https"] })
+    .allow("")
+    .default(""),
+  SERVICE_API_TOKEN: Joi.string().allow("").default(""),
 }).unknown(true);
 
 export interface AppConfig {
+  aiServiceUrl: string;
   databaseUrl: string;
   frontendOrigin: string;
   jwtSecret: string;
   nodeEnv: "development" | "test" | "production";
   port: number;
+  serviceApiToken: string;
 }
 
 export function loadConfig(environment: NodeJS.ProcessEnv = process.env): AppConfig {
@@ -32,10 +39,12 @@ export function loadConfig(environment: NodeJS.ProcessEnv = process.env): AppCon
   }
 
   return {
+    aiServiceUrl: value.AI_SERVICE_URL,
     databaseUrl: value.DATABASE_URL,
     frontendOrigin: value.FRONTEND_ORIGIN,
     jwtSecret: value.JWT_SECRET,
     nodeEnv: value.NODE_ENV,
     port: value.PORT,
+    serviceApiToken: value.SERVICE_API_TOKEN,
   };
 }
