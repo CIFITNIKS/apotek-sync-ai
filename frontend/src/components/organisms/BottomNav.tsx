@@ -1,4 +1,4 @@
-import { NavItem, type ShellNavItem } from "../molecules/NavItem";
+﻿import { NavItem, type ShellNavItem } from "../molecules/NavItem";
 
 export type BottomNavProps = {
   items: ShellNavItem[];
@@ -10,7 +10,7 @@ export function BottomNav({ items, activeKey, onNavigate }: BottomNavProps) {
   const visible = items.filter((item) => !item.disabled).slice(0, 5);
 
   return (
-    <nav className="sticky bottom-0 z-30 border-t border-light-outline-variant/60 bg-light-surface-container-lowest/95 px-2 py-1.5 backdrop-blur lg:hidden">
+    <nav className="no-print sticky bottom-0 z-30 border-t border-light-outline-variant/60 bg-light-surface-container-lowest/95 px-2 py-1.5 backdrop-blur md:hidden">
       <div className="mx-auto flex max-w-lg items-stretch justify-around gap-1">
         {visible.map((item) => (
           <NavItem
@@ -18,6 +18,7 @@ export function BottomNav({ items, activeKey, onNavigate }: BottomNavProps) {
             icon={item.icon}
             key={item.key}
             label={item.label}
+            layoutId="bottom-nav-active"
             onClick={() => onNavigate(item.key)}
             variant="bottom"
           />

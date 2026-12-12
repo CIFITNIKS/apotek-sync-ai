@@ -29,6 +29,7 @@ async function createAuthFixture() {
     ),
     findByUsername: vi.fn(async (username) => (username === account.username ? account : null)),
     recordFailedLogin: vi.fn(async () => undefined),
+    recordLoginSuccess: vi.fn(async () => undefined),
   };
   const authService = new AuthService(repository, jwtSecret);
   const salesRepository: SalesRepository = {

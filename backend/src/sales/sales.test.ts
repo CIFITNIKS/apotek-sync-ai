@@ -26,6 +26,7 @@ async function createSalesFixture(role: UserRole = "kasir", medicines: SaleMedic
     ),
     findByUsername: vi.fn(async (username) => (username === account.username ? account : null)),
     recordFailedLogin: vi.fn(async () => undefined),
+    recordLoginSuccess: vi.fn(async () => undefined),
   };
   const salesRepository: SalesRepository = {
     findMedicines: vi.fn(async (ids) => medicines.filter((medicine) => ids.includes(medicine.id))),

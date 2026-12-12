@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 import { createApp } from "./app.js";
 import type { AuthRepository } from "./auth/types.js";
 import type { InventoryRepository } from "./inventory/types.js";
+import type { InsightsRepository } from "./insights/types.js";
 import type { SalesRepository } from "./sales/types.js";
 
 const authRepository: AuthRepository = {
@@ -66,12 +67,24 @@ const inventoryRepository: InventoryRepository = {
   })),
   listExpiringBatches: vi.fn(async () => []),
 };
+const insightsRepository: InsightsRepository = {
+  getTopSelling: vi.fn(async () => ({ available: false, generatedAt: null, items: [] })),
+  getForecast: vi.fn(async () => ({ available: false, generatedAt: null, items: [] })),
+  getRestockRecommendations: vi.fn(async () => ({
+    available: false,
+    generatedAt: null,
+    items: [],
+  })),
+  getPembukuanRows: vi.fn(async () => []),
+};
 
 function createTestApp(checkDatabase: () => Promise<void>) {
   return createApp({
+    aiService: { serviceUrl: "", serviceToken: "", timeoutMs: 1_000 },
     authRepository,
     checkDatabase,
     frontendOrigin: "http://localhost:5173",
+    insightsRepository,
     inventoryRepository,
     jwtSecret: "0123456789abcdef0123456789abcdef",
     salesRepository,
@@ -111,6 +124,16 @@ describe("system endpoints", () => {
       .send("{");
 
     expect(response.status).toBe(400);
+    expect(response.body.error.code).toBe("VALIDATION_ERROR");
+  });
+
+  it("returns 413 for an oversized JSON body", async () => {
+    const response = await request(createTestApp(async () => undefined))
+      .post("/api/v1/auth/login")
+      .set("Content-Type", "application/json")
+      .send({ padding: "x".repeat(120_000) });
+
+    expect(response.status).toBe(413);
     expect(response.body.error.code).toBe("VALIDATION_ERROR");
   });
 });

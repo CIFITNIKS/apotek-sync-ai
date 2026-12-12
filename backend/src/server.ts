@@ -30,6 +30,7 @@ const app = createApp({
   inventoryRepository: createPgInventoryRepository(pool),
   jwtSecret: config.jwtSecret,
   salesRepository: createPgSalesRepository(pool),
+  pool,
 });
 
 const server = app.listen(config.port, () => {

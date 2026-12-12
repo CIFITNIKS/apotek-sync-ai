@@ -1,4 +1,5 @@
-import type { ReactNode } from "react";
+﻿import type { ReactNode } from "react";
+import { motion, useReducedMotion } from "motion/react";
 import { Icon, type IconName } from "../atoms/Icon";
 
 export type NavItemProps = {
@@ -9,6 +10,7 @@ export type NavItemProps = {
   badge?: ReactNode;
   onClick?: () => void;
   variant?: "rail" | "top" | "bottom";
+  layoutId?: string;
 };
 
 export type ShellNavItem = {
@@ -29,13 +31,15 @@ export function NavItem({
   badge,
   onClick,
   variant = "rail",
+  layoutId,
 }: NavItemProps) {
+  const reduce = useReducedMotion();
   const base =
-    "flex items-center gap-3 text-sm font-medium transition duration-120 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary";
+    "relative flex items-center gap-3 text-sm font-medium transition duration-120 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary";
   const state = disabled
     ? "cursor-not-allowed text-light-on-surface-variant opacity-50"
     : active
-      ? "bg-light-primary-container text-light-on-primary-container shadow-sm"
+      ? "text-light-primary"
       : "text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface";
 
   const layout =
@@ -53,9 +57,24 @@ export function NavItem({
       onClick={onClick}
       type="button"
     >
-      <Icon className="size-5 shrink-0" name={icon} />
-      <span className={variant === "bottom" ? "leading-tight" : "truncate"}>{label}</span>
-      {badge}
+      {active && layoutId && !reduce ? (
+        <motion.span
+          className="absolute inset-0 rounded-md bg-light-secondary-container shadow-sm"
+          layoutId={layoutId}
+          transition={{ type: "spring", stiffness: 420, damping: 36 }}
+        />
+      ) : active ? (
+        <span className="absolute inset-0 rounded-md bg-light-secondary-container shadow-sm" />
+      ) : null}
+      <Icon className="relative z-[1] size-5 shrink-0" name={icon} />
+      <span
+        className={["relative z-[1]", variant === "bottom" ? "leading-tight" : "truncate"].join(
+          " ",
+        )}
+      >
+        {label}
+      </span>
+      {badge ? <span className="relative z-[1]">{badge}</span> : null}
     </button>
   );
 }

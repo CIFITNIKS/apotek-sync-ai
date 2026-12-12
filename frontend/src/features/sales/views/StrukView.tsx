@@ -1,7 +1,7 @@
 import type { SaleReceipt } from "../../../api";
 import { ReceiptCard } from "../components/ReceiptCard";
 
-export function StrukView({ receipt }: { receipt: SaleReceipt | null }) {
+export function StrukView({ receipt, onNewSale }: { receipt: SaleReceipt | null; onNewSale?: () => void }) {
   if (!receipt) {
     return (
       <section className="panel">
@@ -13,5 +13,5 @@ export function StrukView({ receipt }: { receipt: SaleReceipt | null }) {
     );
   }
 
-  return <ReceiptCard receipt={receipt} />;
+  return <ReceiptCard onNewSale={onNewSale} receipt={receipt} />;
 }

@@ -1,0 +1,109 @@
+﻿import { useEffect, useState } from "react";
+import { api, type RestockItem } from "../../api";
+import { errorMessage } from "../../format";
+import { Icon } from "../../components/atoms/Icon";
+
+export function RestockCard({ token }: { token: string }) {
+  const [items, setItems] = useState<RestockItem[]>([]);
+  const [available, setAvailable] = useState<boolean | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    let live = true;
+    api
+      .getRestockRecommendations(token)
+      .then((res) => {
+        if (!live) return;
+        setAvailable(res.available);
+        setItems(res.items);
+      })
+      .catch((e: unknown) => {
+        if (live) setError(errorMessage(e));
+      })
+      .finally(() => {
+        if (live) setLoading(false);
+      });
+    return () => {
+      live = false;
+    };
+  }, [token]);
+
+  return (
+    <section className="panel">
+      <div className="mb-4 flex items-start gap-3">
+        <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-light-secondary-container text-light-primary">
+          <Icon name="package" />
+        </span>
+        <div>
+          <h3 className="panel-title">Saran restock</h3>
+          <p className="mt-1 text-sm text-light-on-surface-variant">
+            Berdasarkan rata-rata penjualan 30 hari dan stok tersedia.
+          </p>
+        </div>
+      </div>
+
+      {loading ? (
+        <div className="space-y-2">
+          <div className="skeleton h-10 w-full" />
+          <div className="skeleton h-10 w-full" />
+          <div className="skeleton h-10 w-5/6" />
+        </div>
+      ) : null}
+      {error ? (
+        <p className="notice-error" role="alert">
+          {error}
+        </p>
+      ) : null}
+      {!loading && !error && available === false ? (
+        <p className="rounded-xl bg-light-surface-container-low p-4 text-sm text-light-on-surface-variant">
+          Belum ada rekomendasi restock (data analitik belum tersedia).
+        </p>
+      ) : null}
+      {!loading && !error && available && items.length === 0 ? (
+        <p className="rounded-xl bg-light-surface-container-low p-4 text-sm text-light-on-surface-variant">
+          Stok aman. Tidak ada obat yang perlu direstock saat ini.
+        </p>
+      ) : null}
+      {!loading && items.length > 0 ? (
+        <div className="overflow-x-auto">
+          <table className="data-table min-w-[28rem]">
+            <thead>
+              <tr>
+                <th>Obat</th>
+                <th>Stok</th>
+                <th>Hari cover</th>
+                <th>Saran qty</th>
+              </tr>
+            </thead>
+            <tbody>
+              {items.slice(0, 8).map((item) => (
+                <tr key={item.medicineId}>
+                  <td className="font-semibold">{item.medicineName}</td>
+                  <td>{item.availableStock}</td>
+                  <td>
+                    {item.daysOfCover === null ? (
+                      <span className="text-light-on-surface-variant">-</span>
+                    ) : (
+                      <span className={item.daysOfCover <= 7 ? "font-semibold text-warning" : ""}>
+                        {new Intl.NumberFormat("id-ID", { maximumFractionDigits: 1 }).format(
+                          item.daysOfCover,
+                        )}{" "}
+                        hari
+                      </span>
+                    )}
+                  </td>
+                  <td>
+                    <span className="inline-flex items-center rounded-full bg-light-secondary-container px-2.5 py-1 text-xs font-bold text-light-primary">
+                      +{item.suggestedQty}
+                    </span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ) : null}
+    </section>
+  );
+}

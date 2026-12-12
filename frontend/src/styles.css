@@ -1,4 +1,4 @@
-@import "tailwindcss";
+﻿@import "tailwindcss";
 
 @theme {
   --color-accent: #d9822b;
@@ -158,22 +158,64 @@ body {
   background: var(--color-light-background);
 }
 
+@keyframes shimmer {
+  0% {
+    background-position: -400px 0;
+  }
+  100% {
+    background-position: 400px 0;
+  }
+}
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.6;
+  }
+  70% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+}
+@keyframes typing-bounce {
+  0%,
+  80%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.35;
+  }
+  40% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @media print {
   @page {
     margin: 12mm;
   }
-
   body * {
     visibility: hidden !important;
   }
-
   .receipt-print,
   .receipt-print *,
   .dashboard-print,
   .dashboard-print * {
     visibility: visible !important;
   }
-
   .receipt-print {
     position: absolute;
     top: 0;
@@ -184,7 +226,6 @@ body {
     padding: 0 !important;
     box-shadow: none !important;
   }
-
   .dashboard-print {
     position: absolute;
     top: 0;
@@ -196,21 +237,18 @@ body {
     padding: 0 !important;
     box-shadow: none !important;
   }
-
-  .no-print {
+  .no-print,
+  .chat-float {
     display: none !important;
   }
-
   .dashboard-print .panel,
   .dashboard-print .metric-card {
     break-inside: avoid;
     box-shadow: none !important;
   }
-
   .dashboard-print .overflow-x-auto {
     overflow: visible !important;
   }
-
   .dashboard-print .revenue-chart {
     min-width: 0 !important;
     width: 100% !important;
@@ -221,81 +259,71 @@ body {
   .field {
     @apply block w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2.5 text-sm text-light-on-surface outline-none transition placeholder:text-light-outline focus:border-light-primary focus:ring-2 focus:ring-light-secondary-container;
   }
-
   .field-label {
     @apply block space-y-2 text-label-lg text-light-on-surface;
   }
-
   .check-label {
     @apply flex items-center gap-2 text-label-lg font-normal text-light-on-surface;
   }
-
   .check-label input {
     @apply size-4 accent-light-primary;
   }
-
   .button-primary {
-    @apply inline-flex items-center justify-center rounded-md bg-light-primary px-4 py-2.5 text-sm font-semibold text-light-on-primary shadow-sm transition duration-120 ease-out hover:-translate-y-px hover:bg-light-primary-container hover:shadow-md active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-2 rounded-md bg-light-primary px-4 py-2.5 text-sm font-semibold text-light-on-primary shadow-sm transition duration-120 ease-out hover:-translate-y-px hover:bg-light-primary-container hover:shadow-md active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-50;
   }
-
   .button-secondary {
-    @apply inline-flex items-center justify-center rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-4 py-2.5 text-sm font-semibold text-light-on-surface shadow-sm transition duration-120 ease-out hover:-translate-y-px hover:border-light-outline hover:bg-light-surface-container-low hover:shadow-md active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-2 rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-4 py-2.5 text-sm font-semibold text-light-on-surface shadow-sm transition duration-120 ease-out hover:-translate-y-px hover:border-light-outline hover:bg-light-surface-container-low hover:shadow-md active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-50;
   }
-
   .panel {
     @apply rounded-xl border border-light-outline-variant/60 bg-light-surface-container-lowest p-4 shadow-[0_8px_24px_rgba(0,73,65,0.05)] sm:p-6;
   }
-
   .panel-title {
     @apply font-display text-headline-md text-light-on-surface;
   }
-
   .tab-button {
     @apply rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-4 py-2 text-label-lg text-light-on-surface-variant shadow-sm transition duration-120 ease-out hover:-translate-y-px hover:border-light-secondary hover:text-light-primary hover:shadow-md;
   }
-
   .tab-button-active {
     @apply border-light-primary bg-light-primary text-light-on-primary hover:bg-light-primary-container hover:text-light-on-primary;
   }
-
   .notice-error {
     @apply rounded-md border border-light-error-container bg-light-error-container px-4 py-3 text-label-lg text-light-on-error-container;
   }
-
   .notice-success {
     @apply rounded-md border border-light-secondary-container bg-light-secondary-container px-4 py-3 text-label-lg text-success;
   }
-
   .data-table {
     @apply w-full min-w-[36rem] border-collapse text-left text-sm;
   }
-
   .data-table th {
     @apply border-b border-light-outline-variant px-3 py-3 text-label-sm text-light-on-surface-variant;
   }
-
   .data-table td {
     @apply border-b border-light-surface-container-high px-3 py-3 text-light-on-surface-variant;
   }
-
-  .status-badge {
-    @apply inline-flex rounded-full bg-light-secondary-container px-2.5 py-1 text-label-sm text-light-primary;
+  .data-table tbody tr {
+    @apply transition-colors hover:bg-light-surface-container-low;
   }
-
+  .status-badge {
+    @apply inline-flex items-center gap-1 rounded-full bg-light-secondary-container px-2.5 py-1 text-label-sm text-light-primary;
+  }
   .status-danger {
     @apply bg-light-error-container text-light-on-error-container;
   }
-
   .status-warning {
     @apply bg-light-tertiary-container text-light-on-tertiary-container;
   }
-
   .eyebrow {
     @apply text-label-lg uppercase tracking-[0.18em] text-light-primary;
   }
-
   .page-title {
     @apply font-display text-display-lg-mobile text-light-on-surface sm:text-headline-lg;
+  }
+  .skeleton {
+    background: linear-gradient(90deg, #eceeec 25%, #f7faf8 37%, #eceeec 63%);
+    background-size: 800px 100%;
+    animation: shimmer 1.4s infinite linear;
+    border-radius: 8px;
   }
 }
 
@@ -307,7 +335,6 @@ body {
   padding-bottom: 0.5rem;
   scrollbar-width: thin;
 }
-
 .manager-navigation .tab-button {
   flex-shrink: 0;
 }
@@ -317,24 +344,21 @@ body {
     transform var(--duration-card-tilt) var(--ease-card-tilt),
     box-shadow var(--duration-card-tilt) var(--ease-card-tilt);
 }
-
 .revenue-chart-bar {
   transition: filter 160ms ease;
+  transform-box: fill-box;
+  transform-origin: bottom;
 }
-
 .revenue-chart-month:hover .revenue-chart-bar {
   filter: brightness(1.08) saturate(1.12);
 }
-
 .tilt-stage {
   perspective: 1000px;
 }
-
 .tilt-card {
   transform-style: preserve-3d;
   transition: transform var(--duration-card-tilt) var(--ease-card-tilt);
 }
-
 .tilt-card[data-tilting="true"] {
   transition: none;
 }

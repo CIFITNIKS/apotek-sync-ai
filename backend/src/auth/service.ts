@@ -29,9 +29,11 @@ export class AuthService {
     );
 
     if (!account || !account.isActive || !passwordMatches) {
-      await this.repository.recordFailedLogin();
+      await this.repository.recordFailedLogin(username);
       throw new ApiError(401, "UNAUTHENTICATED", "Username atau password tidak valid");
     }
+
+    await this.repository.recordLoginSuccess(account.id, account.username);
 
     const accessToken = await new SignJWT({})
       .setProtectedHeader({ alg: "HS256" })

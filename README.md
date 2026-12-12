@@ -28,9 +28,9 @@ production. API menyediakan ringkasan stok per obat/batch serta ringkasan penjua
 khusus Owner, termasuk rincian omzet bulanan untuk grafik perbandingan. UI menampilkan stok dan detail
 batch untuk Owner/Admin, dashboard omzet bulanan dengan pilihan satu tahun penuh (12 bulan) atau
 rentang bulan hingga 5 tahun. Grafik memakai ringkasan transaksi selesai dari database, bukan data
-visual statis; tersedia ekspor Excel dan cetak/simpan PDF untuk Owner. Dashboard menampilkan ikon
-kontekstual pada filter, ringkasan, dan aksi; riwayat transaksi Owner/Admin tetap tanpa HPP/modal.
-Insight Data Science belum terhubung.
+visual statis; tersedia ekspor Excel (Ringkasan Omzet + sheet Pembukuan per bulan) dan cetak/simpan
+PDF untuk Owner. Dashboard menampilkan ikon kontekstual pada filter, ringkasan, dan aksi; riwayat
+transaksi Owner/Admin tetap tanpa HPP/modal. Insight Data Science belum terhubung.
 
 Frontend untuk login, pencarian master obat, validasi/penjualan kasir, struk rinci yang dapat dicetak,
 penerimaan batch, expiry, stok, riwayat transaksi Owner/Admin, ringkasan penjualan Owner, dan
@@ -49,7 +49,7 @@ layanan FastAPI belum berjalan.
 ## Teknologi
 
 - Frontend: React, TypeScript, Vite, Tailwind CSS.
-- Ekspor workbook Excel: SheetJS-compatible `@e965/xlsx`; cetak laporan dapat disimpan sebagai PDF dari dialog browser.
+- Ekspor workbook Excel: `xlsx-js-style` (Ringkasan Omzet + sheet Pembukuan gaya apotek); cetak laporan dapat disimpan sebagai PDF dari dialog browser.
 - Backend: Node.js, TypeScript, Express, Joi, PostgreSQL, JWT, bcrypt.
 - Database: PostgreSQL melalui Docker Compose; schema menggunakan migration versioned.
 - Planned, belum tersedia di repository: layanan Data Science Python dan layanan Gen AI REST API.
@@ -114,7 +114,7 @@ Semua endpoint memakai prefix `/api/v1`.
 | Ringkasan penjualan   | `GET /sales/summary?from=YYYY-MM-DD&to=YYYY-MM-DD`                                             | Owner                                       |
 | Pergerakan stok       | `GET /sales/stock-movements`                                                                   | Owner/Admin                                 |
 | Insights Data Science | `GET /insights/top-selling`, `GET /insights/forecast`, `GET /insights/restock-recommendations` | Owner/Admin                                 |
-| Ekspor pembukuan      | `GET /export/pembukuan.csv?from=YYYY-MM-DD&to=YYYY-MM-DD`                                      | Owner/Admin                                 |
+| Ekspor pembukuan      | `GET /export/pembukuan` (JSON), `GET /export/pembukuan.csv?from=YYYY-MM-DD&to=YYYY-MM-DD`      | Owner/Admin                                 |
 | Asisten AI            | `POST /ai/chat`                                                                                | Semua role terautentikasi (sementara)       |
 
 `POST /sales` menyimpan transaksi, snapshot harga jual/modal, pengurangan stok FEFO, dan stock

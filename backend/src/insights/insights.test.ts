@@ -44,6 +44,7 @@ async function createInsightsFixture(role: UserRole = "pemilik") {
     ),
     findByUsername: vi.fn(async (username) => (username === account.username ? account : null)),
     recordFailedLogin: vi.fn(async () => undefined),
+    recordLoginSuccess: vi.fn(async () => undefined),
   };
   const salesRepository: SalesRepository = {
     findMedicines: vi.fn(async () => []),
@@ -217,7 +218,40 @@ describe("insights endpoints", () => {
   });
 });
 
-describe("pembukuan CSV export", () => {
+describe("pembukuan export", () => {
+  it("returns JSON rows for the requested range", async () => {
+    const { accessToken, app, insightsRepository } = await createInsightsFixture();
+    vi.mocked(insightsRepository.getPembukuanRows).mockResolvedValueOnce([
+      {
+        tanggal: "2026-12-01",
+        namaObat: "Paracetamol 500mg",
+        terjual: 3,
+        sisaStok: 10,
+        pemasukan: 15000,
+      },
+    ]);
+
+    const response = await request(app)
+      .get("/api/v1/export/pembukuan?from=2026-12-01&to=2026-12-31")
+      .set("Authorization", `Bearer ${accessToken}`);
+
+    expect(response.status).toBe(200);
+    expect(insightsRepository.getPembukuanRows).toHaveBeenCalledWith("2026-12-01", "2026-12-31");
+    expect(response.body).toEqual({
+      from: "2026-12-01",
+      to: "2026-12-31",
+      items: [
+        {
+          tanggal: "2026-12-01",
+          namaObat: "Paracetamol 500mg",
+          terjual: 3,
+          sisaStok: 10,
+          pemasukan: 15000,
+        },
+      ],
+    });
+  });
+
   it("returns the contracted CSV format with attachment headers", async () => {
     const { accessToken, app, insightsRepository } = await createInsightsFixture();
     vi.mocked(insightsRepository.getPembukuanRows).mockResolvedValueOnce([

@@ -28,6 +28,7 @@ async function createInventoryFixture(role: UserRole = "admin") {
     ),
     findByUsername: vi.fn(async (username) => (username === account.username ? account : null)),
     recordFailedLogin: vi.fn(async () => undefined),
+    recordLoginSuccess: vi.fn(async () => undefined),
   };
   const inventoryRepository: InventoryRepository = {
     listCategories: vi.fn(async () => [{ id: categoryId, name: "Sintetis" }]),
@@ -109,6 +110,7 @@ describe("inventory endpoints", () => {
     expect(response.status).toBe(200);
     expect(inventoryRepository.listMedicines).toHaveBeenCalledWith({
       search: "synthetic",
+      activeOnly: false,
       page: 2,
       limit: 5,
     });
@@ -165,7 +167,7 @@ describe("inventory endpoints", () => {
 
     expect(response.status).toBe(200);
     expect(response.body).toEqual({ id: categoryId, name: "Kategori Baru" });
-    expect(inventoryRepository.updateCategory).toHaveBeenCalledWith(categoryId, "Kategori Baru");
+    expect(inventoryRepository.updateCategory).toHaveBeenCalledWith(categoryId, "Kategori Baru", expect.any(String));
   });
 
   it("allows managers to rename or deactivate a supplier", async () => {
@@ -190,7 +192,7 @@ describe("inventory endpoints", () => {
     expect(inventoryRepository.updateSupplier).toHaveBeenCalledWith(supplierId, {
       name: "Pemasok Nonaktif",
       isActive: false,
-    });
+    }, expect.any(String));
   });
 
   it("allows managers to update medicine fields and deactivate it", async () => {
@@ -273,7 +275,7 @@ describe("inventory endpoints", () => {
     expect(inventoryRepository.createGoodsReceipt).not.toHaveBeenCalled();
   });
 
-  it("accepts a synthetic receipt for a manager", async () => {
+  it("forces receipt isSynthetic to false (data hygiene) even if client sends true", async () => {
     const { accessToken, app, inventoryRepository } = await createInventoryFixture("admin");
     const receipt = {
       supplierId,
@@ -285,7 +287,7 @@ describe("inventory endpoints", () => {
           batchNumber: "BATCH-SINTETIS-03",
           qty: 5,
           unitCost: 700,
-          expiresOn: "2027-12-31",
+          expiresOn: "2099-12-31",
         },
       ],
     };
@@ -297,7 +299,7 @@ describe("inventory endpoints", () => {
 
     expect(response.status).toBe(201);
     expect(inventoryRepository.createGoodsReceipt).toHaveBeenCalledWith(
-      { ...receipt, items: receipt.items },
+      { ...receipt, isSynthetic: false, items: receipt.items },
       userId,
     );
   });
@@ -347,6 +349,7 @@ describe("inventory endpoints", () => {
     expect(response.status).toBe(200);
     expect(inventoryRepository.listStock).toHaveBeenCalledWith({
       search: "synthetic",
+      activeOnly: false,
       page: 2,
       limit: 5,
     });

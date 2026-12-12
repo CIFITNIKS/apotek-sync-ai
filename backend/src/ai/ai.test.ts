@@ -85,6 +85,7 @@ async function createAiFixture(role: UserRole = "kasir", aiService: AiServiceCon
     ),
     findByUsername: vi.fn(async (username) => (username === account.username ? account : null)),
     recordFailedLogin: vi.fn(async () => undefined),
+    recordLoginSuccess: vi.fn(async () => undefined),
   };
   const app = createApp({
     aiService,
@@ -213,7 +214,10 @@ describe("POST /ai/chat", () => {
       .send({ question: "Berapa omzet kemarin?" });
 
     expect(response.status).toBe(503);
-    expect(response.body.status).toBe("service_unavailable");
+    expect(response.body).toEqual({
+      status: "service_unavailable",
+      message: "Layanan asisten AI sedang tidak dapat dihubungi, coba lagi nanti.",
+    });
   });
 
   it("maps an upstream timeout to timeout", async () => {
@@ -258,6 +262,9 @@ describe("POST /ai/chat", () => {
       .send({ question: "Berapa omzet kemarin?" });
 
     expect(response.status).toBe(503);
-    expect(response.body.status).toBe("service_unavailable");
+    expect(response.body).toEqual({
+      status: "service_unavailable",
+      message: "Layanan asisten AI sedang tidak dapat dihubungi, coba lagi nanti.",
+    });
   });
 });

@@ -44,6 +44,7 @@ export interface SaleSummary {
   total: number;
   isSynthetic: boolean;
   createdAt: string;
+  cashierName?: string | null;
 }
 
 export interface SaleDetail extends SaleSummary {

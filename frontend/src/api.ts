@@ -75,6 +75,7 @@ export interface PriceHistoryEntry {
   newPrice: number;
   reason: string | null;
   actorId: string;
+  actorName?: string | null;
   createdAt: string;
 }
 
@@ -137,7 +138,50 @@ export interface SaleSummary {
   total: number;
   isSynthetic: boolean;
   createdAt: string;
+  cashierName?: string | null;
 }
+
+export interface SaleDetail extends SaleSummary {
+  items: Array<{
+    medicineId: string;
+    batchId: string;
+    medicineName: string;
+    unit: string;
+    qty: number;
+    unitPrice: number;
+    subtotal: number;
+  }>;
+}
+
+export interface AuditLog {
+  id: string;
+  actorId: string | null;
+  actorName: string | null;
+  action: string;
+  entityType: string | null;
+  entityId: string | null;
+  reason: string | null;
+  metadata: Record<string, unknown>;
+  createdAt: string;
+}
+export interface AuditListResult { items: AuditLog[]; page: number; limit: number; total: number; }
+
+export interface ReceiptListItem {
+  id: string;
+  invoiceNo: string;
+  supplierId: string;
+  supplierName: string;
+  receivedBy: string;
+  receivedByName: string | null;
+  createdAt: string;
+  itemCount: number;
+  totalQty: number;
+}
+export interface ReceiptListResult { items: ReceiptListItem[]; page: number; limit: number; total: number; }
+export interface ReceiptDetail extends ReceiptListItem {
+  items: Array<{ medicineId:string; medicineName:string; unit:string; batchId:string; batchNumber:string; qty:number; unitCost:number; expiresOn:string; }>;
+}
+export interface StockAdjustmentResult { batchId:string; medicineId:string; batchNumber:string; qtyBefore:number; qtyAfter:number; delta:number; }
 
 export interface SalesListResult {
   items: SaleSummary[];
@@ -155,18 +199,55 @@ export interface UpdateMedicineInput {
   reason?: string;
 }
 
-export interface SalesSummary {
+export interface PembukuanRow {
+  tanggal: string;
+  namaObat: string;
+  terjual: number;
+  sisaStok: number;
+  pemasukan: number;
+}
+
+export interface PembukuanResult {
   from: string;
   to: string;
-  currency: "IDR";
-  transactionCount: number;
-  unitsSold: number;
-  dataSource: "synthetic" | "operational" | "mixed" | "empty";
-  revenue: number;
-  cogs: number;
-  grossProfit: number;
-  grossMargin: number | null;
+  items: PembukuanRow[];
 }
+
+export interface RestockItem {
+  medicineId: string;
+  medicineName: string;
+  avgDailySales30d: number;
+  availableStock: number;
+  daysOfCover: number | null;
+  suggestedQty: number;
+  isAssumption: boolean;
+  reason: string;
+}
+
+export type RestockResult =
+  | { available: false; generatedAt: null; items: [] }
+  | {
+      available: true;
+      generatedAt: string;
+      leadTimeDays: null;
+      leadTimeAssumption: string;
+      items: RestockItem[];
+    };
+
+export interface AiChatOk {
+  status: "ok";
+  intent: string;
+  confidence: number;
+  answer: string;
+  sources: unknown[];
+}
+
+export interface AiChatStatus {
+  status: "low_confidence" | "out_of_scope" | "empty_data" | "timeout" | "service_unavailable";
+  message?: string;
+}
+
+export type AiChatResponse = AiChatOk | AiChatStatus;
 
 export interface ReceiptInput {
   supplierId: string;
@@ -253,12 +334,34 @@ export const api = {
     token: string,
     search = "",
     page = 1,
+    opts?: { activeOnly?: boolean; limit?: number },
   ): Promise<{ items: Medicine[]; page: number; limit: number; total: number }> {
-    const params = new URLSearchParams({ page: String(page), limit: "100" });
+    const params = new URLSearchParams({ page: String(page), limit: String(opts?.limit ?? 100) });
     if (search.trim()) {
       params.set("search", search.trim());
     }
+    if (opts?.activeOnly) {
+      params.set("activeOnly", "true");
+    }
     return request(`/medicines?${params.toString()}`, token);
+  },
+  async downloadPembukuanCsv(token: string, from: string, to: string): Promise<string> {
+    const params = new URLSearchParams({ from, to });
+    const response = await fetch(`${apiBaseUrl}/export/pembukuan.csv?${params.toString()}`, {
+      headers: { Accept: "text/csv", Authorization: `Bearer ${token}` },
+    });
+    if (!response.ok) {
+      const text = await response.text();
+      let message = `Permintaan gagal (HTTP ${response.status})`;
+      try {
+        const payload = JSON.parse(text) as { error?: { message?: string } };
+        message = payload.error?.message ?? message;
+      } catch {
+        /* ignore */
+      }
+      throw new Error(message);
+    }
+    return response.text();
   },
   listInventoryStock(token: string, search = "", page = 1): Promise<StockListResult> {
     const params = new URLSearchParams({ page: String(page), limit: "20" });
@@ -297,7 +400,28 @@ export const api = {
     return request(`/medicines/${medicineId}/price-history?page=1&limit=20`, token);
   },
   createReceipt(token: string, input: ReceiptInput): Promise<unknown> {
-    return request("/receipts", token, input);
+    return request("/receipts", token, { ...input, isSynthetic: false });
+  },
+  listReceipts(token: string, page = 1, limit = 20): Promise<ReceiptListResult> {
+    return request(`/receipts?page=${page}&limit=${limit}`, token);
+  },
+  getReceipt(token: string, id: string): Promise<ReceiptDetail> {
+    return request(`/receipts/${id}`, token);
+  },
+  createStockAdjustment(token: string, input: { batchId: string; qtyPhysical: number; reason: string }): Promise<StockAdjustmentResult> {
+    return request("/stock-adjustments", token, input);
+  },
+  listAuditLogs(token: string, params: Record<string, string | number | undefined> = {}): Promise<AuditListResult> {
+    const q = new URLSearchParams();
+    Object.entries(params).forEach(([k, v]) => { if (v !== undefined && v !== "") q.set(k, String(v)); });
+    const qs = q.toString();
+    return request(`/audit/logs${qs ? `?${qs}` : ""}`, token);
+  },
+  getAuditActivity(token: string, limit = 15): Promise<{ items: AuditLog[] }> {
+    return request(`/audit/activity?limit=${limit}`, token);
+  },
+  getSale(token: string, id: string): Promise<SaleDetail> {
+    return request(`/sales/${id}`, token);
   },
   listExpiringBatches(
     token: string,
@@ -308,6 +432,47 @@ export const api = {
   getSalesSummary(token: string, from: string, to: string): Promise<SalesSummary> {
     const params = new URLSearchParams({ from, to });
     return request(`/sales/summary?${params.toString()}`, token);
+  },
+  getPembukuan(token: string, from: string, to: string): Promise<PembukuanResult> {
+    const params = new URLSearchParams({ from, to });
+    return request(`/export/pembukuan?${params.toString()}`, token);
+  },
+  getRestockRecommendations(token: string): Promise<RestockResult> {
+    return request("/insights/restock-recommendations", token);
+  },
+  async askAi(token: string, question: string): Promise<AiChatResponse> {
+    const response = await fetch(`${apiBaseUrl}/ai/chat`, {
+      method: "POST",
+      headers: {
+        Accept: "application/json",
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ question }),
+    });
+    const text = await response.text();
+    let payload: unknown;
+    try {
+      payload = text ? JSON.parse(text) : null;
+    } catch {
+      throw new Error(`Backend mengirim respons yang tidak valid (HTTP ${response.status})`);
+    }
+    const obj = payload as {
+      status?: string;
+      message?: string;
+      error?: { message?: string };
+    } | null;
+    if (response.ok) return payload as AiChatResponse;
+    if (obj && typeof obj.status === "string" && obj.status !== "ok") {
+      return obj as AiChatResponse;
+    }
+    throw new Error(obj?.error?.message ?? `Permintaan gagal (HTTP ${response.status})`);
+  },
+  async listStockMovements(token: string, page = 1, limit = 20) {
+    const q = new URLSearchParams({ page: String(page), limit: String(limit) });
+    return request<{ items: { id:string; medicineName:string; batchNumber:string|null; movementType:string; qtyDelta:number; reason:string|null; refType:string|null; actorName:string|null; createdAt:string }[]; page:number; limit:number; total:number }>(
+      `/stock-movements?${q.toString()}`, token,
+    );
   },
   validateSale(token: string, items: SaleCartItem[]): Promise<ValidatedCart> {
     return request("/sales/validate", token, { items });

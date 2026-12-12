@@ -3,6 +3,8 @@ import Joi from "joi";
 import { authenticate, requireRoles } from "../auth/middleware.js";
 import type { AuthService } from "../auth/service.js";
 import { ApiError } from "../errors/api-error.js";
+import type { Pool } from "pg";
+import { writeAudit } from "../audit/write.js";
 import type { InsightsRepository, PembukuanRow } from "./types.js";
 
 const monthSchema = Joi.string()
@@ -81,6 +83,7 @@ export function buildPembukuanCsv(rows: PembukuanRow[]): string {
 export function createInsightsRouter(
   authService: AuthService,
   repository: InsightsRepository,
+  pool?: Pool,
 ): Router {
   const router = Router();
   const authenticated = authenticate(authService);
@@ -117,6 +120,21 @@ export function createInsightsRouter(
     },
   );
 
+  router.get("/export/pembukuan", authenticated, managers, async (request, response) => {
+    const { error, value } = exportQuerySchema.validate(request.query, {
+      abortEarly: false,
+      convert: true,
+    });
+    if (error) {
+      throwValidation(error, "Parameter export pembukuan tidak valid");
+    }
+    const rows = await repository.getPembukuanRows(value.from, value.to);
+    if (pool) {
+      await writeAudit(pool, { actorId: request.authUser?.id ?? null, action: "REPORT_EXPORTED", entityType: "report", reason: `pembukuan json ${value.from}..${value.to}`, metadata: { from: value.from, to: value.to, format: "json", rowCount: rows.length } });
+    }
+    response.status(200).json({ from: value.from, to: value.to, items: rows });
+  });
+
   router.get("/export/pembukuan.csv", authenticated, managers, async (request, response) => {
     const { error, value } = exportQuerySchema.validate(request.query, {
       abortEarly: false,
@@ -126,6 +144,9 @@ export function createInsightsRouter(
       throwValidation(error, "Parameter export pembukuan tidak valid");
     }
     const rows = await repository.getPembukuanRows(value.from, value.to);
+    if (pool) {
+      await writeAudit(pool, { actorId: request.authUser?.id ?? null, action: "REPORT_EXPORTED", entityType: "report", reason: `pembukuan csv ${value.from}..${value.to}`, metadata: { from: value.from, to: value.to, format: "csv", rowCount: rows.length } });
+    }
     response.status(200);
     response.setHeader("Content-Type", "text/csv; charset=utf-8");
     response.setHeader(

@@ -67,7 +67,7 @@ export function createAiRouter(authService: AuthService, config: AiServiceConfig
       if (!upstream.ok) {
         response.status(503).json({
           status: "service_unavailable",
-          message: "Layanan asisten AI belum terpasang.",
+          message: "Layanan asisten AI sedang tidak dapat dihubungi, coba lagi nanti.",
         });
         return;
       }
@@ -85,7 +85,7 @@ export function createAiRouter(authService: AuthService, config: AiServiceConfig
       }
       response.status(503).json({
         status: "service_unavailable",
-        message: "Layanan asisten AI belum terpasang.",
+        message: "Layanan asisten AI sedang tidak dapat dihubungi, coba lagi nanti.",
       });
     }
   });

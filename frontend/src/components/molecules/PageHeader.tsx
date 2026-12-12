@@ -1,4 +1,5 @@
-import type { ReactNode } from "react";
+﻿import type { ReactNode } from "react";
+import { motion, useReducedMotion } from "motion/react";
 
 export type PageHeaderProps = {
   eyebrow?: ReactNode;
@@ -15,12 +16,12 @@ export function PageHeader({
   actions,
   className = "",
 }: PageHeaderProps) {
-  return (
-    <header
-      className={["mb-6 flex flex-wrap items-end justify-between gap-4", className]
-        .filter(Boolean)
-        .join(" ")}
-    >
+  const reduce = useReducedMotion();
+  const cls = ["mb-6 flex flex-wrap items-end justify-between gap-4", className]
+    .filter(Boolean)
+    .join(" ");
+  const inner = (
+    <>
       <div className="min-w-0">
         {eyebrow ? <p className="eyebrow">{eyebrow}</p> : null}
         <h2 className="page-title mt-1">{title}</h2>
@@ -31,6 +32,17 @@ export function PageHeader({
         ) : null}
       </div>
       {actions ? <div className="flex flex-wrap gap-2">{actions}</div> : null}
-    </header>
+    </>
+  );
+  if (reduce) return <header className={cls}>{inner}</header>;
+  return (
+    <motion.header
+      animate={{ opacity: 1, y: 0 }}
+      className={cls}
+      initial={{ opacity: 0, y: 8 }}
+      transition={{ duration: 0.28 }}
+    >
+      {inner}
+    </motion.header>
   );
 }

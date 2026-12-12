@@ -162,7 +162,7 @@ export function createSalesRouter(authService: AuthService, repository: SalesRep
   router.get(
     "/summary",
     authenticate(authService),
-    requireRoles("pemilik"),
+    requireRoles("pemilik", "admin"),
     async (request, response) => {
       const { error, value } = salesSummaryQuerySchema.validate(request.query, {
         abortEarly: false,

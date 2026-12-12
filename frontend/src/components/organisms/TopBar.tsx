@@ -1,4 +1,4 @@
-import { Icon } from "../atoms/Icon";
+﻿import { Icon } from "../atoms/Icon";
 import { NavItem, type ShellNavItem, type ShellUser } from "../molecules/NavItem";
 
 export type TopBarProps = {
@@ -11,10 +11,10 @@ export type TopBarProps = {
 
 export function TopBar({ items, activeKey, user, onNavigate, onLogout }: TopBarProps) {
   return (
-    <header className="sticky top-0 z-30 border-b border-light-outline-variant/60 bg-light-surface-container-lowest/95 backdrop-blur lg:hidden">
+    <header className="no-print sticky top-0 z-30 border-b border-light-outline-variant/60 bg-light-surface-container-lowest/95 backdrop-blur lg:hidden">
       <div className="flex items-center gap-3 px-4 py-3">
-        <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-light-primary-container text-light-primary">
-          <Icon className="size-5" name="inventory" />
+        <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-light-primary text-light-on-primary">
+          <Icon className="size-5" name="medication" />
         </span>
         <div className="min-w-0 flex-1">
           <p className="truncate font-display text-title-lg font-bold leading-none text-light-on-surface">

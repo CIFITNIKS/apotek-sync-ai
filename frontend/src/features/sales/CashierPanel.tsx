@@ -9,15 +9,18 @@ import {
 import { errorMessage } from "../../format";
 import { PosView } from "./views/PosView";
 import { StrukView } from "./views/StrukView";
+import { useDebouncedValue } from "../../hooks/useDebouncedValue";
 
 export default function CashierPanel({
   token,
   view,
   onReceiptReady,
+  onNewSale,
 }: {
   token: string;
   view: "pos" | "struk";
   onReceiptReady?: () => void;
+  onNewSale?: () => void;
 }) {
   const [medicines, setMedicines] = useState<Medicine[]>([]);
   const [knownMedicines, setKnownMedicines] = useState<Map<string, Medicine>>(() => new Map());
@@ -36,15 +39,17 @@ export default function CashierPanel({
   const [isLoading, setIsLoading] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const idempotencyKeyRef = useRef<string | null>(null);
+  const debouncedCatalogSearch = useDebouncedValue(catalogSearchInput, 250);
+  const firstCatalog = useRef(true);
 
   useEffect(() => {
     let isCurrent = true;
     setIsLoading(true);
     api
-      .listMedicines(token, catalogSearch, catalogPage)
+      .listMedicines(token, catalogSearch, catalogPage, { activeOnly: true })
       .then((result) => {
         if (isCurrent) {
-          setMedicines(result.items.filter((medicine) => medicine.isActive));
+          setMedicines(result.items);
           setKnownMedicines((current) => {
             const next = new Map(current);
             result.items.forEach((medicine) => next.set(medicine.id, medicine));
@@ -69,6 +74,17 @@ export default function CashierPanel({
       isCurrent = false;
     };
   }, [catalogPage, catalogSearch, token]);
+
+  useEffect(() => {
+    if (firstCatalog.current) {
+      firstCatalog.current = false;
+      return;
+    }
+    setMedicineId("");
+    setCatalogPage(1);
+    setCatalogSearch(debouncedCatalogSearch.trim());
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [debouncedCatalogSearch]);
 
   function invalidatePreview() {
     setPreview(null);
@@ -155,13 +171,26 @@ export default function CashierPanel({
       setCart([]);
       setPreview(null);
       idempotencyKeyRef.current = null;
-      setSuccess("Transaksi berhasil disimpan dan stok diperbarui.");
+      setSuccess("Transaksi berhasil disimpan. Struk siap dicetak.");
       onReceiptReady?.();
+      window.setTimeout(() => window.print(), 350);
     } catch (saleError) {
       setError(errorMessage(saleError));
     } finally {
       setIsSubmitting(false);
     }
+  }
+
+  function startNewSale() {
+    setCart([]);
+    setPreview(null);
+    setReceipt(null);
+    setError("");
+    setSuccess("");
+    setMedicineId("");
+    setQty(1);
+    idempotencyKeyRef.current = null;
+    onNewSale?.();
   }
 
   return (
@@ -181,7 +210,7 @@ export default function CashierPanel({
       ) : null}
 
       {view === "struk" ? (
-        <StrukView receipt={receipt} />
+        <StrukView onNewSale={startNewSale} receipt={receipt} />
       ) : (
         <PosView
           cart={cart}

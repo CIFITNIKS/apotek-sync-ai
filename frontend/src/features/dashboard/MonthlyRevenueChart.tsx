@@ -1,3 +1,4 @@
+﻿import { motion } from "motion/react";
 import type { MonthlySalesSummary } from "../../api";
 import { formatCurrency } from "../../format";
 
@@ -24,7 +25,7 @@ function getMonthLabel(month: string, includeYear: boolean): string {
 }
 
 export default function MonthlyRevenueChart({ months }: { months: MonthlySalesSummary[] }) {
-  const chartWidth = Math.max(900, months.length * 74);
+  const chartWidth = Math.max(720, months.length * 74);
   const plotWidth = chartWidth - plotLeft - plotRight;
   const plotHeight = plotBottom - plotTop;
   const slotWidth = months.length === 0 ? plotWidth : plotWidth / months.length;
@@ -44,8 +45,8 @@ export default function MonthlyRevenueChart({ months }: { months: MonthlySalesSu
       >
         <defs>
           <linearGradient id="revenue-bar-gradient" x1="0" x2="0" y1="0" y2="1">
-            <stop offset="0%" stopColor="#0f766e" />
-            <stop offset="100%" stopColor="#16a34a" />
+            <stop offset="0%" stopColor="#0D8A7A" />
+            <stop offset="100%" stopColor="#21C45D" />
           </linearGradient>
         </defs>
         {[0, 0.25, 0.5, 0.75, 1].map((fraction) => {
@@ -53,14 +54,14 @@ export default function MonthlyRevenueChart({ months }: { months: MonthlySalesSu
           return (
             <g key={fraction}>
               <line
-                stroke="#e2e8f0"
+                stroke="#D9E3E0"
                 strokeDasharray={fraction === 0 ? undefined : "4 6"}
                 x1={plotLeft}
                 x2={chartWidth - plotRight}
                 y1={y}
                 y2={y}
               />
-              <text fill="#64748b" fontSize="12" textAnchor="end" x={plotLeft - 12} y={y + 4}>
+              <text fill="#66756F" fontSize="12" textAnchor="end" x={plotLeft - 12} y={y + 4}>
                 {compactCurrency.format(maxRevenue * fraction)}
               </text>
             </g>
@@ -71,24 +72,24 @@ export default function MonthlyRevenueChart({ months }: { months: MonthlySalesSu
           const x = plotLeft + slotWidth * index + (slotWidth - barWidth) / 2;
           const y = plotBottom - barHeight;
           const label = getMonthLabel(month.month, includeYear);
-
           return (
-            <g className="revenue-chart-month" key={month.month}>
-              <rect
+            <g key={month.month}>
+              <motion.rect
+                animate={{ height: Math.max(0, barHeight), y }}
                 className="revenue-chart-bar"
                 fill="url(#revenue-bar-gradient)"
-                height={Math.max(0, barHeight)}
+                initial={{ height: 0, y: plotBottom }}
                 rx="8"
+                transition={{ duration: 0.45, delay: index * 0.03, ease: "easeOut" }}
                 width={barWidth}
                 x={x}
-                y={y}
               >
                 <title>
                   {`${label}: omzet ${formatCurrency(month.revenue)}, ${month.transactionCount} transaksi, ${month.unitsSold} unit`}
                 </title>
-              </rect>
+              </motion.rect>
               <text
-                fill="#475569"
+                fill="#475954"
                 fontSize="12"
                 textAnchor="middle"
                 x={x + barWidth / 2}

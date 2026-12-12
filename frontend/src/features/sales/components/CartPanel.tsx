@@ -53,12 +53,25 @@ export function CartPanel({
       <form className="mt-4 flex flex-wrap items-end gap-2" onSubmit={onCatalogSearchSubmit}>
         <label className="field-label min-w-48 flex-1">
           Cari obat
-          <input
-            className="field"
-            onChange={(event) => onCatalogSearchInputChange(event.target.value)}
-            placeholder="Nama atau kategori"
-            value={catalogSearchInput}
-          />
+          <div className="relative">
+            <input
+              className="field pr-9"
+              onChange={(event) => onCatalogSearchInputChange(event.target.value)}
+              placeholder="Ketik nama obat (langsung muncul, tahan typo)..."
+              type="search"
+              value={catalogSearchInput}
+            />
+            {catalogSearchInput ? (
+              <button
+                aria-label="Hapus pencarian"
+                className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full px-2 py-1 text-xs text-light-on-surface-variant hover:bg-light-surface-container-high"
+                onClick={() => onCatalogSearchInputChange("")}
+                type="button"
+              >
+                ?
+              </button>
+            ) : null}
+          </div>
         </label>
         <button className="button-secondary" disabled={isLoading} type="submit">
           Cari

@@ -1,14 +1,18 @@
-import type { MonthlySalesSummary, SalesSummary } from "../../api";
+﻿import type { MonthlySalesSummary, SalesSummary } from "../../api";
 import { formatCurrency } from "../../format";
 import { Icon } from "../../components/atoms/Icon";
 import { StatCard } from "../../components/molecules/StatCard";
 import { TiltCard } from "../../components/organisms/TiltCard";
 import MonthlyRevenueChart from "./MonthlyRevenueChart";
+import { RestockCard } from "./RestockCard";
+import { AiAssistantCard } from "./AiAssistantCard";
+import { motion } from "motion/react";
 
 export type LaporanViewProps = {
   summary: SalesSummary;
   months: MonthlySalesSummary[];
   peakMonth: MonthlySalesSummary | null;
+  token: string;
 };
 
 function formatDate(value: string): string {
@@ -36,26 +40,49 @@ function getDataSourceLabel(dataSource: SalesSummary["dataSource"]): string {
   }
 }
 
-export function LaporanView({ summary, months, peakMonth }: LaporanViewProps) {
+const easeOut = [0.16, 1, 0.3, 1] as const;
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 10 },
+  show: (i: number) => ({
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.28, delay: i * 0.05, ease: easeOut },
+  }),
+};
+
+export function LaporanView({ summary, months, peakMonth, token }: LaporanViewProps) {
   return (
     <div className="dashboard-print space-y-5">
-      <header className="dashboard-report-heading flex flex-wrap items-start justify-between gap-3">
+      <motion.header
+        animate="show"
+        className="dashboard-report-heading flex flex-wrap items-start justify-between gap-3"
+        custom={0}
+        initial="hidden"
+        variants={fadeUp}
+      >
         <div>
           <p className="text-sm font-semibold text-light-primary">Dashboard Pemilik</p>
           <h2 className="mt-1 font-display text-headline-lg text-light-on-surface">
             Ringkasan usaha
           </h2>
           <p className="mt-1 text-sm text-light-on-surface-variant">
-            {formatDate(summary.from)} — {formatDate(summary.to)}
+            {formatDate(summary.from)} – {formatDate(summary.to)}
           </p>
         </div>
         <span className="status-badge inline-flex items-center gap-2">
           <Icon className="size-4" name="database" />
           {getDataSourceLabel(summary.dataSource)}
         </span>
-      </header>
+      </motion.header>
 
-      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
+      <motion.div
+        animate="show"
+        className="grid gap-3 sm:grid-cols-2 xl:grid-cols-5"
+        custom={1}
+        initial="hidden"
+        variants={fadeUp}
+      >
         <TiltCard>
           <StatCard
             detail="Total transaksi selesai pada periode ini"
@@ -96,10 +123,7 @@ export function LaporanView({ summary, months, peakMonth }: LaporanViewProps) {
             detail={
               summary.grossMargin === null
                 ? "Belum ada omzet untuk menghitung margin"
-                : `Margin ${new Intl.NumberFormat("id-ID", {
-                    maximumFractionDigits: 1,
-                    style: "percent",
-                  }).format(summary.grossMargin)}`
+                : `Margin ${new Intl.NumberFormat("id-ID", { maximumFractionDigits: 1, style: "percent" }).format(summary.grossMargin)}`
             }
             icon="profit"
             iconClass="bg-success/15 text-success"
@@ -107,9 +131,15 @@ export function LaporanView({ summary, months, peakMonth }: LaporanViewProps) {
             value={formatCurrency(summary.grossProfit)}
           />
         </TiltCard>
-      </div>
+      </motion.div>
 
-      <section className="panel">
+      <motion.section
+        animate="show"
+        className="panel"
+        custom={2}
+        initial="hidden"
+        variants={fadeUp}
+      >
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="flex items-start gap-3">
             <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-light-secondary-container text-light-primary">
@@ -148,61 +178,84 @@ export function LaporanView({ summary, months, peakMonth }: LaporanViewProps) {
         <div className="mt-5">
           <MonthlyRevenueChart months={months} />
         </div>
-      </section>
+      </motion.section>
 
-      <section className="panel">
-        <div className="mb-4 flex items-start gap-3">
-          <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-accent/15 text-accent">
-            <Icon name="receipt" />
-          </span>
-          <div>
-            <h3 className="panel-title">Rincian per bulan</h3>
-            <p className="mt-1 text-sm text-light-on-surface-variant">
-              Angka transaksi, unit, omzet, HPP, dan laba kotor dalam rupiah.
-            </p>
+      <div className="grid gap-5 xl:grid-cols-[1.1fr_0.9fr]">
+        <motion.section
+          animate="show"
+          className="panel"
+          custom={3}
+          initial="hidden"
+          variants={fadeUp}
+        >
+          <div className="mb-4 flex items-start gap-3">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-accent/15 text-accent">
+              <Icon name="receipt" />
+            </span>
+            <div>
+              <h3 className="panel-title">Rincian per bulan</h3>
+              <p className="mt-1 text-sm text-light-on-surface-variant">
+                Angka transaksi, unit, omzet, HPP, dan laba kotor.
+              </p>
+            </div>
           </div>
-        </div>
-        <div className="overflow-x-auto">
-          <table className="data-table min-w-[48rem]">
-            <thead>
-              <tr>
-                <th>Bulan</th>
-                <th>Transaksi</th>
-                <th>Unit terjual</th>
-                <th>Omzet</th>
-                <th>HPP</th>
-                <th>Laba kotor</th>
-              </tr>
-            </thead>
-            <tbody>
-              {months.map((month) => (
-                <tr key={month.month}>
-                  <td className="font-semibold">{formatMonth(month.month)}</td>
-                  <td>{new Intl.NumberFormat("id-ID").format(month.transactionCount)}</td>
-                  <td>{new Intl.NumberFormat("id-ID").format(month.unitsSold)}</td>
-                  <td>{formatCurrency(month.revenue)}</td>
-                  <td>{formatCurrency(month.cogs)}</td>
-                  <td>{formatCurrency(month.grossProfit)}</td>
+          <div className="overflow-x-auto">
+            <table className="data-table min-w-[40rem]">
+              <thead>
+                <tr>
+                  <th>Bulan</th>
+                  <th>Transaksi</th>
+                  <th>Unit</th>
+                  <th>Omzet</th>
+                  <th>HPP</th>
+                  <th>Laba kotor</th>
                 </tr>
-              ))}
-            </tbody>
-            <tfoot>
-              <tr>
-                <th scope="row">Total periode</th>
-                <td>{new Intl.NumberFormat("id-ID").format(summary.transactionCount)}</td>
-                <td>{new Intl.NumberFormat("id-ID").format(summary.unitsSold)}</td>
-                <td>{formatCurrency(summary.revenue)}</td>
-                <td>{formatCurrency(summary.cogs)}</td>
-                <td>{formatCurrency(summary.grossProfit)}</td>
-              </tr>
-            </tfoot>
-          </table>
-        </div>
-        <p className="mt-4 text-xs leading-5 text-light-on-surface-variant">
-          Laba kotor dihitung dari omzet dikurangi HPP; belum memperhitungkan biaya operasional,
-          pajak, atau retur.
-        </p>
-      </section>
+              </thead>
+              <tbody>
+                {months.map((month) => (
+                  <tr key={month.month}>
+                    <td className="font-semibold">{formatMonth(month.month)}</td>
+                    <td>{new Intl.NumberFormat("id-ID").format(month.transactionCount)}</td>
+                    <td>{new Intl.NumberFormat("id-ID").format(month.unitsSold)}</td>
+                    <td>{formatCurrency(month.revenue)}</td>
+                    <td>{formatCurrency(month.cogs)}</td>
+                    <td className={month.grossProfit < 0 ? "text-red-600" : ""}>
+                      {formatCurrency(month.grossProfit)}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+              <tfoot>
+                <tr>
+                  <th scope="row">Total periode</th>
+                  <td>{new Intl.NumberFormat("id-ID").format(summary.transactionCount)}</td>
+                  <td>{new Intl.NumberFormat("id-ID").format(summary.unitsSold)}</td>
+                  <td>{formatCurrency(summary.revenue)}</td>
+                  <td>{formatCurrency(summary.cogs)}</td>
+                  <td>{formatCurrency(summary.grossProfit)}</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+          <p className="mt-4 text-xs leading-5 text-light-on-surface-variant">
+            Laba kotor = omzet - HPP; belum termasuk biaya operasional, pajak, atau retur.
+          </p>
+        </motion.section>
+
+        <motion.div
+          animate="show"
+          className="no-print min-h-0"
+          custom={4}
+          initial="hidden"
+          variants={fadeUp}
+        >
+          <AiAssistantCard token={token} />
+        </motion.div>
+      </div>
+
+      <motion.div animate="show" className="no-print" custom={5} initial="hidden" variants={fadeUp}>
+        <RestockCard token={token} />
+      </motion.div>
     </div>
   );
 }

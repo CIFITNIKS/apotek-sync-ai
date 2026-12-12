@@ -1,4 +1,5 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useDebouncedValue } from "../../hooks/useDebouncedValue";
 import {
   api,
   type Category,
@@ -12,12 +13,15 @@ import {
 } from "../../api";
 import { errorMessage } from "../../format";
 import OwnerDashboard from "../dashboard/OwnerDashboard";
+import AdminDashboard from "../dashboard/AdminDashboard";
 import { MasterView } from "./views/MasterView";
 import { ReceiptView } from "./views/ReceiptView";
 import { SalesHistoryView } from "./views/SalesHistoryView";
 import { StockBatchView } from "./views/StockBatchView";
+import { AuditLogView } from "./views/AuditLogView";
+import { StockMovementView } from "./views/StockMovementView";
 
-export type ManagerTab = "dashboard" | "sales" | "master" | "receipt" | "stock";
+export type ManagerTab = "dashboard" | "sales" | "master" | "receipt" | "stock" | "audit";
 
 function StatusNotice({ error, success }: { error: string; success: string }) {
   return (
@@ -65,13 +69,36 @@ export default function ManagerPanel({
   const [priceHistory, setPriceHistory] = useState<PriceHistoryEntry[]>([]);
   const [search, setSearch] = useState("");
   const [withinDays, setWithinDays] = useState(30);
+  const [showOpname, setShowOpname] = useState(false);
+  const [opnameBatchId, setOpnameBatchId] = useState("");
+  const [opnameQty, setOpnameQty] = useState<number>(0);
+  const [opnameReason, setOpnameReason] = useState("");
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
   const [isLoading, setIsLoading] = useState(true);
+  const debouncedSearch = useDebouncedValue(search, 250);
+  const debouncedStockSearch = useDebouncedValue(stockSearch, 250);
+  const medReq = useRef(0);
+  const stockReq = useRef(0);
+  const firstMed = useRef(true);
+  const firstStock = useRef(true);
 
   useEffect(() => {
     setError("");
     setSuccess("");
+  }, [activeTab]);
+
+  // refresh data when switching tabs for audit transparency
+  useEffect(() => {
+    if (activeTab === "sales") void loadSales(salesPage);
+    if (activeTab === "stock") {
+      void loadStock(stockSearch, stockPage);
+      void refreshExpiry(withinDays);
+    }
+    if (activeTab === "master") {
+      void loadMedicines(search, medicinePage);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeTab]);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -125,16 +152,18 @@ export default function ManagerPanel({
   }, [token]);
 
   async function loadStock(searchTerm = stockSearch, page = 1) {
+    const req = ++stockReq.current;
     setError("");
     setIsLoading(true);
     try {
       const result = await api.listInventoryStock(token, searchTerm, page);
+      if (req !== stockReq.current) return;
       setStockResult(result);
       setStockPage(page);
     } catch (stockError) {
-      setError(errorMessage(stockError));
+      if (req === stockReq.current) setError(errorMessage(stockError));
     } finally {
-      setIsLoading(false);
+      if (req === stockReq.current) setIsLoading(false);
     }
   }
 
@@ -214,7 +243,7 @@ export default function ManagerPanel({
       const supplier = await api.createSupplier(
         token,
         String(data.get("name") ?? "").trim(),
-        data.get("isSynthetic") === "on",
+        false,
       );
       setSuppliers((current) =>
         [...current, supplier].sort((a, b) => a.name.localeCompare(b.name)),
@@ -261,19 +290,16 @@ export default function ManagerPanel({
     setSuccess("");
     setIsSubmitting(true);
     try {
-      const medicine = await api.createMedicine(token, {
+      await api.createMedicine(token, {
         categoryId: String(data.get("categoryId") ?? ""),
         name: String(data.get("name") ?? "").trim(),
         unit: String(data.get("unit") ?? "").trim(),
         sellingPrice: Number(data.get("sellingPrice")),
-        isSynthetic: data.get("isSynthetic") === "on",
+        isSynthetic: false,
       });
-      setMedicines((current) =>
-        [...current, medicine].sort((a, b) => a.name.localeCompare(b.name)),
-      );
-      setMedicineTotal((total) => total + 1);
       form.reset();
       setSuccess("Obat berhasil ditambahkan.");
+      await loadMedicines(search, 1);
       try {
         setStockResult(await api.listInventoryStock(token, stockSearch, 1));
         setStockPage(1);
@@ -318,7 +344,7 @@ export default function ManagerPanel({
         current.map((item) => (item.id === medicine.id ? updatedMedicine : item)),
       );
       setEditingMedicineId(null);
-      setSuccess("Data obat berhasil diperbarui.");
+      setSuccess(input.sellingPrice !== undefined ? "Data obat dan harga berhasil diperbarui." : "Data obat berhasil diperbarui.");
       if (input.sellingPrice !== undefined && priceHistoryMedicineId === medicine.id) {
         try {
           const history = await api.listPriceHistory(token, medicine.id);
@@ -336,69 +362,54 @@ export default function ManagerPanel({
     }
   }
 
-  async function submitReceipt(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const form = event.currentTarget;
-    const data = new FormData(form);
+  async function submitReceipt(payload: { supplierId: string; invoiceNo: string; items: { medicineId: string; batchNumber: string; qty: number; unitCost: number; expiresOn: string }[] }): Promise<boolean> {
     setError("");
     setSuccess("");
     setIsSubmitting(true);
     try {
       await api.createReceipt(token, {
-        supplierId: String(data.get("supplierId") ?? ""),
-        invoiceNo: String(data.get("invoiceNo") ?? "").trim(),
-        isSynthetic: data.get("isSynthetic") === "on",
-        items: [
-          {
-            medicineId: String(data.get("medicineId") ?? ""),
-            batchNumber: String(data.get("batchNumber") ?? "").trim(),
-            qty: Number(data.get("qty")),
-            unitCost: Number(data.get("unitCost")),
-            expiresOn: String(data.get("expiresOn") ?? ""),
-          },
-        ],
+        supplierId: payload.supplierId,
+        invoiceNo: payload.invoiceNo,
+        isSynthetic: false,
+        items: payload.items,
       });
-      form.reset();
       setSuccess("Penerimaan dan pergerakan stok berhasil dicatat.");
       const [expiryRefresh, stockRefresh] = await Promise.allSettled([
         api.listExpiringBatches(token, withinDays),
         api.listInventoryStock(token, stockSearch, 1),
       ]);
-      if (expiryRefresh.status === "fulfilled") {
-        setExpiringBatches(expiryRefresh.value.items);
-      }
-      if (stockRefresh.status === "fulfilled") {
-        setStockResult(stockRefresh.value);
-        setStockPage(1);
-      }
+      if (expiryRefresh.status === "fulfilled") setExpiringBatches(expiryRefresh.value.items);
+      if (stockRefresh.status === "fulfilled") { setStockResult(stockRefresh.value); setStockPage(1); }
       const refreshErrors = [expiryRefresh, stockRefresh]
         .filter((result) => result.status === "rejected")
         .map((result) => (result.status === "rejected" ? errorMessage(result.reason) : ""));
       if (refreshErrors.length > 0) {
-        setError(
-          `Penerimaan tersimpan, tetapi data tampilan gagal diperbarui: ${refreshErrors.join("; ")}`,
-        );
+        setError(`Penerimaan tersimpan, tetapi data tampilan gagal diperbarui: ${refreshErrors.join("; ")}`);
       }
+      return true;
     } catch (submitError) {
       setError(errorMessage(submitError));
+      return false;
     } finally {
       setIsSubmitting(false);
     }
   }
 
   async function loadMedicines(searchTerm = search, page = 1) {
+    const req = ++medReq.current;
     setError("");
     setIsLoading(true);
     try {
       const result = await api.listMedicines(token, searchTerm, page);
+      if (req !== medReq.current) return;
       setMedicines(result.items);
       setMedicinePage(result.page);
       setMedicineLimit(result.limit);
       setMedicineTotal(result.total);
     } catch (searchError) {
-      setError(errorMessage(searchError));
+      if (req === medReq.current) setError(errorMessage(searchError));
     } finally {
-      setIsLoading(false);
+      if (req === medReq.current) setIsLoading(false);
     }
   }
 
@@ -406,6 +417,24 @@ export default function ManagerPanel({
     event.preventDefault();
     await loadMedicines(search, 1);
   }
+
+  useEffect(() => {
+    if (firstMed.current) {
+      firstMed.current = false;
+      return;
+    }
+    void loadMedicines(debouncedSearch, 1);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [debouncedSearch]);
+
+  useEffect(() => {
+    if (firstStock.current) {
+      firstStock.current = false;
+      return;
+    }
+    void loadStock(debouncedStockSearch, 1);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [debouncedStockSearch]);
 
   async function submitPriceUpdate(event: FormEvent<HTMLFormElement>, medicineId: string) {
     event.preventDefault();
@@ -425,7 +454,7 @@ export default function ManagerPanel({
         current.map((medicine) => (medicine.id === medicineId ? updatedMedicine : medicine)),
       );
       setEditingPriceFor(null);
-      setSuccess("Harga berhasil diperbarui dan riwayat perubahan dicatat.");
+      setSuccess("Harga berhasil diperbarui.");
       if (priceHistoryMedicineId === medicineId) {
         try {
           const history = await api.listPriceHistory(token, medicineId);
@@ -460,11 +489,13 @@ export default function ManagerPanel({
     }
   }
 
-  async function refreshExpiry() {
+  async function refreshExpiry(days = withinDays) {
+    const safe = Math.max(0, Math.min(365, Number.isFinite(days) ? Math.trunc(days) : 30));
+    setWithinDays(safe);
     setError("");
     setIsLoading(true);
     try {
-      const result = await api.listExpiringBatches(token, withinDays);
+      const result = await api.listExpiringBatches(token, safe);
       setExpiringBatches(result.items);
     } catch (expiryError) {
       setError(errorMessage(expiryError));
@@ -473,6 +504,20 @@ export default function ManagerPanel({
     }
   }
 
+  async function submitOpname(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!opnameBatchId || !opnameReason.trim()) { setError("Pilih batch dan isi alasan opname."); return; }
+    setError(""); setSuccess(""); setIsSubmitting(true);
+    try {
+      const r = await api.createStockAdjustment(token, { batchId: opnameBatchId, qtyPhysical: opnameQty, reason: opnameReason.trim() });
+      setSuccess(`Opname tersimpan. Stok ${r.batchNumber}: ${r.qtyBefore} ? ${r.qtyAfter} (delta ${r.delta}).`);
+      setShowOpname(false); setOpnameReason(""); setOpnameQty(0); setOpnameBatchId("");
+      await loadStock(stockSearch, stockPage);
+    } catch (e) { setError(errorMessage(e)); } finally { setIsSubmitting(false); }
+  }
+
+  const allBatches = (stockResult?.items ?? []).flatMap((m) => m.batches.map((b) => ({ ...b, medicineName: m.medicineName, unit: m.unit })));
+
   return (
     <section>
       <StatusNotice error={error} success={success} />
@@ -480,10 +525,17 @@ export default function ManagerPanel({
         <p className="my-4 text-sm text-light-on-surface-variant">Memuat data...</p>
       ) : null}
 
-      {activeTab === "dashboard" && role === "pemilik" ? <OwnerDashboard token={token} /> : null}
+      {activeTab === "dashboard" ? (
+        role === "pemilik" ? (
+          <OwnerDashboard token={token} />
+        ) : (
+          <AdminDashboard token={token} />
+        )
+      ) : null}
 
       {activeTab === "sales" ? (
         <SalesHistoryView
+          token={token}
           isLoading={isLoading}
           onLoadPage={(page) => void loadSales(page)}
           salesPage={salesPage}
@@ -491,7 +543,35 @@ export default function ManagerPanel({
         />
       ) : null}
 
+      {activeTab === "audit" ? <AuditLogView token={token} /> : null}
+
       {activeTab === "stock" ? (
+        <div className="space-y-6">
+          {showOpname ? (
+            <form className="panel max-w-2xl space-y-4" onSubmit={submitOpname}>
+              <div className="flex items-start justify-between gap-3">
+                <div>
+                  <h3 className="panel-title">Catat opname / penyesuaian stok</h3>
+                  <p className="mt-1 text-sm text-light-on-surface-variant">Masukkan jumlah fisik aktual. Selisih akan dicatat sebagai movement & audit (alasan wajib).</p>
+                </div>
+                <button className="button-secondary" type="button" onClick={()=>setShowOpname(false)}>Tutup</button>
+              </div>
+              <label className="field-label">Batch
+                <select className="field" value={opnameBatchId} onChange={(e)=>setOpnameBatchId(e.target.value)} required>
+                  <option value="">Pilih batch</option>
+                  {allBatches.map((b)=>(<option key={b.id} value={b.id}>{b.medicineName} ? {b.batchNumber} (sistem: {b.qtyOnHand})</option>))}
+                </select>
+              </label>
+              <label className="field-label">Jumlah fisik (qty sebenarnya)
+                <input className="field" type="number" min="0" value={opnameQty} onChange={(e)=>setOpnameQty(Number(e.target.value))} required />
+              </label>
+              <label className="field-label">Alasan (wajib)
+                <input className="field" value={opnameReason} onChange={(e)=>setOpnameReason(e.target.value)} maxLength={500} placeholder="Contoh: selisih hitung fisik rak A" required />
+              </label>
+              <button className="button-primary" type="submit" disabled={isSubmitting}>{isSubmitting?"Menyimpan...":"Simpan opname"}</button>
+            </form>
+          ) : null}
+          <StockMovementView token={token} onOpenOpname={()=>setShowOpname(true)} />
         <StockBatchView
           expiringBatches={expiringBatches}
           isLoading={isLoading}
@@ -506,6 +586,7 @@ export default function ManagerPanel({
           stockSearch={stockSearch}
           withinDays={withinDays}
         />
+        </div>
       ) : null}
 
       {activeTab === "master" ? (
@@ -549,6 +630,7 @@ export default function ManagerPanel({
 
       {activeTab === "receipt" ? (
         <ReceiptView
+          token={token}
           isSubmitting={isSubmitting}
           medicines={medicines}
           onSubmit={submitReceipt}

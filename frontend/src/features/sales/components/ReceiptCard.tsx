@@ -1,7 +1,7 @@
 import type { SaleReceipt } from "../../../api";
 import { formatCurrency } from "../../../format";
 
-export function ReceiptCard({ receipt }: { receipt: SaleReceipt }) {
+export function ReceiptCard({ receipt, onNewSale }: { receipt: SaleReceipt; onNewSale?: () => void }) {
   return (
     <section
       aria-label="Struk penjualan"
@@ -26,9 +26,7 @@ export function ReceiptCard({ receipt }: { receipt: SaleReceipt }) {
           }).format(new Date(receipt.createdAt))}
         </p>
       </div>
-      {receipt.isSynthetic ? (
-        <p className="mt-2 text-center text-xs font-semibold text-warning">DATA SINTETIS</p>
-      ) : null}
+
       <div className="mt-4 border-y border-dashed border-light-outline-variant py-3">
         <ul className="space-y-3">
           {receipt.items.map((item, index) => (
@@ -48,14 +46,17 @@ export function ReceiptCard({ receipt }: { receipt: SaleReceipt }) {
         <span>Total</span>
         <span>{formatCurrency(receipt.total)}</span>
       </div>
-      <p className="mt-4 text-center text-sm text-light-on-surface-variant">Terima kasih</p>
-      <button
-        className="button-secondary mt-4 w-full print:hidden"
-        onClick={() => window.print()}
-        type="button"
-      >
-        Cetak struk
-      </button>
+      <p className="mt-4 text-center text-sm text-light-on-surface-variant">Terima kasih telah berbelanja.</p>
+      <div className="mt-4 grid grid-cols-2 gap-2 print:hidden">
+        <button className="button-primary w-full" onClick={() => window.print()} type="button">
+          Cetak struk
+        </button>
+        {onNewSale ? (
+          <button className="button-secondary w-full" onClick={onNewSale} type="button">
+            Transaksi baru
+          </button>
+        ) : null}
+      </div>
     </section>
   );
 }

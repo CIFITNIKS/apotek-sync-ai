@@ -91,10 +91,7 @@ export function MasterView({
             Nama pemasok
             <input className="field" maxLength={160} name="name" required />
           </label>
-          <label className="check-label">
-            <input defaultChecked name="isSynthetic" type="checkbox" />
-            Data sintetis
-          </label>
+
           <button className="button-primary" disabled={isSubmitting} type="submit">
             Simpan pemasok
           </button>
@@ -134,10 +131,7 @@ export function MasterView({
               />
             </label>
           </div>
-          <label className="check-label">
-            <input defaultChecked name="isSynthetic" type="checkbox" />
-            Data sintetis
-          </label>
+
           <button
             className="button-primary"
             disabled={isSubmitting || categories.length === 0}
@@ -273,16 +267,22 @@ export function MasterView({
             <label className="sr-only" htmlFor="medicine-search">
               Cari obat
             </label>
-            <input
-              className="field min-w-0 sm:w-64"
-              id="medicine-search"
-              onChange={(event) => onSearchChange(event.target.value)}
-              placeholder="Cari obat atau kategori"
-              value={search}
-            />
-            <button className="button-secondary shrink-0" type="submit">
-              Cari
-            </button>
+            <div className="relative min-w-0 sm:w-72">
+              <input
+                className="field w-full pr-9"
+                id="medicine-search"
+                onChange={(event) => onSearchChange(event.target.value)}
+                placeholder="Ketik nama/kategori (langsung muncul)..."
+                type="search"
+                value={search}
+              />
+              {search ? (
+                <button aria-label="Hapus pencarian" className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full px-2 py-1 text-xs text-light-on-surface-variant hover:bg-light-surface-container-high" onClick={() => onSearchChange("")} type="button">
+                ?
+              </button>
+              ) : null}
+            </div>
+            <button className="button-secondary shrink-0" type="submit">Cari</button>
           </form>
         </div>
         <div className="overflow-x-auto">
@@ -305,10 +305,7 @@ export function MasterView({
                     <td>{medicine.categoryName}</td>
                     <td>{medicine.unit}</td>
                     <td>{formatCurrency(medicine.sellingPrice)}</td>
-                    <td>
-                      {medicine.isActive ? "Aktif" : "Nonaktif"} ·{" "}
-                      {medicine.isSynthetic ? "SINTETIS" : "Data operasional"}
-                    </td>
+                    <td>{medicine.isActive ? "Aktif" : "Nonaktif"}</td>
                     <td>
                       <div className="flex gap-2 whitespace-nowrap">
                         <button

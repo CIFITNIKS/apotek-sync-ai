@@ -2,6 +2,8 @@ import cors from "cors";
 import express, { type Express } from "express";
 import helmet from "helmet";
 import { createAiRouter } from "./ai/routes.js";
+import { createAuditRouter } from "./audit/routes.js";
+import { createPgAuditRepository } from "./audit/repository.js";
 import type { AiServiceConfig } from "./ai/types.js";
 import { createAuthRouter } from "./auth/routes.js";
 import { AuthService } from "./auth/service.js";
@@ -25,6 +27,7 @@ export interface AppDependencies {
   inventoryRepository: InventoryRepository;
   jwtSecret: string;
   salesRepository: SalesRepository;
+  pool?: import("pg").Pool;
 }
 
 export function createApp({
@@ -36,6 +39,7 @@ export function createApp({
   inventoryRepository,
   jwtSecret,
   salesRepository,
+  pool,
 }: AppDependencies): Express {
   const app = express();
   const authService = new AuthService(authRepository, jwtSecret);
@@ -48,7 +52,10 @@ export function createApp({
   app.use(apiPrefix, createAiRouter(authService, aiService));
   app.use(`${apiPrefix}/sales`, createSalesRouter(authService, salesRepository));
   app.use(apiPrefix, createInventoryRouter(authService, inventoryRepository));
-  app.use(apiPrefix, createInsightsRouter(authService, insightsRepository));
+  app.use(apiPrefix, createInsightsRouter(authService, insightsRepository, pool));
+  if (pool) {
+    app.use(apiPrefix, createAuditRouter(authService, createPgAuditRepository(pool)));
+  }
 
   app.get(`${apiPrefix}/health`, (_request, response) => {
     response.status(200).json({ status: "ok" });

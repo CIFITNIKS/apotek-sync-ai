@@ -1,5 +1,6 @@
 import { createHash, randomUUID } from "node:crypto";
 import type { Pool } from "pg";
+import { writeAudit } from "../audit/write.js";
 import { ApiError } from "../errors/api-error.js";
 import { allocateFefo, assertUniqueMedicineIds } from "./service.js";
 import { minorUnitsToDecimalString, minorUnitsToNumber, parseMoneyToMinorUnits } from "./money.js";
@@ -43,6 +44,7 @@ interface SaleSummaryRow {
   total: string;
   isSynthetic: boolean;
   createdAt: string;
+  cashierName?: string | null;
 }
 
 interface SalesSummaryRow {
@@ -76,6 +78,7 @@ function mapSaleSummary(row: SaleSummaryRow): SaleSummary {
     total: minorUnitsToNumber(parseMoneyToMinorUnits(row.total)),
     isSynthetic: row.isSynthetic,
     createdAt: row.createdAt,
+    cashierName: row.cashierName ?? null,
   };
 }
 
@@ -131,15 +134,17 @@ export function createPgSalesRepository(pool: Pool): SalesRepository {
       const [salesResult, countResult] = await Promise.all([
         pool.query<SaleSummaryRow>(
           `SELECT
-             id::text,
-             invoice_no AS "invoiceNo",
-             status,
-             total::text,
-             is_synthetic AS "isSynthetic",
-             created_at::text AS "createdAt"
-           FROM sales
-           WHERE ($1::uuid IS NULL OR cashier_id = $1)
-           ORDER BY created_at DESC, id DESC
+             s.id::text,
+             s.invoice_no AS "invoiceNo",
+             s.status,
+             s.total::text,
+             s.is_synthetic AS "isSynthetic",
+             s.created_at::text AS "createdAt",
+             u.name AS "cashierName"
+           FROM sales s
+           LEFT JOIN users u ON u.id = s.cashier_id
+           WHERE ($1::uuid IS NULL OR s.cashier_id = $1)
+           ORDER BY s.created_at DESC, s.id DESC
            LIMIT $2 OFFSET $3`,
           [cashierId, limit, offset],
         ),
@@ -301,21 +306,27 @@ export function createPgSalesRepository(pool: Pool): SalesRepository {
              actor_id::text AS "actorId",
              created_at::text AS "createdAt"
            FROM stock_movements
-           WHERE ($1::uuid IS NULL OR batch_id = $1)
-             AND ($2::uuid IS NULL OR medicine_id = $2)
-             AND ($3::date IS NULL OR created_at >= $3::date)
-             AND ($4::date IS NULL OR created_at < ($4::date + INTERVAL '1 day'))
-           ORDER BY created_at DESC, id DESC
+            WHERE ($1::uuid IS NULL OR batch_id = $1)
+              AND ($2::uuid IS NULL OR medicine_id = $2)
+              AND ($3::date IS NULL OR created_at >= ($3::date::timestamp AT TIME ZONE 'Asia/Jakarta'))
+              AND (
+                $4::date IS NULL
+                OR created_at < (($4::date + INTERVAL '1 day')::timestamp AT TIME ZONE 'Asia/Jakarta')
+              )
+            ORDER BY created_at DESC, id DESC
            LIMIT $5 OFFSET $6`,
           [...parameters, limit, offset],
         ),
         pool.query<{ total: number }>(
           `SELECT count(*)::int AS total
            FROM stock_movements
-           WHERE ($1::uuid IS NULL OR batch_id = $1)
-             AND ($2::uuid IS NULL OR medicine_id = $2)
-             AND ($3::date IS NULL OR created_at >= $3::date)
-             AND ($4::date IS NULL OR created_at < ($4::date + INTERVAL '1 day'))`,
+            WHERE ($1::uuid IS NULL OR batch_id = $1)
+              AND ($2::uuid IS NULL OR medicine_id = $2)
+              AND ($3::date IS NULL OR created_at >= ($3::date::timestamp AT TIME ZONE 'Asia/Jakarta'))
+              AND (
+                $4::date IS NULL
+                OR created_at < (($4::date + INTERVAL '1 day')::timestamp AT TIME ZONE 'Asia/Jakarta')
+              )`,
           parameters,
         ),
       ]);
@@ -526,6 +537,13 @@ export function createPgSalesRepository(pool: Pool): SalesRepository {
           [cashierId, idempotencyKey, JSON.stringify(receipt)],
         );
 
+        await writeAudit(client, {
+          actorId: cashierId,
+          action: "SALE_CREATED",
+          entityType: "sale",
+          entityId: saleId,
+          metadata: { invoiceNo, total, itemCount: receiptItems.length },
+        });
         await client.query("COMMIT");
         transactionStarted = false;
         return receipt;

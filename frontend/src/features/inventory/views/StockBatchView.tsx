@@ -52,15 +52,22 @@ export function StockBatchView({
         >
           <label className="field-label min-w-56 flex-1">
             Cari obat
-            <input
-              className="field"
-              onChange={(event) => onStockSearchChange(event.target.value)}
-              value={stockSearch}
-            />
+            <div className="relative">
+              <input
+                className="field w-full pr-9"
+                onChange={(event) => onStockSearchChange(event.target.value)}
+                placeholder="Ketik nama obat (langsung muncul, tahan typo)..."
+                type="search"
+                value={stockSearch}
+              />
+              {stockSearch ? (
+                <button aria-label="Hapus pencarian" className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full px-2 py-1 text-xs text-light-on-surface-variant hover:bg-light-surface-container-high" onClick={() => onStockSearchChange("")} type="button">
+                ?
+              </button>
+              ) : null}
+            </div>
           </label>
-          <button className="button-primary" type="submit">
-            Cari
-          </button>
+          <button className="button-primary" type="submit">Cari</button>
         </form>
         <div className="mt-5 overflow-x-auto">
           <table className="data-table">
@@ -75,12 +82,7 @@ export function StockBatchView({
             <tbody>
               {stockResult?.items.map((medicine: MedicineStock) => (
                 <tr key={medicine.medicineId}>
-                  <td className="font-semibold">
-                    {medicine.medicineName}
-                    {medicine.isSynthetic ? (
-                      <span className="ml-2 status-badge">SINTETIS</span>
-                    ) : null}
-                  </td>
+                  <td className="font-semibold">{medicine.medicineName}</td>
                   <td>{medicine.categoryName}</td>
                   <td>
                     {medicine.stockTotal} {medicine.unit}

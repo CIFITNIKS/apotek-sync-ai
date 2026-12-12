@@ -1,8 +1,10 @@
 ﻿import { useEffect, useState, type FormEvent } from "react";
+import { motion } from "motion/react";
 import { api, type MonthlySalesSummary, type SalesSummary } from "../../api";
 import { errorMessage } from "../../format";
 import { Icon } from "../../components/atoms/Icon";
 import { LaporanView } from "./LaporanView";
+import ActivityFeedCard from "./ActivityFeedCard";
 
 function getLocalDateString(date = new Date()): string {
   const year = date.getFullYear();
@@ -41,10 +43,8 @@ function getSelectedDateRange(
     if (!/^\d{4}$/.test(year) || Number(year) < 1900 || year > currentYear) {
       return null;
     }
-
     return { from: `${year}-01-01`, to: `${year}-12-31` };
   }
-
   const isValidMonth = (value: string) => {
     const match = /^(\d{4})-(\d{2})$/.exec(value);
     return match !== null && Number(match[2]) >= 1 && Number(match[2]) <= 12;
@@ -57,13 +57,9 @@ function getSelectedDateRange(
   ) {
     return null;
   }
-
   const [yearText, monthText] = toMonth.split("-");
   const lastDay = new Date(Number(yearText), Number(monthText), 0).getDate();
-  return {
-    from: `${fromMonth}-01`,
-    to: `${toMonth}-${String(lastDay).padStart(2, "0")}`,
-  };
+  return { from: `${fromMonth}-01`, to: `${toMonth}-${String(lastDay).padStart(2, "0")}` };
 }
 
 function getMonthlyBuckets(summary: SalesSummary): MonthlySalesSummary[] {
@@ -73,12 +69,8 @@ function getMonthlyBuckets(summary: SalesSummary): MonthlySalesSummary[] {
   const [fromYear, fromMonth] = summary.from.split("-").map(Number);
   const [toYear, toMonth] = summary.to.split("-").map(Number);
   const months: MonthlySalesSummary[] = [];
-
-  for (
-    let year = fromYear, month = fromMonth;
-    year < toYear || (year === toYear && month <= toMonth);
-  ) {
-    const key = `${year}-${String(month).padStart(2, "0")}`;
+  for (let y = fromYear, m = fromMonth; y < toYear || (y === toYear && m <= toMonth);) {
+    const key = `${y}-${String(m).padStart(2, "0")}`;
     months.push(
       totalsByMonth.get(key) ?? {
         month: `${key}-01`,
@@ -90,17 +82,16 @@ function getMonthlyBuckets(summary: SalesSummary): MonthlySalesSummary[] {
         grossMargin: null,
       },
     );
-    month += 1;
-    if (month > 12) {
-      year += 1;
-      month = 1;
+    m += 1;
+    if (m > 12) {
+      y += 1;
+      m = 1;
     }
   }
-
   return months;
 }
 
-export default function OwnerDashboard({ token = '' }: { token?: string }) {
+export default function OwnerDashboard({ token = "" }: { token?: string }) {
   const [periodMode, setPeriodMode] = useState<PeriodMode>("year");
   const [selectedYear, setSelectedYear] = useState(currentYear);
   const [fromMonth, setFromMonth] = useState(`${currentYear}-01`);
@@ -117,21 +108,14 @@ export default function OwnerDashboard({ token = '' }: { token?: string }) {
     api
       .getSalesSummary(token, yearStart, yearEnd)
       .then((result) => {
-        if (isCurrent) {
-          setSummary(result);
-        }
+        if (isCurrent) setSummary(result);
       })
       .catch((loadError: unknown) => {
-        if (isCurrent) {
-          setError(errorMessage(loadError));
-        }
+        if (isCurrent) setError(errorMessage(loadError));
       })
       .finally(() => {
-        if (isCurrent) {
-          setIsLoading(false);
-        }
+        if (isCurrent) setIsLoading(false);
       });
-
     return () => {
       isCurrent = false;
     };
@@ -141,7 +125,6 @@ export default function OwnerDashboard({ token = '' }: { token?: string }) {
     event.preventDefault();
     setError("");
     setExportMessage("");
-
     const dateRange = getSelectedDateRange(periodMode, selectedYear, fromMonth, toMonth);
     if (!dateRange) {
       setError(
@@ -155,7 +138,6 @@ export default function OwnerDashboard({ token = '' }: { token?: string }) {
       setError("Rentang laporan maksimal 5 tahun agar grafik tetap mudah dibaca.");
       return;
     }
-
     setIsLoading(true);
     try {
       setSummary(await api.getSalesSummary(token, dateRange.from, dateRange.to));
@@ -167,16 +149,20 @@ export default function OwnerDashboard({ token = '' }: { token?: string }) {
   }
 
   async function exportExcel() {
-    if (!summary) {
-      return;
-    }
-
+    if (!summary) return;
     setError("");
     setExportMessage("");
     setIsExporting(true);
     try {
-      const { downloadSalesReportWorkbook } = await import("./salesReportWorkbook");
-      const fileName = downloadSalesReportWorkbook(summary, getMonthlyBuckets(summary));
+      const [workbookModule, pembukuan] = await Promise.all([
+        import("./salesReportWorkbook"),
+        api.getPembukuan(token, summary.from, summary.to),
+      ]);
+      const fileName = workbookModule.downloadSalesReportWorkbook(
+        summary,
+        getMonthlyBuckets(summary),
+        pembukuan.items,
+      );
       setExportMessage(`File ${fileName} berhasil disiapkan. Periksa folder unduhan browser.`);
     } catch (exportError: unknown) {
       setError(errorMessage(exportError));
@@ -197,7 +183,12 @@ export default function OwnerDashboard({ token = '' }: { token?: string }) {
   );
 
   return (
-    <section className="space-y-5">
+    <motion.section
+      animate={{ opacity: 1, y: 0 }}
+      className="space-y-5"
+      initial={{ opacity: 0, y: 8 }}
+      transition={{ duration: 0.28, ease: "easeOut" }}
+    >
       <div className="dashboard-toolbar panel no-print">
         <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
           <div className="flex items-start gap-3">
@@ -209,7 +200,7 @@ export default function OwnerDashboard({ token = '' }: { token?: string }) {
                 Filter grafik & laporan
               </p>
               <p className="mt-1 text-sm text-light-on-surface-variant">
-                Pilih satu tahun penuh atau rentang bulan untuk memuat omzet dari database.
+                Pilih satu tahun penuh atau rentang bulan untuk memuat omzet.
               </p>
             </div>
           </div>
@@ -228,9 +219,8 @@ export default function OwnerDashboard({ token = '' }: { token?: string }) {
               <select
                 className="field"
                 onChange={(event) => {
-                  if (event.target.value === "year" || event.target.value === "range") {
+                  if (event.target.value === "year" || event.target.value === "range")
                     setPeriodMode(event.target.value);
-                  }
                 }}
                 value={periodMode}
               >
@@ -301,7 +291,7 @@ export default function OwnerDashboard({ token = '' }: { token?: string }) {
               type="button"
             >
               <Icon name="download" />
-              {isExporting ? "Menyiapkan Excel..." : "Unduh Excel"}
+              {isExporting ? "Menyiapkan..." : "Unduh Excel"}
             </button>
             <button
               className="button-primary"
@@ -310,17 +300,17 @@ export default function OwnerDashboard({ token = '' }: { token?: string }) {
               type="button"
             >
               <Icon name="print" />
-              Cetak / Simpan PDF
+              Cetak / PDF
             </button>
           </div>
         </div>
         <p className="mt-3 text-xs leading-5 text-light-on-surface-variant">
-          Ekspor Excel berisi ringkasan omzet bulanan. Untuk PDF, pilih â€œSimpan sebagai PDFâ€ pada
-          dialog cetak.
+          Excel berisi ringkasan omzet + pembukuan harian. Untuk PDF, pilih "Simpan sebagai PDF"
+          pada dialog cetak.
         </p>
         {hasUnappliedFilters ? (
           <p className="mt-2 text-xs font-medium text-warning" role="status">
-            Terapkan pilihan periode terlebih dahulu sebelum mengekspor laporan.
+            Terapkan pilihan periode terlebih dahulu sebelum mengekspor.
           </p>
         ) : null}
         {exportMessage ? (
@@ -336,8 +326,11 @@ export default function OwnerDashboard({ token = '' }: { token?: string }) {
       </div>
 
       {isLoading && !summary ? (
-        <div className="panel" role="status">
-          Memuat ringkasan penjualan...
+        <div className="panel flex items-center gap-3" role="status">
+          <div className="skeleton h-5 w-5 rounded-full" />
+          <span className="text-sm text-light-on-surface-variant">
+            Memuat ringkasan penjualan...
+          </span>
         </div>
       ) : null}
       {!isLoading && !summary && !error ? (
@@ -346,7 +339,12 @@ export default function OwnerDashboard({ token = '' }: { token?: string }) {
         </div>
       ) : null}
 
-      {summary ? <LaporanView months={months} peakMonth={peakMonth} summary={summary} /> : null}
-    </section>
+      {summary ? (
+        <>
+          <LaporanView months={months} peakMonth={peakMonth} summary={summary} token={token} />
+          <ActivityFeedCard token={token} />
+        </>
+      ) : null}
+    </motion.section>
   );
 }
