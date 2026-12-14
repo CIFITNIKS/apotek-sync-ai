@@ -15,6 +15,7 @@ const uuidSchema = Joi.string().guid();
 
 interface MedicineListInput {
   search?: string;
+  activeOnly: boolean;
   page: number;
   limit: number;
 }
@@ -41,6 +42,7 @@ function throwValidation(error: Joi.ValidationError, message: string): never {
 
 const paginationSchema = Joi.object<MedicineListInput>({
   search: Joi.string().trim().min(1).max(100),
+  activeOnly: Joi.boolean().default(false),
   page: Joi.number().integer().min(1).default(1),
   limit: Joi.number().integer().min(1).max(100).default(20),
 }).unknown(false);
@@ -96,15 +98,25 @@ const goodsReceiptSchema = Joi.object<CreateGoodsReceiptInput>({
         qty: Joi.number().integer().min(1).max(1000000).required(),
         unitCost: moneySchema.required(),
         expiresOn: Joi.string()
-          .custom((value: string, helpers) =>
-            isIsoDate(value) ? value : helpers.error("string.pattern.base"),
-          )
+          .custom((value: string, helpers) => {
+            if (!isIsoDate(value)) return helpers.error("string.pattern.base");
+            const today = new Date().toISOString().slice(0, 10);
+            if (value < today) return helpers.error("date.min");
+            return value;
+          })
+          .messages({ "date.min": "Tanggal kedaluwarsa tidak boleh sudah lewat" })
           .required(),
       }).unknown(false),
     )
     .min(1)
     .max(100)
     .required(),
+}).unknown(false);
+
+const stockAdjustmentSchema = Joi.object<{ batchId: string; qtyPhysical: number; reason: string }>({
+  batchId: uuidSchema.required(),
+  qtyPhysical: Joi.number().integer().min(0).max(1000000).required(),
+  reason: Joi.string().trim().min(3).max(500).required(),
 }).unknown(false);
 
 const expiryQuerySchema = Joi.object<{ withinDays: number }>({
@@ -128,7 +140,9 @@ export function createInventoryRouter(
     if (error) {
       throwValidation(error, "Input kategori tidak valid");
     }
-    response.status(201).json(await repository.createCategory(value.name));
+    const actor = request.authUser;
+    if (!actor) throw new ApiError(401, "UNAUTHENTICATED", "Autentikasi diperlukan");
+    response.status(201).json(await repository.createCategory(value.name, actor.id));
   });
 
   router.patch("/categories/:id", authenticated, managers, async (request, response) => {
@@ -140,7 +154,9 @@ export function createInventoryRouter(
     if (error) {
       throwValidation(error, "Input perubahan kategori tidak valid");
     }
-    const category = await repository.updateCategory(id, value.name);
+    const actor = request.authUser;
+    if (!actor) throw new ApiError(401, "UNAUTHENTICATED", "Autentikasi diperlukan");
+    const category = await repository.updateCategory(id, value.name, actor.id);
     if (!category) {
       throw new ApiError(404, "NOT_FOUND", "Kategori tidak ditemukan");
     }
@@ -159,7 +175,10 @@ export function createInventoryRouter(
     if (error) {
       throwValidation(error, "Input pemasok tidak valid");
     }
-    response.status(201).json(await repository.createSupplier(value.name, value.isSynthetic));
+    const actor = request.authUser;
+    if (!actor) throw new ApiError(401, "UNAUTHENTICATED", "Autentikasi diperlukan");
+    // force isSynthetic false (data hygiene)
+    response.status(201).json(await repository.createSupplier(value.name, false, actor.id));
   });
 
   router.patch("/suppliers/:id", authenticated, managers, async (request, response) => {
@@ -174,7 +193,9 @@ export function createInventoryRouter(
     if (error) {
       throwValidation(error, "Input perubahan pemasok tidak valid");
     }
-    const supplier = await repository.updateSupplier(id, value);
+    const actor = request.authUser;
+    if (!actor) throw new ApiError(401, "UNAUTHENTICATED", "Autentikasi diperlukan");
+    const supplier = await repository.updateSupplier(id, value, actor.id);
     if (!supplier) {
       throw new ApiError(404, "NOT_FOUND", "Pemasok tidak ditemukan");
     }
@@ -211,7 +232,9 @@ export function createInventoryRouter(
     if (error) {
       throwValidation(error, "Input obat tidak valid");
     }
-    response.status(201).json(await repository.createMedicine(value));
+    const actor = request.authUser;
+    if (!actor) throw new ApiError(401, "UNAUTHENTICATED", "Autentikasi diperlukan");
+    response.status(201).json(await repository.createMedicine({ ...value, isSynthetic: false }, actor.id));
   });
 
   router.patch("/medicines/:id", authenticated, managers, async (request, response) => {
@@ -274,8 +297,49 @@ export function createInventoryRouter(
     if (!actor) {
       throw new ApiError(401, "UNAUTHENTICATED", "Autentikasi diperlukan");
     }
-    const receipt = await repository.createGoodsReceipt(value, actor.id);
+    const receipt = await repository.createGoodsReceipt({ ...value, isSynthetic: false }, actor.id);
     response.status(201).json(receipt);
+  });
+
+  router.get("/receipts", authenticated, managers, async (request, response) => {
+    const { error, value } = paginationSchema.validate(request.query, {
+      abortEarly: false,
+      convert: true,
+    });
+    if (error) {
+      throwValidation(error, "Parameter riwayat penerimaan tidak valid");
+    }
+    response.status(200).json(await repository.listReceipts({ page: value.page, limit: value.limit }));
+  });
+
+  router.get("/receipts/:id", authenticated, managers, async (request, response) => {
+    const id = request.params.id;
+    if (typeof id !== "string" || uuidSchema.validate(id).error) {
+      throw new ApiError(400, "VALIDATION_ERROR", "ID penerimaan tidak valid");
+    }
+    const receipt = await repository.findReceiptById(id);
+    if (!receipt) throw new ApiError(404, "NOT_FOUND", "Penerimaan tidak ditemukan");
+    response.status(200).json(receipt);
+  });
+
+
+  router.get("/stock-movements", authenticated, managers, async (request, response) => {
+    const { error, value } = paginationSchema.validate(request.query, { abortEarly:false, convert:true });
+    if (error) throwValidation(error, "Parameter riwayat stok tidak valid");
+    response.status(200).json(await repository.listStockMovements({ page: value.page, limit: value.limit }));
+  });
+  router.post("/stock-adjustments", authenticated, managers, async (request, response) => {
+    const { error, value } = stockAdjustmentSchema.validate(request.body, {
+      abortEarly: false,
+      convert: true,
+    });
+    if (error) {
+      throwValidation(error, "Input penyesuaian stok tidak valid");
+    }
+    const actor = request.authUser;
+    if (!actor) throw new ApiError(401, "UNAUTHENTICATED", "Autentikasi diperlukan");
+    const result = await repository.createStockAdjustment(value, actor.id);
+    response.status(201).json(result);
   });
 
   router.get("/expiry", authenticated, managers, async (request, response) => {

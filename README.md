@@ -22,20 +22,34 @@ dan kriteria penerimaan.
 
 Backend dasar sudah mencakup autentikasi dan role, katalog obat, pemasok/kategori, penerimaan batch,
 expiry, transaksi FEFO dengan idempotency, serta riwayat stok dan harga. Migration schema saat ini
-adalah **kontrak sementara untuk development dan pengujian sintetis**; Aimar/tim perlu meninjau
+adalah **kontrak sementara untuk development dan pengujian sintetis**; tim perlu meninjau
 nama field, aturan penerimaan, serta keputusan invoice/expiry sebelum kontrak dipakai bersama atau
-production. API juga menyediakan ringkasan stok per obat/batch serta ringkasan penjualan per periode
-khusus Owner, yang ditampilkan pada dashboard Pemilik; integrasi insight tetap belum tersedia.
+production. API menyediakan ringkasan stok per obat/batch, ringkasan penjualan per periode beserta
+rincian bulanan, endpoint insight, dan ekspor pembukuan.
 
-Frontend menyediakan dashboard ringkasan penjualan khusus Pemilik, dashboard operasional Admin,
-serta login, validasi/penjualan kasir, master obat, penerimaan batch, expiry, dan perubahan/riwayat
-harga yang terhubung ke backend. Analisis Data Science, model dan layanan Gen AI, dashboard insight,
-deployment demo, dan integrasi end-to-end seluruh produk belum diimplementasikan. Karena itu
-repository belum merepresentasikan MVP seluruh tim yang selesai.
+Frontend menyediakan dashboard penjualan khusus Pemilik dengan grafik omzet bulanan, pilihan satu
+tahun penuh atau rentang hingga lima tahun, ekspor Excel, dan cetak/PDF. Dashboard Admin berfokus
+pada operasional, termasuk ringkasan transaksi, stok, batch kedaluwarsa, dan rekomendasi restock.
+Fitur lain yang terhubung mencakup login, POS kasir dan struk cetak, riwayat transaksi, pengelolaan
+master obat, penerimaan, stok, serta perubahan dan riwayat harga. Riwayat transaksi tidak
+menampilkan HPP/modal.
+
+Skema `analytics` (migration 003), endpoint insight/ekspor, dan `POST /ai/chat` (proxy ke FastAPI)
+tersedia di backend. Insight belum menyajikan hasil saat tabel analytics kosong; pengisian tabel
+oleh job Data Science dan layanan FastAPI eksternal belum tersedia. Karena itu repository belum
+merepresentasikan MVP seluruh tim yang selesai.
+
+Kontrak lintas tim (skema analytics, alur data, `POST /ai/chat`, taxonomy jawaban AI) terdokumentasi
+di [`agent/APOTEKSYNC_ERD_KONTRAK_v1.md`](./agent/APOTEKSYNC_ERD_KONTRAK_v1.md); pemberitahuan
+status untuk tim DS dan AE ada di [`agent/NOTICE_DS_AE_2026-12-08.md`](./agent/NOTICE_DS_AE_2026-12-08.md).
+Endpoint insights menjawab `{"available": false}` selama tabel analytics masih kosong - ini bukan
+error. `POST /ai/chat` menjawab `service_unavailable` selama `AI_SERVICE_URL` belum diisi atau
+layanan FastAPI belum berjalan.
 
 ## Teknologi
 
 - Frontend: React, TypeScript, Vite, Tailwind CSS.
+- Ekspor workbook Excel: `xlsx-js-style` (Ringkasan Omzet + sheet Pembukuan gaya apotek); cetak laporan dapat disimpan sebagai PDF dari dialog browser.
 - Backend: Node.js, TypeScript, Express, Joi, PostgreSQL, JWT, bcrypt.
 - Database: PostgreSQL melalui Docker Compose; schema menggunakan migration versioned.
 - Planned, belum tersedia di repository: layanan Data Science Python dan layanan Gen AI REST API.
@@ -65,13 +79,18 @@ npm install
 npm run db:up
 npm run db:migrate
 npm run db:seed
+npm run db:seed:demo-users
 npm run dev
 ```
 
 Frontend tersedia di `http://localhost:5173`, backend di `http://localhost:4000`. Seed hanya
-memasukkan contoh sintetis berlabel `[SINTETIS]`; seed tidak membuat akun login. Akun harus
-diprovisikan melalui mekanisme yang disetujui tim. Jangan jalankan seed atau migration pada database
-bersama/production tanpa review.
+`db:seed` memasukkan data contoh sintetis berlabel `[SINTETIS]` dan tidak membuat akun login. Untuk
+login lokal, isi `LOCAL_DEMO_AIMAR1_PASSWORD`, `LOCAL_DEMO_AIMAR2_PASSWORD`, dan
+`LOCAL_DEMO_AIMAR3_PASSWORD` di `.env` dengan password berbeda minimal 12 karakter, lalu jalankan
+`npm run db:seed:demo-users`. Akun `aimar1` adalah Pemilik, `aimar2` Admin, dan `aimar3` Kasir.
+Password tidak ditampilkan atau disimpan ke source control. Seed akun demo ditolak saat
+`NODE_ENV=production`, dan tidak akan menimpa akun non-sintetis. Jangan jalankan seed atau migration
+pada database bersama/production tanpa review.
 
 Untuk menghentikan database lokal: `npm run db:down`.
 
@@ -79,35 +98,40 @@ Untuk menghentikan database lokal: `npm run db:down`.
 
 Semua endpoint memakai prefix `/api/v1`.
 
-| Area                | Endpoint utama                                                 | Akses                                       |
-| ------------------- | -------------------------------------------------------------- | ------------------------------------------- |
-| Health              | `GET /health`, `GET /ready`                                    | Publik                                      |
-| Auth                | `POST /auth/login`, `GET /auth/me`                             | Login publik; profil perlu Bearer JWT       |
-| Kategori            | `GET /categories`, `POST /categories`, `PATCH /categories/:id` | Baca terautentikasi; ubah Owner/Admin       |
-| Pemasok             | `GET/POST /suppliers`, `PATCH /suppliers/:id`                  | Owner/Admin                                 |
-| Obat                | `GET/POST /medicines`, `PATCH /medicines/:id`                  | Baca terautentikasi; ubah Owner/Admin       |
-| Riwayat harga       | `GET /medicines/:id/price-history`                             | Owner/Admin                                 |
-| Penerimaan          | `POST /receipts`                                               | Owner/Admin                                 |
-| Kedaluwarsa         | `GET /expiry?withinDays=30`                                    | Owner/Admin                                 |
-| Stok inventori      | `GET /inventory/stock?page=1&limit=20`                         | Owner/Admin                                 |
-| Penjualan           | `POST /sales/validate`, `POST /sales`                          | Kasir; `POST /sales` wajib Idempotency-Key  |
-| Riwayat transaksi   | `GET /sales`, `GET /sales/:id`                                 | Owner/Admin; Kasir hanya transaksi miliknya |
-| Ringkasan penjualan | `GET /sales/summary?from=YYYY-MM-DD&to=YYYY-MM-DD`             | Owner                                       |
-| Pergerakan stok     | `GET /sales/stock-movements`                                   | Owner/Admin                                 |
+| Area                  | Endpoint utama                                                                                 | Akses                                       |
+| --------------------- | ---------------------------------------------------------------------------------------------- | ------------------------------------------- |
+| Health                | `GET /health`, `GET /ready`                                                                    | Publik                                      |
+| Auth                  | `POST /auth/login`, `GET /auth/me`                                                             | Login publik; profil perlu Bearer JWT       |
+| Kategori              | `GET /categories`, `POST /categories`, `PATCH /categories/:id`                                 | Baca terautentikasi; ubah Owner/Admin       |
+| Pemasok               | `GET/POST /suppliers`, `PATCH /suppliers/:id`                                                  | Owner/Admin                                 |
+| Obat                  | `GET/POST /medicines`, `PATCH /medicines/:id`                                                  | Baca terautentikasi; ubah Owner/Admin       |
+| Riwayat harga         | `GET /medicines/:id/price-history`                                                             | Owner/Admin                                 |
+| Penerimaan            | `POST /receipts`                                                                               | Owner/Admin                                 |
+| Kedaluwarsa           | `GET /expiry?withinDays=30`                                                                    | Owner/Admin                                 |
+| Stok inventori        | `GET /inventory/stock?page=1&limit=20`                                                         | Owner/Admin                                 |
+| Penjualan             | `POST /sales/validate`, `POST /sales`                                                          | Kasir; `POST /sales` wajib Idempotency-Key  |
+| Riwayat transaksi     | `GET /sales`, `GET /sales/:id`                                                                 | Owner/Admin; Kasir hanya transaksi miliknya |
+| Ringkasan penjualan   | `GET /sales/summary?from=YYYY-MM-DD&to=YYYY-MM-DD`                                             | Owner                                       |
+| Pergerakan stok       | `GET /sales/stock-movements`                                                                   | Owner/Admin                                 |
+| Insights Data Science | `GET /insights/top-selling`, `GET /insights/forecast`, `GET /insights/restock-recommendations` | Owner/Admin                                 |
+| Ekspor pembukuan      | `GET /export/pembukuan` (JSON), `GET /export/pembukuan.csv?from=YYYY-MM-DD&to=YYYY-MM-DD`      | Owner/Admin                                 |
+| Asisten AI            | `POST /ai/chat`                                                                                | Semua role terautentikasi (sementara)       |
 
 `POST /sales` menyimpan transaksi, snapshot harga jual/modal, pengurangan stok FEFO, dan stock
 movement dalam satu database transaction. Batch yang sudah lewat tanggal kedaluwarsa tidak dipakai;
 aturan sementara mengizinkan batch pada tanggal expiry itu sendiri. `invoiceNo` sementara memakai
 UUID transaksi. `GET /inventory/stock` mengembalikan total stok dan rincian batch tanpa harga modal; tiap batch
-membawa label sintetisnya. `GET /sales/summary` memakai rentang tanggal inklusif, hanya menghitung
-transaksi selesai, dan mengembalikan omzet, HPP, laba kotor, margin sebagai rasio (`null` bila omzet
-nol), serta `dataSource` (`synthetic`, `operational`, `mixed`, atau `empty`) agar data demo tidak
-disajikan sebagai data aktual.
+membawa label sintetisnya. `GET /sales/summary` memakai rentang tanggal inklusif waktu Asia/Jakarta, hanya menghitung transaksi
+selesai, dan mengembalikan omzet, HPP, laba kotor, margin sebagai rasio (`null` bila omzet nol),
+`dataSource` (`synthetic`, `operational`, `mixed`, atau `empty`), serta ringkasan per bulan untuk
+dashboard dan ekspor Owner.
 
 ## Data, keselamatan, dan batas produk
 
-- Data Apotek Gen Z belum tersedia/diizinkan; data lokal untuk demonstrasi harus sintetis dan
-  dikenali melalui label `[SINTETIS]` serta `is_synthetic`.
+- Data operasional Apotek Gen Z (Mei-Desember 2026) sudah diimpor ke database lokal dengan
+  `npm run db:import-apotek` (sumber: file Excel di `docs/`); baris berlabel `[SINTETIS]` dan
+  `is_synthetic=true` tetap menandai data contoh dari seed. Angka modal/HPP sudah termasuk PPN 11%.
+  Jalankan ulang dengan `npm run db:import-apotek -- --force` untuk mengganti seluruh data impor.
 - Dataset starter Data Science sintetis dan kontrak integrasi draft tersedia di
   [`docs/integrations/`](./docs/integrations/); dataset dapat dibuat ulang dengan
   `npm run data:synthetic:generate`.
@@ -117,7 +141,7 @@ disajikan sebagai data aktual.
   backend.
 - Asisten AI (saat kelak dibuat) hanya untuk konteks operasional apotek, bukan diagnosis, terapi, atau
   rekomendasi dosis.
-- Kontrak schema/migration sementara perlu ditinjau Aimar/tim sebelum integrasi lintas cabang atau
+- Kontrak schema/migration sementara perlu ditinjau tim sebelum integrasi lintas cabang atau
   penggunaan production.
 
 ## Jadwal Asah
