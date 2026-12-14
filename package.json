@@ -1,4 +1,4 @@
-{
+﻿{
   "name": "apotek-sync-ai",
   "private": true,
   "type": "module",
@@ -23,6 +23,7 @@
     "db:migrate": "dotenv -e .env -- node-pg-migrate -m database/migrations up",
     "db:seed": "dotenv -e .env -- node database/seed-synthetic.mjs",
     "db:seed:demo-users": "dotenv -e .env -- node database/seed-demo-users.mjs",
+    "db:import-apotek": "dotenv -e .env -- node database/import-apotek.mjs",
     "data:synthetic:generate": "node data/synthetic/generate-sales-daily.mjs"
   },
   "devDependencies": {

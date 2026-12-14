@@ -1,8 +1,11 @@
 import request from "supertest";
+import { SignJWT } from "jose";
 import { describe, expect, it, vi } from "vitest";
 import { createApp } from "./app.js";
+import { RealtimeHub } from "./realtime/hub.js";
 import type { AuthRepository } from "./auth/types.js";
 import type { InventoryRepository } from "./inventory/types.js";
+import type { InsightsRepository } from "./insights/types.js";
 import type { SalesRepository } from "./sales/types.js";
 
 const authRepository: AuthRepository = {
@@ -15,6 +18,7 @@ const salesRepository: SalesRepository = {
   createSale: vi.fn(async () => ({
     id: "00000000-0000-4000-8000-000000000301",
     invoiceNo: "00000000-0000-4000-8000-000000000301",
+    createdAt: "2026-12-06T10:00:00.000Z",
     status: "selesai",
     total: 0,
     isSynthetic: false,
@@ -32,6 +36,7 @@ const salesRepository: SalesRepository = {
     cogs: 0,
     grossProfit: 0,
     grossMargin: null,
+    monthlyBreakdown: [],
   })),
   findSaleById: vi.fn(async () => null),
   listStockMovements: vi.fn(async ({ page, limit }) => ({ items: [], page, limit, total: 0 })),
@@ -64,12 +69,24 @@ const inventoryRepository: InventoryRepository = {
   })),
   listExpiringBatches: vi.fn(async () => []),
 };
+const insightsRepository: InsightsRepository = {
+  getTopSelling: vi.fn(async () => ({ available: false, generatedAt: null, items: [] })),
+  getForecast: vi.fn(async () => ({ available: false, generatedAt: null, items: [] })),
+  getRestockRecommendations: vi.fn(async () => ({
+    available: false,
+    generatedAt: null,
+    items: [],
+  })),
+  getPembukuanRows: vi.fn(async () => []),
+};
 
 function createTestApp(checkDatabase: () => Promise<void>) {
   return createApp({
+    aiService: { serviceUrl: "", serviceToken: "", timeoutMs: 1_000 },
     authRepository,
     checkDatabase,
     frontendOrigin: "http://localhost:5173",
+    insightsRepository,
     inventoryRepository,
     jwtSecret: "0123456789abcdef0123456789abcdef",
     salesRepository,
@@ -110,5 +127,66 @@ describe("system endpoints", () => {
 
     expect(response.status).toBe(400);
     expect(response.body.error.code).toBe("VALIDATION_ERROR");
+  });
+
+  it("returns 413 for an oversized JSON body", async () => {
+    const response = await request(createTestApp(async () => undefined))
+      .post("/api/v1/auth/login")
+      .set("Content-Type", "application/json")
+      .send({ padding: "x".repeat(120_000) });
+
+    expect(response.status).toBe(413);
+    expect(response.body.error.code).toBe("VALIDATION_ERROR");
+  });
+
+  it("authenticates realtime clients and broadcasts successful data writes", async () => {
+    const userId = "00000000-0000-4000-8000-000000000401";
+    const jwtSecret = "0123456789abcdef0123456789abcdef";
+    const hub = new RealtimeHub();
+    const publish = vi.spyOn(hub, "publish");
+    const authenticatedRepository: AuthRepository = {
+      ...authRepository,
+      findById: vi.fn(async (id) =>
+        id === userId ? { id, name: "Admin", role: "admin" as const } : null,
+      ),
+    };
+    const app = createApp({
+      aiService: { serviceUrl: "", serviceToken: "", timeoutMs: 1_000 },
+      authRepository: authenticatedRepository,
+      checkDatabase: async () => undefined,
+      frontendOrigin: "http://localhost:5173",
+      insightsRepository,
+      inventoryRepository,
+      jwtSecret,
+      realtimeHub: hub,
+      salesRepository,
+    });
+    const token = await new SignJWT({})
+      .setProtectedHeader({ alg: "HS256" })
+      .setIssuer("apotek-sync-ai")
+      .setAudience("apotek-sync-ai-api")
+      .setSubject(userId)
+      .setIssuedAt()
+      .setExpirationTime("5m")
+      .sign(new TextEncoder().encode(jwtSecret));
+
+    const unauthenticated = await request(app).get("/api/v1/events");
+    expect(unauthenticated.status).toBe(401);
+
+    const invalidWrite = await request(app)
+      .post("/api/v1/categories")
+      .set("Authorization", `Bearer ${token}`)
+      .send({ name: "" });
+    expect(invalidWrite.status).toBe(400);
+    expect(publish).not.toHaveBeenCalled();
+
+    const response = await request(app)
+      .post("/api/v1/categories")
+      .set("Authorization", `Bearer ${token}`)
+      .send({ name: "Analgesik" });
+
+    expect(response.status).toBe(201);
+    expect(publish).toHaveBeenCalledOnce();
+    hub.closeAll();
   });
 });

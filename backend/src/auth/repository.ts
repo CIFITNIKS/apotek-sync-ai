@@ -1,5 +1,6 @@
 import type { Pool } from "pg";
 import { roles, type AuthRepository, type AuthUser, type UserRole } from "./types.js";
+import { writeAudit } from "../audit/write.js";
 
 interface UserRow {
   id: string;
@@ -65,8 +66,22 @@ export function createPgAuthRepository(pool: Pool): AuthRepository {
       };
     },
 
-    async recordFailedLogin() {
-      await pool.query("INSERT INTO audit_logs (action) VALUES ('LOGIN_FAILED')");
+    async recordFailedLogin(username: string) {
+      await writeAudit(pool, {
+        action: "LOGIN_FAILED",
+        entityType: "user",
+        metadata: { username },
+      });
+    },
+
+    async recordLoginSuccess(userId: string, username: string) {
+      await writeAudit(pool, {
+        actorId: userId,
+        action: "LOGIN_SUCCESS",
+        entityType: "user",
+        entityId: userId,
+        metadata: { username },
+      });
     },
   };
 }

@@ -1,8 +1,22 @@
 import type { ErrorRequestHandler } from "express";
 import { ApiError } from "./api-error.js";
 
-function hasErrorType(error: unknown, type: string): boolean {
-  return typeof error === "object" && error !== null && "type" in error && error.type === type;
+function parseBodyError(error: unknown): { status: number; message: string } | null {
+  if (typeof error !== "object" || error === null) {
+    return null;
+  }
+  const type = "type" in error ? String(error.type) : "";
+  const status = "status" in error && typeof error.status === "number" ? error.status : null;
+  if (type === "entity.parse.failed") {
+    return { status: 400, message: "Format JSON tidak valid" };
+  }
+  if (type === "entity.too.large" || status === 413) {
+    return { status: 413, message: "Permintaan terlalu besar" };
+  }
+  if (status !== null && type.startsWith("entity.")) {
+    return { status, message: "Permintaan tidak valid" };
+  }
+  return null;
 }
 
 export const apiErrorHandler: ErrorRequestHandler = (error, _request, response, next) => {
@@ -11,11 +25,12 @@ export const apiErrorHandler: ErrorRequestHandler = (error, _request, response, 
     return;
   }
 
-  if (hasErrorType(error, "entity.parse.failed")) {
-    response.status(400).json({
+  const bodyError = parseBodyError(error);
+  if (bodyError) {
+    response.status(bodyError.status).json({
       error: {
         code: "VALIDATION_ERROR",
-        message: "Format JSON tidak valid",
+        message: bodyError.message,
       },
     });
     return;
