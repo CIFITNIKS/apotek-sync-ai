@@ -1,3 +1,4 @@
+// @ts-ignore -- handled by the Vite bundler
 import './dashboard.css';
 import type { ComponentType } from 'react';
 import type { Role } from './types';
