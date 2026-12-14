@@ -116,7 +116,7 @@ Semua endpoint memakai prefix `/api/v1`.
 | Stok inventori        | `GET /inventory/stock?page=1&limit=20`                                                         | Owner/Admin                                 |
 | Penjualan             | `POST /sales/validate`, `POST /sales`                                                          | Kasir; `POST /sales` wajib Idempotency-Key  |
 | Riwayat transaksi     | `GET /sales`, `GET /sales/:id`                                                                 | Owner/Admin; Kasir hanya transaksi miliknya |
-| Ringkasan penjualan   | `GET /sales/summary?from=YYYY-MM-DD&to=YYYY-MM-DD`                                             | Owner                                       |
+| Ringkasan penjualan   | `GET /sales/summary?from=YYYY-MM-DD&to=YYYY-MM-DD`                                             | Owner/Admin                                 |
 | Pergerakan stok       | `GET /sales/stock-movements`                                                                   | Owner/Admin                                 |
 | Insights Data Science | `GET /insights/top-selling`, `GET /insights/forecast`, `GET /insights/restock-recommendations` | Owner/Admin                                 |
 | Ekspor pembukuan      | `GET /export/pembukuan` (JSON), `GET /export/pembukuan.csv?from=YYYY-MM-DD&to=YYYY-MM-DD`      | Owner/Admin                                 |

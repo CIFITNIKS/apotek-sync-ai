@@ -6,6 +6,11 @@ import { AuthService } from "../auth/service.js";
 import type { AuthRepository, UserRole } from "../auth/types.js";
 import type { InventoryRepository } from "../inventory/types.js";
 import type { SalesRepository } from "../sales/types.js";
+import type {
+  ForecastResult,
+  RestockResult,
+  TopSellingResult,
+} from "../insights/types.js";
 import type { AiServiceConfig } from "./types.js";
 
 const jwtSecret = "0123456789abcdef0123456789abcdef";
@@ -39,6 +44,17 @@ const inventoryRepository: InventoryRepository = {
     invoiceNo: input.invoiceNo,
     items: [],
   })),
+  listReceipts: vi.fn(async ({ page, limit }) => ({ items: [], page, limit, total: 0 })),
+  findReceiptById: vi.fn(async () => null),
+  createStockAdjustment: vi.fn(async () => ({
+    batchId: "batch-id",
+    medicineId: "medicine-id",
+    batchNumber: "batch-001",
+    qtyBefore: 0,
+    qtyAfter: 0,
+    delta: 0,
+  })),
+  listStockMovements: vi.fn(async ({ page, limit }) => ({ items: [], page, limit, total: 0 })),
   listExpiringBatches: vi.fn(async () => []),
 };
 
@@ -47,7 +63,8 @@ const salesRepository: SalesRepository = {
   createSale: vi.fn(async () => ({
     id: "sale-id",
     invoiceNo: "sale-id",
-    status: "selesai",
+    createdAt: "2026-12-01T10:00:00.000Z",
+    status: "selesai" as const,
     total: 0,
     isSynthetic: false,
     items: [],
@@ -93,13 +110,27 @@ async function createAiFixture(role: UserRole = "kasir", aiService: AiServiceCon
     checkDatabase: async () => undefined,
     frontendOrigin: "http://localhost:5173",
     insightsRepository: {
-      getTopSelling: vi.fn(async () => ({ available: false, generatedAt: null, items: [] })),
-      getForecast: vi.fn(async () => ({ available: false, generatedAt: null, items: [] })),
-      getRestockRecommendations: vi.fn(async () => ({
-        available: false,
-        generatedAt: null,
-        items: [],
-      })),
+      getTopSelling: vi.fn(
+        async (): Promise<TopSellingResult> => ({
+          available: false,
+          generatedAt: null,
+          items: [],
+        }),
+      ),
+      getForecast: vi.fn(
+        async (): Promise<ForecastResult> => ({
+          available: false,
+          generatedAt: null,
+          items: [],
+        }),
+      ),
+      getRestockRecommendations: vi.fn(
+        async (): Promise<RestockResult> => ({
+          available: false,
+          generatedAt: null,
+          items: [],
+        }),
+      ),
       getPembukuanRows: vi.fn(async () => []),
     },
     inventoryRepository,
@@ -154,17 +185,19 @@ describe("POST /ai/chat", () => {
   });
 
   it("proxies the question to FastAPI with the service token", async () => {
-    const fetchMock = vi.fn(async () => ({
-      ok: true,
-      status: 200,
-      json: async () => ({
-        status: "ok",
-        intent: "stok",
-        confidence: 0.91,
-        answer: "Stok Paracetamol 500mg saat ini 30 papan.",
-        sources: [],
-      }),
-    }));
+    const fetchMock = vi.fn<typeof fetch>(
+      async (): Promise<Response> =>
+        new Response(
+          JSON.stringify({
+            status: "ok",
+            intent: "stok",
+            confidence: 0.91,
+            answer: "Stok Paracetamol 500mg saat ini 30 papan.",
+            sources: [],
+          }),
+          { status: 200, headers: { "Content-Type": "application/json" } },
+        ),
+    );
     vi.stubGlobal("fetch", fetchMock);
     const { accessToken, app } = await createAiFixture("pemilik", {
       serviceUrl: "http://ai-service.local/chat",
@@ -187,7 +220,7 @@ describe("POST /ai/chat", () => {
       "Content-Type": "application/json",
       "X-Service-Token": "secret-token",
     });
-    expect(JSON.parse(init?.body as string)).toEqual({
+    expect(JSON.parse(String(init?.body ?? ""))).toEqual({
       question: "Stok Paracetamol berapa?",
       userId,
       userRole: "pemilik",

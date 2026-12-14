@@ -165,6 +165,37 @@ describe("authentication", () => {
     expect(response.body.error.code).toBe("FORBIDDEN");
   });
 
+  it("logs unexpected API errors with request context and keeps the response generic", async () => {
+    const logError = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    const app = express();
+    app.get("/unexpected", () => {
+      throw new Error("unexpected failure");
+    });
+    app.use(apiErrorHandler);
+
+    try {
+      const response = await request(app).get("/unexpected");
+
+      expect(response.status).toBe(500);
+      expect(response.body.error).toEqual({
+        code: "INTERNAL_ERROR",
+        message: "Terjadi kesalahan internal",
+      });
+      expect(logError).toHaveBeenCalledWith(
+        "Unhandled API error",
+        expect.objectContaining({
+          method: "GET",
+          path: "/unexpected",
+          name: "Error",
+          message: "unexpected failure",
+          stack: expect.any(String),
+        }),
+      );
+    } finally {
+      logError.mockRestore();
+    }
+  });
+
   it("rate-limits repeated invalid login requests", async () => {
     const { app } = await createAuthFixture();
 

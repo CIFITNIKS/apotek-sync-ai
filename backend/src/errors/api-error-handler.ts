@@ -19,7 +19,7 @@ function parseBodyError(error: unknown): { status: number; message: string } | n
   return null;
 }
 
-export const apiErrorHandler: ErrorRequestHandler = (error, _request, response, next) => {
+export const apiErrorHandler: ErrorRequestHandler = (error, request, response, next) => {
   if (response.headersSent) {
     next(error);
     return;
@@ -47,7 +47,13 @@ export const apiErrorHandler: ErrorRequestHandler = (error, _request, response, 
     return;
   }
 
-  console.error("Unhandled API error", error instanceof Error ? error.name : "UnknownError");
+  console.error("Unhandled API error", {
+    method: request.method,
+    path: request.path,
+    ...(error instanceof Error
+      ? { name: error.name, message: error.message, stack: error.stack }
+      : { name: "UnknownError", type: typeof error }),
+  });
   response.status(500).json({
     error: {
       code: "INTERNAL_ERROR",

@@ -12,6 +12,7 @@ const authRepository: AuthRepository = {
   findById: vi.fn(async () => null),
   findByUsername: vi.fn(async () => null),
   recordFailedLogin: vi.fn(async () => undefined),
+  recordLoginSuccess: vi.fn(async () => undefined),
 };
 const salesRepository: SalesRepository = {
   findMedicines: vi.fn(async () => []),
@@ -19,7 +20,7 @@ const salesRepository: SalesRepository = {
     id: "00000000-0000-4000-8000-000000000301",
     invoiceNo: "00000000-0000-4000-8000-000000000301",
     createdAt: "2026-12-06T10:00:00.000Z",
-    status: "selesai",
+    status: "selesai" as const,
     total: 0,
     isSynthetic: false,
     items: [],
@@ -67,15 +68,19 @@ const inventoryRepository: InventoryRepository = {
     invoiceNo: input.invoiceNo,
     items: [],
   })),
+  listReceipts: vi.fn(),
+  findReceiptById: vi.fn(),
+  createStockAdjustment: vi.fn(),
+  listStockMovements: vi.fn(),
   listExpiringBatches: vi.fn(async () => []),
 };
 const insightsRepository: InsightsRepository = {
   getTopSelling: vi.fn(async () => ({ available: false, generatedAt: null, items: [] })),
-  getForecast: vi.fn(async () => ({ available: false, generatedAt: null, items: [] })),
+  getForecast: vi.fn(async () => ({ available: false as const, generatedAt: null, items: [] })),
   getRestockRecommendations: vi.fn(async () => ({
-    available: false,
+    available: false as const,
     generatedAt: null,
-    items: [],
+    items: [] as const,
   })),
   getPembukuanRows: vi.fn(async () => []),
 };

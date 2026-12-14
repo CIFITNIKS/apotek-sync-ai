@@ -6,7 +6,12 @@ import { AuthService } from "../auth/service.js";
 import type { AuthRepository, UserRole } from "../auth/types.js";
 import type { InventoryRepository } from "../inventory/types.js";
 import type { SalesRepository } from "../sales/types.js";
-import type { InsightsRepository, TopSellingResult } from "./types.js";
+import type {
+  ForecastResult,
+  InsightsRepository,
+  RestockResult,
+  TopSellingResult,
+} from "./types.js";
 
 const jwtSecret = "0123456789abcdef0123456789abcdef";
 const userId = "c371b03c-01cb-4d18-83ec-3189812e9dd9";
@@ -17,14 +22,11 @@ const emptyInsights = {
     generatedAt: null,
     items: [],
   })),
-  getForecast: vi.fn(async () => ({ available: false, generatedAt: null, items: [] }) as const),
+  getForecast: vi.fn(
+    async (): Promise<ForecastResult> => ({ available: false, generatedAt: null, items: [] }),
+  ),
   getRestockRecommendations: vi.fn(
-    async () =>
-      ({
-        available: false,
-        generatedAt: null,
-        items: [],
-      }) as const,
+    async (): Promise<RestockResult> => ({ available: false, generatedAt: null, items: [] }),
   ),
   getPembukuanRows: vi.fn(async () => []),
 };
@@ -51,7 +53,8 @@ async function createInsightsFixture(role: UserRole = "pemilik") {
     createSale: vi.fn(async () => ({
       id: "sale-id",
       invoiceNo: "sale-id",
-      status: "selesai",
+      createdAt: "2026-12-01T10:00:00.000Z",
+      status: "selesai" as const,
       total: 0,
       isSynthetic: false,
       items: [],
@@ -99,6 +102,17 @@ async function createInsightsFixture(role: UserRole = "pemilik") {
       invoiceNo: input.invoiceNo,
       items: [],
     })),
+    listReceipts: vi.fn(async ({ page, limit }) => ({ items: [], page, limit, total: 0 })),
+    findReceiptById: vi.fn(async () => null),
+    createStockAdjustment: vi.fn(async () => ({
+      batchId: "batch-id",
+      medicineId: "medicine-id",
+      batchNumber: "batch-001",
+      qtyBefore: 0,
+      qtyAfter: 0,
+      delta: 0,
+    })),
+    listStockMovements: vi.fn(async ({ page, limit }) => ({ items: [], page, limit, total: 0 })),
     listExpiringBatches: vi.fn(async () => []),
   };
   const insightsRepository: InsightsRepository = {
@@ -108,6 +122,7 @@ async function createInsightsFixture(role: UserRole = "pemilik") {
     getPembukuanRows: emptyInsights.getPembukuanRows,
   };
   const app = createApp({
+    aiService: { serviceUrl: "", serviceToken: "", timeoutMs: 1_000 },
     authRepository,
     checkDatabase: async () => undefined,
     frontendOrigin: "http://localhost:5173",
