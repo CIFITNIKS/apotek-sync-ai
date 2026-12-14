@@ -25,12 +25,13 @@ expiry, transaksi FEFO dengan idempotency, serta riwayat stok dan harga. Migrati
 adalah **kontrak sementara untuk development dan pengujian sintetis**; Aimar/tim perlu meninjau
 nama field, aturan penerimaan, serta keputusan invoice/expiry sebelum kontrak dipakai bersama atau
 production. API juga menyediakan ringkasan stok per obat/batch serta ringkasan penjualan per periode
-khusus Owner; dashboard UI dan integrasi insight tetap belum tersedia.
+khusus Owner, yang ditampilkan pada dashboard Pemilik; integrasi insight tetap belum tersedia.
 
-Frontend minimum untuk login, pencarian master obat, validasi/penjualan kasir, penerimaan batch,
-expiry, dan perubahan/riwayat harga sudah terhubung ke backend. Analisis Data Science, model dan
-layanan Gen AI, dashboard insight, deployment demo, dan integrasi end-to-end seluruh produk belum
-diimplementasikan. Karena itu repository belum merepresentasikan MVP seluruh tim yang selesai.
+Frontend menyediakan dashboard ringkasan penjualan khusus Pemilik, dashboard operasional Admin,
+serta login, validasi/penjualan kasir, master obat, penerimaan batch, expiry, dan perubahan/riwayat
+harga yang terhubung ke backend. Analisis Data Science, model dan layanan Gen AI, dashboard insight,
+deployment demo, dan integrasi end-to-end seluruh produk belum diimplementasikan. Karena itu
+repository belum merepresentasikan MVP seluruh tim yang selesai.
 
 ## Teknologi
 

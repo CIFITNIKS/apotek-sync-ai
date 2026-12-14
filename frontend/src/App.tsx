@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { api, type Session } from "./api";
 import CashierPanel from "./features/sales/CashierPanel";
+import OwnerDashboard from "./features/sales/OwnerDashboard";
 import { errorMessage } from "./format";
 import ManagerPanel from "./features/inventory/ManagerPanel";
 
@@ -75,8 +76,8 @@ export default function App() {
     return <LoginForm onLogin={setSession} />;
   }
 
-  const isCashier = session.user.role === "kasir";
-  const roleName = isCashier ? "Kasir" : session.user.role === "pemilik" ? "Pemilik" : "Admin";
+  const { role } = session.user;
+  const roleName = role === "kasir" ? "Kasir" : role === "pemilik" ? "Pemilik" : "Admin";
 
   return (
     <div className="min-h-screen bg-slate-100 text-slate-900">
@@ -100,8 +101,10 @@ export default function App() {
         </div>
       </header>
       <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-        {isCashier ? (
+        {role === "kasir" ? (
           <CashierPanel token={session.accessToken} />
+        ) : role === "pemilik" ? (
+          <OwnerDashboard token={session.accessToken} />
         ) : (
           <ManagerPanel token={session.accessToken} />
         )}
