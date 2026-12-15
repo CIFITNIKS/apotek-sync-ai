@@ -1,0 +1,471 @@
+[
+  {
+    "analysis_type": "top_selling_products",
+    "period": "2026-05",
+    "products": [
+      {
+        "name": "Asam Folat 400 mcg",
+        "category": "Vitamin/Suplemen",
+        "quantity_sold": 10,
+        "revenue": 30000
+      },
+      {
+        "name": "Alkohol Swab (Satuan)",
+        "category": "Alat Kesehatan",
+        "quantity_sold": 10,
+        "revenue": 10000
+      },
+      {
+        "name": "Paratusin Tab",
+        "category": "Tablet/Kapsul",
+        "quantity_sold": 7,
+        "revenue": 154000
+      },
+      {
+        "name": "Abocath 22G (Infus)",
+        "category": "Alat Kesehatan",
+        "quantity_sold": 5,
+        "revenue": 60000
+      },
+      {
+        "name": "Voltadex 50 mg Tab",
+        "category": "Tablet/Kapsul",
+        "quantity_sold": 5,
+        "revenue": 30000
+      },
+      {
+        "name": "Fresh Care Citrus 10 ml",
+        "category": "Topikal (krim/salep/gel)",
+        "quantity_sold": 4,
+        "revenue": 68000
+      },
+      {
+        "name": "Fresh Care Green Tea 10 ml",
+        "category": "Topikal (krim/salep/gel)",
+        "quantity_sold": 4,
+        "revenue": 68000
+      },
+      {
+        "name": "Fresh Care Lavender 10 ml",
+        "category": "Topikal (krim/salep/gel)",
+        "quantity_sold": 4,
+        "revenue": 68000
+      },
+      {
+        "name": "Infus Set",
+        "category": "Alat Kesehatan",
+        "quantity_sold": 4,
+        "revenue": 60000
+      },
+      {
+        "name": "Ringer Laktat (RL) (Infus)",
+        "category": "Cairan Infus",
+        "quantity_sold": 4,
+        "revenue": 60000
+      }
+    ],
+    "data_source": "operational"
+  },
+  {
+    "analysis_type": "top_selling_products",
+    "period": "2026-06",
+    "products": [
+      {
+        "name": "Vicee Orange",
+        "category": "Vitamin/Suplemen",
+        "quantity_sold": 81,
+        "revenue": 81000
+      },
+      {
+        "name": "Imboost Original",
+        "category": "Vitamin/Suplemen",
+        "quantity_sold": 39,
+        "revenue": 195000
+      },
+      {
+        "name": "Imboost Force",
+        "category": "Vitamin/Suplemen",
+        "quantity_sold": 28,
+        "revenue": 280000
+      },
+      {
+        "name": "Biocombin (Infus)",
+        "category": "Cairan Infus",
+        "quantity_sold": 25,
+        "revenue": 375000
+      },
+      {
+        "name": "Decolsin Cap",
+        "category": "Tablet/Kapsul",
+        "quantity_sold": 21,
+        "revenue": 126000
+      },
+      {
+        "name": "Alkohol Swab (Satuan)",
+        "category": "Alat Kesehatan",
+        "quantity_sold": 21,
+        "revenue": 21000
+      },
+      {
+        "name": "Ringer Laktat (RL) (Infus)",
+        "category": "Cairan Infus",
+        "quantity_sold": 17,
+        "revenue": 289000
+      },
+      {
+        "name": "Tes Kehamilan (Onemed Test Pect)",
+        "category": "Alat Kesehatan",
+        "quantity_sold": 16,
+        "revenue": 160000
+      },
+      {
+        "name": "Paracetamol FL 1000 mg/100 ml (PCT) (Infus)",
+        "category": "Cairan Infus",
+        "quantity_sold": 13,
+        "revenue": 390000
+      },
+      {
+        "name": "Paratusin Tab",
+        "category": "Tablet/Kapsul",
+        "quantity_sold": 13,
+        "revenue": 286000
+      }
+    ],
+    "data_source": "operational"
+  },
+  {
+    "analysis_type": "top_selling_products",
+    "period": "2026-07",
+    "products": [
+      {
+        "name": "Vicee Strawberry",
+        "category": "Vitamin/Suplemen",
+        "quantity_sold": 60,
+        "revenue": 60000
+      },
+      {
+        "name": "Ponstan 500 mg (isi 100)",
+        "category": "Tablet/Kapsul",
+        "quantity_sold": 30,
+        "revenue": 150000
+      },
+      {
+        "name": "Bye-Bye Fever Dewasa (isi 10)",
+        "category": "Topikal (krim/salep/gel)",
+        "quantity_sold": 22,
+        "revenue": 374000
+      },
+      {
+        "name": "Allopurinol 100 mg",
+        "category": "Tablet/Kapsul",
+        "quantity_sold": 22,
+        "revenue": 110000
+      },
+      {
+        "name": "Imboost Force",
+        "category": "Vitamin/Suplemen",
+        "quantity_sold": 19,
+        "revenue": 190000
+      },
+      {
+        "name": "Salonpas Biasa",
+        "category": "Topikal (krim/salep/gel)",
+        "quantity_sold": 18,
+        "revenue": 198000
+      },
+      {
+        "name": "Cataflam 25 mg",
+        "category": "Tablet/Kapsul",
+        "quantity_sold": 18,
+        "revenue": 108000
+      },
+      {
+        "name": "Ringer Laktat (RL) (Infus)",
+        "category": "Cairan Infus",
+        "quantity_sold": 17,
+        "revenue": 289000
+      },
+      {
+        "name": "Vicee Orange",
+        "category": "Vitamin/Suplemen",
+        "quantity_sold": 15,
+        "revenue": 15000
+      },
+      {
+        "name": "Infus Set Dewasa",
+        "category": "Alat Kesehatan",
+        "quantity_sold": 14,
+        "revenue": 210000
+      }
+    ],
+    "data_source": "operational"
+  },
+  {
+    "analysis_type": "top_selling_products",
+    "period": "2026-08",
+    "products": [
+      {
+        "name": "Alkohol Swab (Satuan)",
+        "category": "Alat Kesehatan",
+        "quantity_sold": 53,
+        "revenue": 53000
+      },
+      {
+        "name": "Komix Jeruk Nipis 7 ml",
+        "category": "Sirup/Suspensi",
+        "quantity_sold": 49,
+        "revenue": 147000
+      },
+      {
+        "name": "Vicee Strawberry",
+        "category": "Vitamin/Suplemen",
+        "quantity_sold": 40,
+        "revenue": 40000
+      },
+      {
+        "name": "Vicee Orange",
+        "category": "Vitamin/Suplemen",
+        "quantity_sold": 34,
+        "revenue": 34000
+      },
+      {
+        "name": "Ponstan 500 mg (isi 100)",
+        "category": "Tablet/Kapsul",
+        "quantity_sold": 32,
+        "revenue": 160000
+      },
+      {
+        "name": "Cataflam 50 mg (isi 50)",
+        "category": "Tablet/Kapsul",
+        "quantity_sold": 26,
+        "revenue": 260000
+      },
+      {
+        "name": "Salonpas Biasa",
+        "category": "Topikal (krim/salep/gel)",
+        "quantity_sold": 21,
+        "revenue": 252000
+      },
+      {
+        "name": "Ringer Laktat (RL) (Infus)",
+        "category": "Cairan Infus",
+        "quantity_sold": 19,
+        "revenue": 323000
+      },
+      {
+        "name": "Spoit 3 ml/Dispo (Infus)",
+        "category": "Alat Kesehatan",
+        "quantity_sold": 19,
+        "revenue": 95000
+      },
+      {
+        "name": "Paramex Tab (isi 50x4)",
+        "category": "Tablet/Kapsul",
+        "quantity_sold": 18,
+        "revenue": 90000
+      }
+    ],
+    "data_source": "operational"
+  },
+  {
+    "analysis_type": "top_selling_products",
+    "period": "2026-09",
+    "products": [
+      {
+        "name": "Komix Jeruk Nipis 7 ml",
+        "category": "Sirup/Suspensi",
+        "quantity_sold": 58,
+        "revenue": 174000
+      },
+      {
+        "name": "Komix Peppermint 7 ml (isi 30)",
+        "category": "Sirup/Suspensi",
+        "quantity_sold": 50,
+        "revenue": 150000
+      },
+      {
+        "name": "Vitacimin Fruit Punch",
+        "category": "Vitamin/Suplemen",
+        "quantity_sold": 36,
+        "revenue": 36000
+      },
+      {
+        "name": "Imboost Original",
+        "category": "Vitamin/Suplemen",
+        "quantity_sold": 34,
+        "revenue": 170000
+      },
+      {
+        "name": "Ponstan 500 mg (isi 100)",
+        "category": "Tablet/Kapsul",
+        "quantity_sold": 23,
+        "revenue": 115000
+      },
+      {
+        "name": "Mefenamic ACID 500 mg/Asam Mefenamat/Asmef",
+        "category": "Tablet/Kapsul",
+        "quantity_sold": 20,
+        "revenue": 100000
+      },
+      {
+        "name": "Bodrex Tab",
+        "category": "Tablet/Kapsul",
+        "quantity_sold": 18,
+        "revenue": 144000
+      },
+      {
+        "name": "Cetirizine 10 mg",
+        "category": "Tablet/Kapsul",
+        "quantity_sold": 18,
+        "revenue": 126000
+      },
+      {
+        "name": "Tes Kehamilan (Onemed Test Pect)",
+        "category": "Alat Kesehatan",
+        "quantity_sold": 15,
+        "revenue": 150000
+      },
+      {
+        "name": "Komix Jahe 7 ml",
+        "category": "Sirup/Suspensi",
+        "quantity_sold": 14,
+        "revenue": 42000
+      }
+    ],
+    "data_source": "operational"
+  },
+  {
+    "analysis_type": "top_selling_products",
+    "period": "2026-10",
+    "products": [
+      {
+        "name": "Komix Peppermint 7 ml (isi 30)",
+        "category": "Sirup/Suspensi",
+        "quantity_sold": 48,
+        "revenue": 144000
+      },
+      {
+        "name": "Imboost Force",
+        "category": "Vitamin/Suplemen",
+        "quantity_sold": 30,
+        "revenue": 300000
+      },
+      {
+        "name": "Vicee Orange",
+        "category": "Vitamin/Suplemen",
+        "quantity_sold": 29,
+        "revenue": 29000
+      },
+      {
+        "name": "Vicee Strawberry",
+        "category": "Vitamin/Suplemen",
+        "quantity_sold": 27,
+        "revenue": 27000
+      },
+      {
+        "name": "Cataflam 50 mg (isi 50)",
+        "category": "Tablet/Kapsul",
+        "quantity_sold": 26,
+        "revenue": 260000
+      },
+      {
+        "name": "Vitacimin Fruit Punch",
+        "category": "Vitamin/Suplemen",
+        "quantity_sold": 21,
+        "revenue": 21000
+      },
+      {
+        "name": "Komix Jahe 7 ml",
+        "category": "Sirup/Suspensi",
+        "quantity_sold": 17,
+        "revenue": 51000
+      },
+      {
+        "name": "Salonpas Biasa",
+        "category": "Topikal (krim/salep/gel)",
+        "quantity_sold": 15,
+        "revenue": 180000
+      },
+      {
+        "name": "Paracetamol 500 mg (PCT)",
+        "category": "Tablet/Kapsul",
+        "quantity_sold": 13,
+        "revenue": 65000
+      },
+      {
+        "name": "Ringer Laktat (RL) (Infus)",
+        "category": "Cairan Infus",
+        "quantity_sold": 12,
+        "revenue": 204000
+      }
+    ],
+    "data_source": "operational"
+  },
+  {
+    "analysis_type": "top_selling_products",
+    "period": "2026-11",
+    "products": [
+      {
+        "name": "Komix Jeruk Nipis 7 ml",
+        "category": "Sirup/Suspensi",
+        "quantity_sold": 74,
+        "revenue": 222000
+      },
+      {
+        "name": "Komix Peppermint 7 ml (isi 30)",
+        "category": "Sirup/Suspensi",
+        "quantity_sold": 43,
+        "revenue": 129000
+      },
+      {
+        "name": "Tolak Angin + Madu Cair",
+        "category": "Sirup/Suspensi",
+        "quantity_sold": 33,
+        "revenue": 198000
+      },
+      {
+        "name": "Imboost Force",
+        "category": "Vitamin/Suplemen",
+        "quantity_sold": 25,
+        "revenue": 250000
+      },
+      {
+        "name": "Mixagrip Flu PE Kapl (isi 25x4)",
+        "category": "Tablet/Kapsul",
+        "quantity_sold": 25,
+        "revenue": 150000
+      },
+      {
+        "name": "Bodrex Tab",
+        "category": "Tablet/Kapsul",
+        "quantity_sold": 21,
+        "revenue": 168000
+      },
+      {
+        "name": "Tes Kehamilan (Onemed Test Pect)",
+        "category": "Alat Kesehatan",
+        "quantity_sold": 20,
+        "revenue": 200000
+      },
+      {
+        "name": "Cetirizine 10 mg",
+        "category": "Tablet/Kapsul",
+        "quantity_sold": 20,
+        "revenue": 140000
+      },
+      {
+        "name": "Paracetamol 500 mg (PCT)",
+        "category": "Tablet/Kapsul",
+        "quantity_sold": 20,
+        "revenue": 100000
+      },
+      {
+        "name": "Ponstan 500 mg (isi 100)",
+        "category": "Tablet/Kapsul",
+        "quantity_sold": 20,
+        "revenue": 100000
+      }
+    ],
+    "data_source": "operational"
+  }
+]
