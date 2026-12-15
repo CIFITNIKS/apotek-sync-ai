@@ -1,0 +1,164 @@
+{
+  "analysis_type": "business_summary",
+  "period": "2026-05/2026-11",
+  "kpi_monthly": [
+    {
+      "periode": "2026-05",
+      "unit_terjual": 131.0,
+      "omzet_rinci_per_obat": 1538000.0,
+      "obat_terjual": 58,
+      "hari_buka": 8,
+      "tambahan": 131000.0,
+      "omzet_kotor": 1669000.0,
+      "pengeluaran": 19000.0,
+      "omzet_bersih": 1650000.0,
+      "persen_tidak_dirinci": 7.8
+    },
+    {
+      "periode": "2026-06",
+      "unit_terjual": 786.0,
+      "omzet_rinci_per_obat": 8474000.0,
+      "obat_terjual": 185,
+      "hari_buka": 30,
+      "tambahan": 1534000.0,
+      "omzet_kotor": 10008000.0,
+      "pengeluaran": 425000.0,
+      "omzet_bersih": 9583000.0,
+      "persen_tidak_dirinci": 15.3
+    },
+    {
+      "periode": "2026-07",
+      "unit_terjual": 993.0,
+      "omzet_rinci_per_obat": 13730000.0,
+      "obat_terjual": 255,
+      "hari_buka": 31,
+      "tambahan": 5564000.0,
+      "omzet_kotor": 19294000.0,
+      "pengeluaran": 514000.0,
+      "omzet_bersih": 18780000.0,
+      "persen_tidak_dirinci": 28.8
+    },
+    {
+      "periode": "2026-08",
+      "unit_terjual": 1020.0,
+      "omzet_rinci_per_obat": 11536000.0,
+      "obat_terjual": 254,
+      "hari_buka": 31,
+      "tambahan": 14883000.0,
+      "omzet_kotor": 26409000.0,
+      "pengeluaran": 105000.0,
+      "omzet_bersih": 26304000.0,
+      "persen_tidak_dirinci": 56.4
+    },
+    {
+      "periode": "2026-09",
+      "unit_terjual": 919.0,
+      "omzet_rinci_per_obat": 11296000.0,
+      "obat_terjual": 242,
+      "hari_buka": 30,
+      "tambahan": 28000.0,
+      "omzet_kotor": 11324000.0,
+      "pengeluaran": 139000.0,
+      "omzet_bersih": 11185000.0,
+      "persen_tidak_dirinci": 0.2
+    },
+    {
+      "periode": "2026-10",
+      "unit_terjual": 874.0,
+      "omzet_rinci_per_obat": 11374000.0,
+      "obat_terjual": 250,
+      "hari_buka": 31,
+      "tambahan": 288000.0,
+      "omzet_kotor": 11662000.0,
+      "pengeluaran": 65000.0,
+      "omzet_bersih": 11597000.0,
+      "persen_tidak_dirinci": 2.5
+    },
+    {
+      "periode": "2026-11",
+      "unit_terjual": 1131.0,
+      "omzet_rinci_per_obat": 14871000.0,
+      "obat_terjual": 288,
+      "hari_buka": 30,
+      "tambahan": 362000.0,
+      "omzet_kotor": 15233000.0,
+      "pengeluaran": 958000.0,
+      "omzet_bersih": 14275000.0,
+      "persen_tidak_dirinci": 2.4
+    }
+  ],
+  "top_products": [
+    {
+      "name": "Ringer Laktat (RL) (Infus)",
+      "category": "Cairan Infus",
+      "quantity_sold": 93,
+      "revenue": 1573000
+    },
+    {
+      "name": "Paracetamol FL 1000 mg/100 ml (PCT) (Infus)",
+      "category": "Cairan Infus",
+      "quantity_sold": 52,
+      "revenue": 1552000
+    },
+    {
+      "name": "Folamil Genio Soft Cap (isi 30)",
+      "category": "Vitamin/Suplemen",
+      "quantity_sold": 7,
+      "revenue": 1382000
+    },
+    {
+      "name": "Biocombin (Infus)",
+      "category": "Cairan Infus",
+      "quantity_sold": 83,
+      "revenue": 1225000
+    },
+    {
+      "name": "Imboost Force",
+      "category": "Vitamin/Suplemen",
+      "quantity_sold": 117,
+      "revenue": 1170000
+    },
+    {
+      "name": "Ceftriaxone 1 gr",
+      "category": "Injeksi",
+      "quantity_sold": 10,
+      "revenue": 1000000
+    },
+    {
+      "name": "Infus Set Dewasa",
+      "category": "Alat Kesehatan",
+      "quantity_sold": 66,
+      "revenue": 990000
+    },
+    {
+      "name": "Salonpas Biasa",
+      "category": "Topikal (krim/salep/gel)",
+      "quantity_sold": 81,
+      "revenue": 946000
+    },
+    {
+      "name": "Cataflam 50 mg (isi 50)",
+      "category": "Tablet/Kapsul",
+      "quantity_sold": 80,
+      "revenue": 800000
+    },
+    {
+      "name": "Tes Kehamilan (Onemed Test Pect)",
+      "category": "Alat Kesehatan",
+      "quantity_sold": 74,
+      "revenue": 740000
+    }
+  ],
+  "key_findings": [
+    "23.8% omzet tidak dirinci per obat; puncaknya Agustus 2026.",
+    "Hari paling ramai: Minggu.",
+    "330 obat hampir tidak pernah laku dan menahan Rp48.068.000 nilai stok (harga jual).",
+    "27 obat perlu dipesan segera dan 20 obat masuk SP berikutnya."
+  ],
+  "assistant_rules": [
+    "Angka harus diambil dari data ini atau API backend; jika tidak ada, jawab \"data belum tersedia\".",
+    "Stok live diambil dari API backend, bukan dari stock_snapshot.",
+    "Kelompok produk bukan golongan obat; asisten tidak memberi saran dosis atau terapi."
+  ],
+  "data_source": "operational"
+}

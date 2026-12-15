@@ -1,0 +1,5794 @@
+{
+  "analysis_type": "stock_movement",
+  "period": "2026-11",
+  "as_of": "2026-11-30",
+  "method": {
+    "movement_class": "KMeans k=4",
+    "prob_sold_next_4w": "Logistic Regression"
+  },
+  "summary": [
+    {
+      "movement_class": "fast",
+      "products": 45,
+      "stock_value": 10170000
+    },
+    {
+      "movement_class": "medium",
+      "products": 128,
+      "stock_value": 21916000
+    },
+    {
+      "movement_class": "slow",
+      "products": 217,
+      "stock_value": 33180000
+    },
+    {
+      "movement_class": "dead",
+      "products": 330,
+      "stock_value": 48068000
+    }
+  ],
+  "products": [
+    {
+      "name": "Ringer Laktat (RL) (Infus)",
+      "category": "Cairan Infus",
+      "current_stock": 6,
+      "days_since_last_sale": 1,
+      "movement_class": "fast",
+      "prob_sold_next_4w": 0.992
+    },
+    {
+      "name": "Biocombin (Infus)",
+      "category": "Cairan Infus",
+      "current_stock": -4,
+      "days_since_last_sale": 1,
+      "movement_class": "fast",
+      "prob_sold_next_4w": 0.992
+    },
+    {
+      "name": "Imboost Force",
+      "category": "Vitamin/Suplemen",
+      "current_stock": 3,
+      "days_since_last_sale": 1,
+      "movement_class": "fast",
+      "prob_sold_next_4w": 0.99
+    },
+    {
+      "name": "Ranitidin Injeksi (Infus)",
+      "category": "Cairan Infus",
+      "current_stock": 86,
+      "days_since_last_sale": 4,
+      "movement_class": "fast",
+      "prob_sold_next_4w": 0.987
+    },
+    {
+      "name": "Cetirizine 10 mg",
+      "category": "Tablet/Kapsul",
+      "current_stock": -9,
+      "days_since_last_sale": 0,
+      "movement_class": "fast",
+      "prob_sold_next_4w": 0.985
+    },
+    {
+      "name": "Salonpas Biasa",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": -4,
+      "days_since_last_sale": 2,
+      "movement_class": "fast",
+      "prob_sold_next_4w": 0.98
+    },
+    {
+      "name": "Mefenamic ACID 500 mg/Asam Mefenamat/Asmef",
+      "category": "Tablet/Kapsul",
+      "current_stock": 54,
+      "days_since_last_sale": 0,
+      "movement_class": "fast",
+      "prob_sold_next_4w": 0.979
+    },
+    {
+      "name": "Paracetamol FL 1000 mg/100 ml (PCT) (Infus)",
+      "category": "Cairan Infus",
+      "current_stock": 23,
+      "days_since_last_sale": 1,
+      "movement_class": "fast",
+      "prob_sold_next_4w": 0.978
+    },
+    {
+      "name": "Ponstan 500 mg (isi 100)",
+      "category": "Tablet/Kapsul",
+      "current_stock": 188,
+      "days_since_last_sale": 1,
+      "movement_class": "fast",
+      "prob_sold_next_4w": 0.976
+    },
+    {
+      "name": "Paracetamol 500 mg (PCT)",
+      "category": "Tablet/Kapsul",
+      "current_stock": 14,
+      "days_since_last_sale": 2,
+      "movement_class": "fast",
+      "prob_sold_next_4w": 0.975
+    },
+    {
+      "name": "Infus Set Dewasa",
+      "category": "Alat Kesehatan",
+      "current_stock": 30,
+      "days_since_last_sale": 1,
+      "movement_class": "fast",
+      "prob_sold_next_4w": 0.972
+    },
+    {
+      "name": "Cataflam 50 mg (isi 50)",
+      "category": "Tablet/Kapsul",
+      "current_stock": 70,
+      "days_since_last_sale": 7,
+      "movement_class": "fast",
+      "prob_sold_next_4w": 0.969
+    },
+    {
+      "name": "Ondansetron Injeksi (Infus)",
+      "category": "Cairan Infus",
+      "current_stock": 20,
+      "days_since_last_sale": 11,
+      "movement_class": "fast",
+      "prob_sold_next_4w": 0.966
+    },
+    {
+      "name": "Dexametason Injeksi (Infus)",
+      "category": "Cairan Infus",
+      "current_stock": 91,
+      "days_since_last_sale": 4,
+      "movement_class": "fast",
+      "prob_sold_next_4w": 0.959
+    },
+    {
+      "name": "Iremax",
+      "category": "Vitamin/Suplemen",
+      "current_stock": 6,
+      "days_since_last_sale": 11,
+      "movement_class": "fast",
+      "prob_sold_next_4w": 0.956
+    },
+    {
+      "name": "Paramex Tab (isi 50x4)",
+      "category": "Tablet/Kapsul",
+      "current_stock": 46,
+      "days_since_last_sale": 2,
+      "movement_class": "fast",
+      "prob_sold_next_4w": 0.951
+    },
+    {
+      "name": "Spoit 3 ml/Dispo (Infus)",
+      "category": "Alat Kesehatan",
+      "current_stock": 118,
+      "days_since_last_sale": 9,
+      "movement_class": "fast",
+      "prob_sold_next_4w": 0.951
+    },
+    {
+      "name": "Ranitidine Tab 50 mg",
+      "category": "Tablet/Kapsul",
+      "current_stock": 12,
+      "days_since_last_sale": 3,
+      "movement_class": "fast",
+      "prob_sold_next_4w": 0.95
+    },
+    {
+      "name": "Bodrex Extra (isi 25x4)",
+      "category": "Tablet/Kapsul",
+      "current_stock": 39,
+      "days_since_last_sale": 0,
+      "movement_class": "fast",
+      "prob_sold_next_4w": 0.949
+    },
+    {
+      "name": "Alpara",
+      "category": "Tablet/Kapsul",
+      "current_stock": -6,
+      "days_since_last_sale": 0,
+      "movement_class": "fast",
+      "prob_sold_next_4w": 0.947
+    },
+    {
+      "name": "Ibuprofen 400 mg",
+      "category": "Tablet/Kapsul",
+      "current_stock": 35,
+      "days_since_last_sale": 5,
+      "movement_class": "fast",
+      "prob_sold_next_4w": 0.942
+    },
+    {
+      "name": "Abocath 22G (Infus)",
+      "category": "Alat Kesehatan",
+      "current_stock": 41,
+      "days_since_last_sale": 1,
+      "movement_class": "fast",
+      "prob_sold_next_4w": 0.941
+    },
+    {
+      "name": "Komix Jahe 7 ml",
+      "category": "Sirup/Suspensi",
+      "current_stock": 4,
+      "days_since_last_sale": 2,
+      "movement_class": "fast",
+      "prob_sold_next_4w": 0.94
+    },
+    {
+      "name": "Mixagrip Flu Batuk PE (isi 25x4)",
+      "category": "Tablet/Kapsul",
+      "current_stock": 5,
+      "days_since_last_sale": 13,
+      "movement_class": "fast",
+      "prob_sold_next_4w": 0.939
+    },
+    {
+      "name": "Degirol Loz Tab",
+      "category": "Tablet/Kapsul",
+      "current_stock": 26,
+      "days_since_last_sale": 0,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.939
+    },
+    {
+      "name": "Amlodipine 5 mg",
+      "category": "Tablet/Kapsul",
+      "current_stock": 38,
+      "days_since_last_sale": 0,
+      "movement_class": "fast",
+      "prob_sold_next_4w": 0.939
+    },
+    {
+      "name": "Komix Jeruk Nipis 7 ml",
+      "category": "Sirup/Suspensi",
+      "current_stock": 16,
+      "days_since_last_sale": 9,
+      "movement_class": "fast",
+      "prob_sold_next_4w": 0.938
+    },
+    {
+      "name": "Omeprazole 20 mg Caps (Omz)",
+      "category": "Tablet/Kapsul",
+      "current_stock": 24,
+      "days_since_last_sale": 6,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.937
+    },
+    {
+      "name": "Tes Kehamilan (Onemed Test Pect)",
+      "category": "Alat Kesehatan",
+      "current_stock": 29,
+      "days_since_last_sale": 2,
+      "movement_class": "fast",
+      "prob_sold_next_4w": 0.935
+    },
+    {
+      "name": "NACL 0,9% 500 ml (Infus)",
+      "category": "Cairan Infus",
+      "current_stock": 18,
+      "days_since_last_sale": 5,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.932
+    },
+    {
+      "name": "Abocath 24G (Infus)",
+      "category": "Alat Kesehatan",
+      "current_stock": 45,
+      "days_since_last_sale": 4,
+      "movement_class": "fast",
+      "prob_sold_next_4w": 0.932
+    },
+    {
+      "name": "Salonpas Hot",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 29,
+      "days_since_last_sale": 12,
+      "movement_class": "fast",
+      "prob_sold_next_4w": 0.931
+    },
+    {
+      "name": "Amlodipine 10 mg",
+      "category": "Tablet/Kapsul",
+      "current_stock": 21,
+      "days_since_last_sale": 8,
+      "movement_class": "fast",
+      "prob_sold_next_4w": 0.928
+    },
+    {
+      "name": "Simvastatin 10 mg",
+      "category": "Tablet/Kapsul",
+      "current_stock": 20,
+      "days_since_last_sale": 8,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.927
+    },
+    {
+      "name": "Aquades",
+      "category": "Cairan Infus",
+      "current_stock": -2,
+      "days_since_last_sale": 16,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.926
+    },
+    {
+      "name": "Emturnas Forte 650 mg",
+      "category": "Tablet/Kapsul",
+      "current_stock": 8,
+      "days_since_last_sale": 6,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.925
+    },
+    {
+      "name": "Scopma Plus",
+      "category": "Tablet/Kapsul",
+      "current_stock": 6,
+      "days_since_last_sale": 4,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.923
+    },
+    {
+      "name": "Imboost Original",
+      "category": "Vitamin/Suplemen",
+      "current_stock": 50,
+      "days_since_last_sale": 2,
+      "movement_class": "fast",
+      "prob_sold_next_4w": 0.919
+    },
+    {
+      "name": "Antimo Tab",
+      "category": "Tablet/Kapsul",
+      "current_stock": 40,
+      "days_since_last_sale": 9,
+      "movement_class": "fast",
+      "prob_sold_next_4w": 0.919
+    },
+    {
+      "name": "Tolak Angin + Madu Cair",
+      "category": "Sirup/Suspensi",
+      "current_stock": 20,
+      "days_since_last_sale": 6,
+      "movement_class": "fast",
+      "prob_sold_next_4w": 0.918
+    },
+    {
+      "name": "Methylprednisolon 8 mg Metil/MP",
+      "category": "Tablet/Kapsul",
+      "current_stock": 30,
+      "days_since_last_sale": 0,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.916
+    },
+    {
+      "name": "Grantusif Tab (isi 100)",
+      "category": "Tablet/Kapsul",
+      "current_stock": 1,
+      "days_since_last_sale": 16,
+      "movement_class": "fast",
+      "prob_sold_next_4w": 0.916
+    },
+    {
+      "name": "Caviplex CDEZ",
+      "category": "Vitamin/Suplemen",
+      "current_stock": 3,
+      "days_since_last_sale": 9,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.915
+    },
+    {
+      "name": "Noza Kapl (isi 25x4)",
+      "category": "Tablet/Kapsul",
+      "current_stock": 6,
+      "days_since_last_sale": 9,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.915
+    },
+    {
+      "name": "Allopurinol 100 mg",
+      "category": "Tablet/Kapsul",
+      "current_stock": 39,
+      "days_since_last_sale": 7,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.911
+    },
+    {
+      "name": "Betason N Cream 5 gr",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 2,
+      "days_since_last_sale": 3,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.91
+    },
+    {
+      "name": "Pi Kang Shuang Krim 5 gr",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 10,
+      "days_since_last_sale": 1,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.906
+    },
+    {
+      "name": "Vitamin B Comp Tab/Vit B Com",
+      "category": "Vitamin/Suplemen",
+      "current_stock": 66,
+      "days_since_last_sale": 11,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.902
+    },
+    {
+      "name": "Domperidone 10 mg",
+      "category": "Tablet/Kapsul",
+      "current_stock": 5,
+      "days_since_last_sale": 14,
+      "movement_class": "fast",
+      "prob_sold_next_4w": 0.902
+    },
+    {
+      "name": "Ketorolac Injeksi (Infus)",
+      "category": "Cairan Infus",
+      "current_stock": 18,
+      "days_since_last_sale": 11,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.9
+    },
+    {
+      "name": "Combatrin 250 mg",
+      "category": "Tablet/Kapsul",
+      "current_stock": 32,
+      "days_since_last_sale": 1,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.897
+    },
+    {
+      "name": "Vicee Orange",
+      "category": "Vitamin/Suplemen",
+      "current_stock": 71,
+      "days_since_last_sale": 36,
+      "movement_class": "fast",
+      "prob_sold_next_4w": 0.897
+    },
+    {
+      "name": "Inza Flu&Batuk",
+      "category": "Tablet/Kapsul",
+      "current_stock": 14,
+      "days_since_last_sale": 1,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.895
+    },
+    {
+      "name": "Bodrex Tab",
+      "category": "Tablet/Kapsul",
+      "current_stock": -12,
+      "days_since_last_sale": 13,
+      "movement_class": "fast",
+      "prob_sold_next_4w": 0.894
+    },
+    {
+      "name": "Tablet Tambah Darah (TTD)",
+      "category": "Tablet/Kapsul",
+      "current_stock": 18,
+      "days_since_last_sale": 5,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.893
+    },
+    {
+      "name": "Acetylsisteine 200 mg",
+      "category": "Tablet/Kapsul",
+      "current_stock": 10,
+      "days_since_last_sale": 10,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.892
+    },
+    {
+      "name": "Bye-Bye Fever Dewasa (isi 10)",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 23,
+      "days_since_last_sale": 4,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.891
+    },
+    {
+      "name": "Salicyl Bedak 100 gr BTL",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 1,
+      "days_since_last_sale": 6,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.89
+    },
+    {
+      "name": "Rohto Cool 7 ml",
+      "category": "Tetes",
+      "current_stock": 0,
+      "days_since_last_sale": 6,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.887
+    },
+    {
+      "name": "Piroxicam 20 mg Tab",
+      "category": "Tablet/Kapsul",
+      "current_stock": 6,
+      "days_since_last_sale": 0,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.887
+    },
+    {
+      "name": "Bodrex Migra",
+      "category": "Tablet/Kapsul",
+      "current_stock": 10,
+      "days_since_last_sale": 14,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.886
+    },
+    {
+      "name": "Nisagon Cream",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 1,
+      "days_since_last_sale": 0,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.884
+    },
+    {
+      "name": "Methylprednisolon 4 mg/Metil/MP",
+      "category": "Tablet/Kapsul",
+      "current_stock": 9,
+      "days_since_last_sale": 25,
+      "movement_class": "fast",
+      "prob_sold_next_4w": 0.883
+    },
+    {
+      "name": "Hansaplast Kain Elastis 100s (Per PCS)",
+      "category": "Alat Kesehatan",
+      "current_stock": 57,
+      "days_since_last_sale": 0,
+      "movement_class": "fast",
+      "prob_sold_next_4w": 0.883
+    },
+    {
+      "name": "Sodium Diclofenac 50 mg Natrium Diklofenak/Nadic",
+      "category": "Tablet/Kapsul",
+      "current_stock": 21,
+      "days_since_last_sale": 8,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.883
+    },
+    {
+      "name": "Ambroxol 30 mg",
+      "category": "Tablet/Kapsul",
+      "current_stock": 23,
+      "days_since_last_sale": 17,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.883
+    },
+    {
+      "name": "Neurosanbe Inj (Infus)",
+      "category": "Cairan Infus",
+      "current_stock": 8,
+      "days_since_last_sale": 5,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.883
+    },
+    {
+      "name": "Madu TJ Sachet Original 20 gr",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 57,
+      "days_since_last_sale": 1,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.882
+    },
+    {
+      "name": "Minyak Kayu Putih 30 ml",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 3,
+      "days_since_last_sale": 17,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.881
+    },
+    {
+      "name": "Bye-Bye Fever Baby",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 22,
+      "days_since_last_sale": 10,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.881
+    },
+    {
+      "name": "Demacolin Tab (Dus 100s)",
+      "category": "Tablet/Kapsul",
+      "current_stock": 20,
+      "days_since_last_sale": 20,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.878
+    },
+    {
+      "name": "Andalan Pil 15x2 Bliste/Pil KB",
+      "category": "Tablet/Kapsul",
+      "current_stock": 37,
+      "days_since_last_sale": 9,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.873
+    },
+    {
+      "name": "Folamil Genio Soft Cap (isi 30)",
+      "category": "Vitamin/Suplemen",
+      "current_stock": 2,
+      "days_since_last_sale": 4,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.871
+    },
+    {
+      "name": "Ondansetron Hol 4 mg",
+      "category": "Tablet/Kapsul",
+      "current_stock": 11,
+      "days_since_last_sale": 11,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.865
+    },
+    {
+      "name": "Akurat Compact",
+      "category": "Alat Kesehatan",
+      "current_stock": 10,
+      "days_since_last_sale": 9,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.863
+    },
+    {
+      "name": "Tera F Kapl (isi 100)",
+      "category": "Tablet/Kapsul",
+      "current_stock": 2,
+      "days_since_last_sale": 1,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.863
+    },
+    {
+      "name": "Spoit 1 ml/Dispo (Infus)",
+      "category": "Alat Kesehatan",
+      "current_stock": 58,
+      "days_since_last_sale": 17,
+      "movement_class": "fast",
+      "prob_sold_next_4w": 0.861
+    },
+    {
+      "name": "Curcuma Force Tab",
+      "category": "Tablet/Kapsul",
+      "current_stock": 11,
+      "days_since_last_sale": 8,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.861
+    },
+    {
+      "name": "Alkohol Swab (Satuan)",
+      "category": "Alat Kesehatan",
+      "current_stock": 31,
+      "days_since_last_sale": 20,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.86
+    },
+    {
+      "name": "Enervon Active",
+      "category": "Vitamin/Suplemen",
+      "current_stock": 16,
+      "days_since_last_sale": 15,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.855
+    },
+    {
+      "name": "Caladin Lotion 60 ml",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": -4,
+      "days_since_last_sale": 10,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.852
+    },
+    {
+      "name": "Interhistine 50 mg",
+      "category": "Tablet/Kapsul",
+      "current_stock": 11,
+      "days_since_last_sale": 2,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.851
+    },
+    {
+      "name": "Herocin 50 gr",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 1,
+      "days_since_last_sale": 8,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.85
+    },
+    {
+      "name": "Antasida Doen Tab",
+      "category": "Tablet/Kapsul",
+      "current_stock": 35,
+      "days_since_last_sale": 23,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.849
+    },
+    {
+      "name": "Fasidol 500 mg (Dus 100s)",
+      "category": "Tablet/Kapsul",
+      "current_stock": 20,
+      "days_since_last_sale": 30,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.849
+    },
+    {
+      "name": "Erlamycetin Eye Oint",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 0,
+      "days_since_last_sale": 3,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.848
+    },
+    {
+      "name": "Lodia 2 mg Film Coated Tablet",
+      "category": "Tablet/Kapsul",
+      "current_stock": 9,
+      "days_since_last_sale": 10,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.848
+    },
+    {
+      "name": "Vicee Strawberry",
+      "category": "Vitamin/Suplemen",
+      "current_stock": 73,
+      "days_since_last_sale": 36,
+      "movement_class": "fast",
+      "prob_sold_next_4w": 0.845
+    },
+    {
+      "name": "MBK Putih",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 2,
+      "days_since_last_sale": 10,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.845
+    },
+    {
+      "name": "Panadol Extra Merah",
+      "category": "Tablet/Kapsul",
+      "current_stock": 9,
+      "days_since_last_sale": 5,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.842
+    },
+    {
+      "name": "Minyak Tawon CC 20 ml",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 2,
+      "days_since_last_sale": 4,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.841
+    },
+    {
+      "name": "Koolfever Dewasa",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 22,
+      "days_since_last_sale": 0,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.84
+    },
+    {
+      "name": "Bioplacenton 15 gr",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 0,
+      "days_since_last_sale": 6,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.835
+    },
+    {
+      "name": "Prednison 5 mg",
+      "category": "Tablet/Kapsul",
+      "current_stock": 0,
+      "days_since_last_sale": 5,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.834
+    },
+    {
+      "name": "Kasa Steril 16x16 Hexahusada",
+      "category": "Alat Kesehatan",
+      "current_stock": 24,
+      "days_since_last_sale": 27,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.834
+    },
+    {
+      "name": "Gentamicin 0,1% 5 gr",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 7,
+      "days_since_last_sale": 1,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.833
+    },
+    {
+      "name": "Dulcolax Tab",
+      "category": "Tablet/Kapsul",
+      "current_stock": 10,
+      "days_since_last_sale": 11,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.832
+    },
+    {
+      "name": "Caladine Baby Powder 100 gr",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 1,
+      "days_since_last_sale": 1,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.832
+    },
+    {
+      "name": "Akurat Tes Hamil",
+      "category": "Alat Kesehatan",
+      "current_stock": 3,
+      "days_since_last_sale": 5,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.832
+    },
+    {
+      "name": "Ambeven Tab",
+      "category": "Tablet/Kapsul",
+      "current_stock": 3,
+      "days_since_last_sale": 2,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.829
+    },
+    {
+      "name": "Amoxicilin 500 mg/Amoksisilin",
+      "category": "Tablet/Kapsul",
+      "current_stock": 37,
+      "days_since_last_sale": 0,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.827
+    },
+    {
+      "name": "Sutra OK (Hitam) (isi 3x24)",
+      "category": "Alat Kesehatan",
+      "current_stock": 17,
+      "days_since_last_sale": 6,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.826
+    },
+    {
+      "name": "Procold Flu Batuk PE (isi 24x6)",
+      "category": "Tablet/Kapsul",
+      "current_stock": 11,
+      "days_since_last_sale": 7,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.823
+    },
+    {
+      "name": "Bye-Bye Fever Children",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 13,
+      "days_since_last_sale": 17,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.823
+    },
+    {
+      "name": "Vit D3+K2 Tab (IPI) (isi 25)",
+      "category": "Vitamin/Suplemen",
+      "current_stock": 3,
+      "days_since_last_sale": 6,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.82
+    },
+    {
+      "name": "Hot In Cream 60 gr",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 0,
+      "days_since_last_sale": 0,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.819
+    },
+    {
+      "name": "Hufagripp Susp (Flu&Batuk) 60 ml (Kuning)",
+      "category": "Sirup/Suspensi",
+      "current_stock": 7,
+      "days_since_last_sale": 0,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.817
+    },
+    {
+      "name": "Procold Flu PE Tab (isi 24x6)",
+      "category": "Tablet/Kapsul",
+      "current_stock": 12,
+      "days_since_last_sale": 6,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.816
+    },
+    {
+      "name": "Eperisone HCL 50 mg Tab",
+      "category": "Tablet/Kapsul",
+      "current_stock": 10,
+      "days_since_last_sale": 8,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.816
+    },
+    {
+      "name": "NACL 0,9% 100 ml (Infus)",
+      "category": "Cairan Infus",
+      "current_stock": 4,
+      "days_since_last_sale": 27,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.815
+    },
+    {
+      "name": "Lacto B",
+      "category": "Vitamin/Suplemen",
+      "current_stock": 24,
+      "days_since_last_sale": 12,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.815
+    },
+    {
+      "name": "Dexametasone 0,5 MEF mg 200",
+      "category": "Tablet/Kapsul",
+      "current_stock": 7,
+      "days_since_last_sale": 24,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.814
+    },
+    {
+      "name": "Dexametasone 0,5 mg (Trifa)",
+      "category": "Tablet/Kapsul",
+      "current_stock": 36,
+      "days_since_last_sale": 14,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.813
+    },
+    {
+      "name": "Proris Kaplet",
+      "category": "Tablet/Kapsul",
+      "current_stock": 12,
+      "days_since_last_sale": 6,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.811
+    },
+    {
+      "name": "Vitacimin Fruit Punch",
+      "category": "Vitamin/Suplemen",
+      "current_stock": 29,
+      "days_since_last_sale": 45,
+      "movement_class": "fast",
+      "prob_sold_next_4w": 0.81
+    },
+    {
+      "name": "Hansaplast Rol Kain 1,25 cm x 1 m (isi 20)",
+      "category": "Alat Kesehatan",
+      "current_stock": 13,
+      "days_since_last_sale": 9,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.808
+    },
+    {
+      "name": "Promag Tab",
+      "category": "Tablet/Kapsul",
+      "current_stock": 0,
+      "days_since_last_sale": 11,
+      "movement_class": "fast",
+      "prob_sold_next_4w": 0.807
+    },
+    {
+      "name": "Loperamide 2 mg Tab",
+      "category": "Tablet/Kapsul",
+      "current_stock": 23,
+      "days_since_last_sale": 12,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.807
+    },
+    {
+      "name": "Antalgin Pim Kapl",
+      "category": "Tablet/Kapsul",
+      "current_stock": 10,
+      "days_since_last_sale": 9,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.805
+    },
+    {
+      "name": "Sangobion",
+      "category": "Vitamin/Suplemen",
+      "current_stock": 0,
+      "days_since_last_sale": 21,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.802
+    },
+    {
+      "name": "Magic Power Clasic (Hitam)",
+      "category": "Vitamin/Suplemen",
+      "current_stock": 7,
+      "days_since_last_sale": 11,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.801
+    },
+    {
+      "name": "Fresh Care Citrus 10 ml",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 6,
+      "days_since_last_sale": 23,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.801
+    },
+    {
+      "name": "Nebacetin Powder 5 gr",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": -1,
+      "days_since_last_sale": 0,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.8
+    },
+    {
+      "name": "Fresh Care Smash Fruity 8 ml",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 9,
+      "days_since_last_sale": 12,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.798
+    },
+    {
+      "name": "Komix Herbal Jeruk 15 ml",
+      "category": "Sirup/Suspensi",
+      "current_stock": 8,
+      "days_since_last_sale": 3,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.796
+    },
+    {
+      "name": "Mylanta Tab (isi 100)",
+      "category": "Tablet/Kapsul",
+      "current_stock": 5,
+      "days_since_last_sale": 2,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.796
+    },
+    {
+      "name": "Fungiderm Cream 5 gr",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 1,
+      "days_since_last_sale": 22,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.791
+    },
+    {
+      "name": "Holisticare Super Ester-C/Box (isi 12x4)",
+      "category": "Tablet/Kapsul",
+      "current_stock": 4,
+      "days_since_last_sale": 5,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.791
+    },
+    {
+      "name": "Lidocain 2% Inj/100'amp (Berno)",
+      "category": "Injeksi",
+      "current_stock": 89,
+      "days_since_last_sale": 17,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.791
+    },
+    {
+      "name": "Enervon C",
+      "category": "Vitamin/Suplemen",
+      "current_stock": 15,
+      "days_since_last_sale": 15,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.789
+    },
+    {
+      "name": "Caladine Baby Powder 55 gr",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 2,
+      "days_since_last_sale": 1,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.789
+    },
+    {
+      "name": "Ketoconazole Cream 10 gr",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 2,
+      "days_since_last_sale": 18,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.788
+    },
+    {
+      "name": "Salicyl Bedak 100 gr Pot",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 1,
+      "days_since_last_sale": 4,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.786
+    },
+    {
+      "name": "Ultrafix 10x1 (isi 5)",
+      "category": "Alat Kesehatan",
+      "current_stock": 5,
+      "days_since_last_sale": 1,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.784
+    },
+    {
+      "name": "Asam Tranexamat 500 mg",
+      "category": "Tablet/Kapsul",
+      "current_stock": 14,
+      "days_since_last_sale": 8,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.781
+    },
+    {
+      "name": "Folavit 400 mcg",
+      "category": "Vitamin/Suplemen",
+      "current_stock": 5,
+      "days_since_last_sale": 7,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.777
+    },
+    {
+      "name": "Neuralgin RX (isi 100)",
+      "category": "Tablet/Kapsul",
+      "current_stock": 12,
+      "days_since_last_sale": 12,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.776
+    },
+    {
+      "name": "Bejo Jahe Merah Sach",
+      "category": "Lainnya",
+      "current_stock": 20,
+      "days_since_last_sale": 13,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.776
+    },
+    {
+      "name": "Omeprazole Injeksi (OMZ) (Infus)",
+      "category": "Cairan Infus",
+      "current_stock": 6,
+      "days_since_last_sale": 35,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.776
+    },
+    {
+      "name": "Buscopan",
+      "category": "Tablet/Kapsul",
+      "current_stock": 81,
+      "days_since_last_sale": 12,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.776
+    },
+    {
+      "name": "EM Kapsul (isi 12)",
+      "category": "Tablet/Kapsul",
+      "current_stock": -1,
+      "days_since_last_sale": 18,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.775
+    },
+    {
+      "name": "My Baby M. Telon Plus 60 ml",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 1,
+      "days_since_last_sale": 1,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.775
+    },
+    {
+      "name": "Polysilane Tab",
+      "category": "Tablet/Kapsul",
+      "current_stock": 25,
+      "days_since_last_sale": 30,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.774
+    },
+    {
+      "name": "Bromifar Plus",
+      "category": "Tablet/Kapsul",
+      "current_stock": 16,
+      "days_since_last_sale": 16,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.774
+    },
+    {
+      "name": "Salbutamol 4 mg",
+      "category": "Tablet/Kapsul",
+      "current_stock": 31,
+      "days_since_last_sale": 17,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.773
+    },
+    {
+      "name": "Sanmol Tablet (isi 25x4)",
+      "category": "Tablet/Kapsul",
+      "current_stock": 19,
+      "days_since_last_sale": 1,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.771
+    },
+    {
+      "name": "Supra Tetra (isi 120)",
+      "category": "Tablet/Kapsul",
+      "current_stock": 14,
+      "days_since_last_sale": 10,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.769
+    },
+    {
+      "name": "CO-Amoxiclav 625 mg",
+      "category": "Tablet/Kapsul",
+      "current_stock": 6,
+      "days_since_last_sale": 27,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.769
+    },
+    {
+      "name": "Green Oil Herbal 5 ml",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 0,
+      "days_since_last_sale": 5,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.769
+    },
+    {
+      "name": "Meloxicam 15 mg",
+      "category": "Tablet/Kapsul",
+      "current_stock": 7,
+      "days_since_last_sale": 7,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.767
+    },
+    {
+      "name": "Herocyn Baby 100 gr (Herocin)",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 1,
+      "days_since_last_sale": 6,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.767
+    },
+    {
+      "name": "Kalpanax K CR 2% 5 gr",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 1,
+      "days_since_last_sale": 16,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.767
+    },
+    {
+      "name": "Ketoconazole Tab 200 mg (HJ) (isi 100)",
+      "category": "Tablet/Kapsul",
+      "current_stock": 10,
+      "days_since_last_sale": 15,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.767
+    },
+    {
+      "name": "Komix Peppermint 7 ml (isi 30)",
+      "category": "Sirup/Suspensi",
+      "current_stock": 0,
+      "days_since_last_sale": 28,
+      "movement_class": "fast",
+      "prob_sold_next_4w": 0.767
+    },
+    {
+      "name": "Ciprofloxacin 500 mg",
+      "category": "Tablet/Kapsul",
+      "current_stock": 10,
+      "days_since_last_sale": 15,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.765
+    },
+    {
+      "name": "Zinc Sulfate 20 mg",
+      "category": "Vitamin/Suplemen",
+      "current_stock": 25,
+      "days_since_last_sale": 12,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.764
+    },
+    {
+      "name": "Caviplex Biasa",
+      "category": "Vitamin/Suplemen",
+      "current_stock": 25,
+      "days_since_last_sale": 30,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.763
+    },
+    {
+      "name": "Incidal OD 10 mg (isi 4)",
+      "category": "Tablet/Kapsul",
+      "current_stock": 4,
+      "days_since_last_sale": 9,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.762
+    },
+    {
+      "name": "Balsem Otot Geliga 10 gr",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": -1,
+      "days_since_last_sale": 32,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.761
+    },
+    {
+      "name": "Fresh Care Smash Matcha 8 ml",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 12,
+      "days_since_last_sale": 22,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.761
+    },
+    {
+      "name": "Miconazole 2% Cream 5 gr",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 11,
+      "days_since_last_sale": 9,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.759
+    },
+    {
+      "name": "Herocyn Baby 200 gr (Herocin)",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 1,
+      "days_since_last_sale": 3,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.758
+    },
+    {
+      "name": "Dipenhidramin Injeksi (Infus)",
+      "category": "Cairan Infus",
+      "current_stock": 2,
+      "days_since_last_sale": 20,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.758
+    },
+    {
+      "name": "Feminax Tab (Dus 25x4s)",
+      "category": "Tablet/Kapsul",
+      "current_stock": 13,
+      "days_since_last_sale": 15,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.757
+    },
+    {
+      "name": "Becom-Zet Kapl",
+      "category": "Vitamin/Suplemen",
+      "current_stock": 24,
+      "days_since_last_sale": 15,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.755
+    },
+    {
+      "name": "Voltadex 50 mg Tab",
+      "category": "Tablet/Kapsul",
+      "current_stock": 20,
+      "days_since_last_sale": 31,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.755
+    },
+    {
+      "name": "Salbutamol 2 mg",
+      "category": "Tablet/Kapsul",
+      "current_stock": 37,
+      "days_since_last_sale": 33,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.754
+    },
+    {
+      "name": "Cataflam 25 mg",
+      "category": "Tablet/Kapsul",
+      "current_stock": 67,
+      "days_since_last_sale": 13,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.753
+    },
+    {
+      "name": "Sutra Merah Pack (isi 24x3)",
+      "category": "Alat Kesehatan",
+      "current_stock": 17,
+      "days_since_last_sale": 1,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.752
+    },
+    {
+      "name": "Herocin 85 gr",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 0,
+      "days_since_last_sale": 11,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.75
+    },
+    {
+      "name": "Betamethasone 0.1% CR",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 14,
+      "days_since_last_sale": 18,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.75
+    },
+    {
+      "name": "Counterpain 30 gr",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 0,
+      "days_since_last_sale": 3,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.749
+    },
+    {
+      "name": "Vitamin B6 Tab",
+      "category": "Vitamin/Suplemen",
+      "current_stock": 7,
+      "days_since_last_sale": 16,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.745
+    },
+    {
+      "name": "Ceftriaxone 1 gr",
+      "category": "Injeksi",
+      "current_stock": 20,
+      "days_since_last_sale": 17,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.745
+    },
+    {
+      "name": "Ibuprofen 200 mg",
+      "category": "Tablet/Kapsul",
+      "current_stock": 46,
+      "days_since_last_sale": 0,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.745
+    },
+    {
+      "name": "Panadol Kaplet Biru (isi 100)",
+      "category": "Tablet/Kapsul",
+      "current_stock": 8,
+      "days_since_last_sale": 6,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.743
+    },
+    {
+      "name": "Stop Cold",
+      "category": "Tablet/Kapsul",
+      "current_stock": 9,
+      "days_since_last_sale": 1,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.743
+    },
+    {
+      "name": "Mixagrip Flu PE Kapl (isi 25x4)",
+      "category": "Tablet/Kapsul",
+      "current_stock": -4,
+      "days_since_last_sale": 15,
+      "movement_class": "fast",
+      "prob_sold_next_4w": 0.743
+    },
+    {
+      "name": "Hemaviton Stamina Plus",
+      "category": "Vitamin/Suplemen",
+      "current_stock": 2,
+      "days_since_last_sale": 18,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.742
+    },
+    {
+      "name": "Vitamin C 250 mg/Vit C",
+      "category": "Vitamin/Suplemen",
+      "current_stock": 26,
+      "days_since_last_sale": 40,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.739
+    },
+    {
+      "name": "Mucos Tab (isi 100)",
+      "category": "Tablet/Kapsul",
+      "current_stock": 5,
+      "days_since_last_sale": 15,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.739
+    },
+    {
+      "name": "Insto Eye Drop Reguler 7,5 ml",
+      "category": "Tetes",
+      "current_stock": 5,
+      "days_since_last_sale": 15,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.737
+    },
+    {
+      "name": "Flucadex",
+      "category": "Tablet/Kapsul",
+      "current_stock": 9,
+      "days_since_last_sale": 3,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.736
+    },
+    {
+      "name": "Hot In Cream Strong 60 gr",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 4,
+      "days_since_last_sale": 8,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.733
+    },
+    {
+      "name": "Fresh Care Hot Strong",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 5,
+      "days_since_last_sale": 36,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.731
+    },
+    {
+      "name": "Balsem Otot Geliga 20 gr",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 7,
+      "days_since_last_sale": 5,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.73
+    },
+    {
+      "name": "Spoit 10 ml/Dispo (Infus)",
+      "category": "Alat Kesehatan",
+      "current_stock": 86,
+      "days_since_last_sale": 17,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.73
+    },
+    {
+      "name": "Farsifen 200 mg",
+      "category": "Tablet/Kapsul",
+      "current_stock": 9,
+      "days_since_last_sale": 3,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.729
+    },
+    {
+      "name": "Laxing",
+      "category": "Tablet/Kapsul",
+      "current_stock": 11,
+      "days_since_last_sale": 29,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.727
+    },
+    {
+      "name": "Koyo Cabe",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 14,
+      "days_since_last_sale": 14,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.727
+    },
+    {
+      "name": "Vegeta Hanger Herbal (isi 12)",
+      "category": "Lainnya",
+      "current_stock": 1,
+      "days_since_last_sale": 16,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.726
+    },
+    {
+      "name": "Fresh Care Vapobalm Sakura",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 0,
+      "days_since_last_sale": 9,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.725
+    },
+    {
+      "name": "Meloxicam 7.5 mg Tab",
+      "category": "Tablet/Kapsul",
+      "current_stock": 5,
+      "days_since_last_sale": 17,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.724
+    },
+    {
+      "name": "Neurobion Forte",
+      "category": "Vitamin/Suplemen",
+      "current_stock": 15,
+      "days_since_last_sale": 43,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.721
+    },
+    {
+      "name": "Ventolin Nebu 2,5 mg",
+      "category": "Tablet/Kapsul",
+      "current_stock": 16,
+      "days_since_last_sale": 10,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.72
+    },
+    {
+      "name": "Cefixime 100 mg",
+      "category": "Tablet/Kapsul",
+      "current_stock": 27,
+      "days_since_last_sale": 14,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.719
+    },
+    {
+      "name": "Cavicur DHA+Prebiotik Syr 60 ml",
+      "category": "Sirup/Suspensi",
+      "current_stock": 0,
+      "days_since_last_sale": 0,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.719
+    },
+    {
+      "name": "Balsem Lang 40 gr",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 1,
+      "days_since_last_sale": 4,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.718
+    },
+    {
+      "name": "Vitamin B Complex IPI/Vit B Com",
+      "category": "Vitamin/Suplemen",
+      "current_stock": 2,
+      "days_since_last_sale": 14,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.717
+    },
+    {
+      "name": "Bodrexin Demam 120 mg Tab Kunyah",
+      "category": "Tablet/Kapsul",
+      "current_stock": -1,
+      "days_since_last_sale": 18,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.715
+    },
+    {
+      "name": "Minyak Kayu Putih 60 ml",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 4,
+      "days_since_last_sale": 4,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.715
+    },
+    {
+      "name": "Magic Power Crimsom Desire (MRH) (isi 6)",
+      "category": "Vitamin/Suplemen",
+      "current_stock": 4,
+      "days_since_last_sale": 23,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.711
+    },
+    {
+      "name": "Glikos 500 mg Kapl (isi 100)",
+      "category": "Tablet/Kapsul",
+      "current_stock": 19,
+      "days_since_last_sale": 3,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.71
+    },
+    {
+      "name": "Betadine Gargle 100 ml",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 2,
+      "days_since_last_sale": 2,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.709
+    },
+    {
+      "name": "Hydrocortison 2,5% CR 5 gr",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 6,
+      "days_since_last_sale": 30,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.709
+    },
+    {
+      "name": "Konicare M Telon Plus 30 ml",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 2,
+      "days_since_last_sale": 6,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.708
+    },
+    {
+      "name": "Callusol 10 ml",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 4,
+      "days_since_last_sale": 6,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.707
+    },
+    {
+      "name": "Counterpain 15 gr",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 2,
+      "days_since_last_sale": 6,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.706
+    },
+    {
+      "name": "Promedex",
+      "category": "Tablet/Kapsul",
+      "current_stock": 7,
+      "days_since_last_sale": 0,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.706
+    },
+    {
+      "name": "Acifar CR 5 gr",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 2,
+      "days_since_last_sale": 33,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.706
+    },
+    {
+      "name": "Diapet Kap",
+      "category": "Tablet/Kapsul",
+      "current_stock": 6,
+      "days_since_last_sale": 24,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.704
+    },
+    {
+      "name": "Paratusin PSE DMP Syr 60 ml",
+      "category": "Sirup/Suspensi",
+      "current_stock": -4,
+      "days_since_last_sale": 8,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.703
+    },
+    {
+      "name": "Freshcare Smash Strong",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 9,
+      "days_since_last_sale": 17,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.702
+    },
+    {
+      "name": "Guaifenesin 100 mg/GG",
+      "category": "Tablet/Kapsul",
+      "current_stock": 74,
+      "days_since_last_sale": 15,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.701
+    },
+    {
+      "name": "Neo Napacin 4 Tab (isi 25x4)",
+      "category": "Tablet/Kapsul",
+      "current_stock": 23,
+      "days_since_last_sale": 25,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.701
+    },
+    {
+      "name": "Madu Kurma TJ 150 gr",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 1,
+      "days_since_last_sale": 1,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.697
+    },
+    {
+      "name": "Oskadon (isi 50x4)",
+      "category": "Tablet/Kapsul",
+      "current_stock": 45,
+      "days_since_last_sale": 25,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.695
+    },
+    {
+      "name": "Balsem Aktiv 40 gr",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 1,
+      "days_since_last_sale": 12,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.695
+    },
+    {
+      "name": "Fungiderm Cream 10 gr",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 3,
+      "days_since_last_sale": 15,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.694
+    },
+    {
+      "name": "Spoit 5 ml/Dispo (Infus)",
+      "category": "Alat Kesehatan",
+      "current_stock": 81,
+      "days_since_last_sale": 15,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.694
+    },
+    {
+      "name": "Xitrol 0.6 ml/MD (Cendo)",
+      "category": "Tetes",
+      "current_stock": 11,
+      "days_since_last_sale": 11,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.693
+    },
+    {
+      "name": "Sensitif Strip",
+      "category": "Alat Kesehatan",
+      "current_stock": 3,
+      "days_since_last_sale": 23,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.692
+    },
+    {
+      "name": "Microlax Gel 5 ml",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 3,
+      "days_since_last_sale": 26,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.69
+    },
+    {
+      "name": "PK Serbuk 5 gr (AFI)",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 3,
+      "days_since_last_sale": 27,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.69
+    },
+    {
+      "name": "Betadine Solution 15 ml",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 3,
+      "days_since_last_sale": 21,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.689
+    },
+    {
+      "name": "Caladine Powder Adult 100 gr",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 2,
+      "days_since_last_sale": 9,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.688
+    },
+    {
+      "name": "Loratadine 10 mg Kaps",
+      "category": "Tablet/Kapsul",
+      "current_stock": 13,
+      "days_since_last_sale": 18,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.688
+    },
+    {
+      "name": "Mometasone 10 gr",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 4,
+      "days_since_last_sale": 11,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.686
+    },
+    {
+      "name": "Hemaviton Action Imun",
+      "category": "Vitamin/Suplemen",
+      "current_stock": 9,
+      "days_since_last_sale": 17,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.681
+    },
+    {
+      "name": "Glycore 10 Cream 10 gr",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 1,
+      "days_since_last_sale": 24,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.679
+    },
+    {
+      "name": "Neo Rheumacyl (isi 2x10)",
+      "category": "Tablet/Kapsul",
+      "current_stock": 1,
+      "days_since_last_sale": 15,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.679
+    },
+    {
+      "name": "Paracetamol Syr 60 ml (PCT)",
+      "category": "Sirup/Suspensi",
+      "current_stock": 6,
+      "days_since_last_sale": 20,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.678
+    },
+    {
+      "name": "Sanmol Drop 15 ml",
+      "category": "Tetes",
+      "current_stock": 5,
+      "days_since_last_sale": 1,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.678
+    },
+    {
+      "name": "Balsem Lang 20 gr",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 3,
+      "days_since_last_sale": 16,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.677
+    },
+    {
+      "name": "CTM Tab 4 mg",
+      "category": "Tablet/Kapsul",
+      "current_stock": 20,
+      "days_since_last_sale": 15,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.677
+    },
+    {
+      "name": "Metformin 500 mg",
+      "category": "Tablet/Kapsul",
+      "current_stock": 71,
+      "days_since_last_sale": 35,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.677
+    },
+    {
+      "name": "Fasidol Syr 60 ml",
+      "category": "Sirup/Suspensi",
+      "current_stock": 3,
+      "days_since_last_sale": 1,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.676
+    },
+    {
+      "name": "Masker Hitam 2000an",
+      "category": "Alat Kesehatan",
+      "current_stock": 32,
+      "days_since_last_sale": 25,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.67
+    },
+    {
+      "name": "Fresh Care Smash Ori 8 ml",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": -1,
+      "days_since_last_sale": 18,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.669
+    },
+    {
+      "name": "Konidin Tab (isi 25x4)",
+      "category": "Tablet/Kapsul",
+      "current_stock": 19,
+      "days_since_last_sale": 35,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.668
+    },
+    {
+      "name": "Eyefresh 0,6 ml",
+      "category": "Tetes",
+      "current_stock": 0,
+      "days_since_last_sale": 5,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.664
+    },
+    {
+      "name": "Minyak Tawon CC 30 ml",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 3,
+      "days_since_last_sale": 30,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.664
+    },
+    {
+      "name": "Koolfever Bayi",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 21,
+      "days_since_last_sale": 17,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.664
+    },
+    {
+      "name": "Neo Rheumacyl Neuro",
+      "category": "Tablet/Kapsul",
+      "current_stock": 14,
+      "days_since_last_sale": 38,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.664
+    },
+    {
+      "name": "Strepsil Honey&Lemon (isi 12x8)",
+      "category": "Tablet/Kapsul",
+      "current_stock": 7,
+      "days_since_last_sale": 13,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.663
+    },
+    {
+      "name": "Sucralfat Susp 100 ml",
+      "category": "Sirup/Suspensi",
+      "current_stock": 18,
+      "days_since_last_sale": 2,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.662
+    },
+    {
+      "name": "Hot In CR Aroma Terpy 60r",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 12,
+      "days_since_last_sale": 17,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.662
+    },
+    {
+      "name": "Sakatonik ABC Strawberry",
+      "category": "Vitamin/Suplemen",
+      "current_stock": 0,
+      "days_since_last_sale": 37,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.662
+    },
+    {
+      "name": "Ketomed SS 60 ml",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 2,
+      "days_since_last_sale": 28,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.66
+    },
+    {
+      "name": "Betason Cream 5 gr",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 3,
+      "days_since_last_sale": 25,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.659
+    },
+    {
+      "name": "Alkohol 70% 300 ml",
+      "category": "Alat Kesehatan",
+      "current_stock": 2,
+      "days_since_last_sale": 11,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.657
+    },
+    {
+      "name": "Arkavit C",
+      "category": "Vitamin/Suplemen",
+      "current_stock": 21,
+      "days_since_last_sale": 20,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.656
+    },
+    {
+      "name": "Woods Cough Atts 60 ml",
+      "category": "Sirup/Suspensi",
+      "current_stock": 4,
+      "days_since_last_sale": 6,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.654
+    },
+    {
+      "name": "Salep Ichtyol 12 gr (Afiat)",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 8,
+      "days_since_last_sale": 47,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.651
+    },
+    {
+      "name": "Cefixime 200 mg Kaps (Nova) (isi 100)",
+      "category": "Tablet/Kapsul",
+      "current_stock": 14,
+      "days_since_last_sale": 14,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.65
+    },
+    {
+      "name": "Pure Kids Inh 10 ml",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 2,
+      "days_since_last_sale": 9,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.649
+    },
+    {
+      "name": "Desoximetasone 0.25% CR 10 gr (Combi)",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 4,
+      "days_since_last_sale": 24,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.645
+    },
+    {
+      "name": "OBH Combi Batuk Flu MTHL 60 ml",
+      "category": "Sirup/Suspensi",
+      "current_stock": -1,
+      "days_since_last_sale": 6,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.645
+    },
+    {
+      "name": "Panadol Cold&Flu Hijau",
+      "category": "Tablet/Kapsul",
+      "current_stock": 6,
+      "days_since_last_sale": 44,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.644
+    },
+    {
+      "name": "Braito Eye Drop 5 ml",
+      "category": "Tetes",
+      "current_stock": 2,
+      "days_since_last_sale": 1,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.641
+    },
+    {
+      "name": "Cooling 5 Spray Mint",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 2,
+      "days_since_last_sale": 17,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.641
+    },
+    {
+      "name": "Insto Eye Drop Reguler 15 ml",
+      "category": "Tetes",
+      "current_stock": 3,
+      "days_since_last_sale": 1,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.641
+    },
+    {
+      "name": "Betadine Gargle 190 ml",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 1,
+      "days_since_last_sale": 36,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.64
+    },
+    {
+      "name": "Minyak Kayu Putih 120 ml",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 3,
+      "days_since_last_sale": 17,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.64
+    },
+    {
+      "name": "OBH Combi Batuk Flu MTHL 100 ml",
+      "category": "Sirup/Suspensi",
+      "current_stock": 0,
+      "days_since_last_sale": 16,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.639
+    },
+    {
+      "name": "Underpad Onemed",
+      "category": "Alat Kesehatan",
+      "current_stock": 3,
+      "days_since_last_sale": 31,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.638
+    },
+    {
+      "name": "Glibenclamide 5 mg",
+      "category": "Tablet/Kapsul",
+      "current_stock": 18,
+      "days_since_last_sale": 32,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.637
+    },
+    {
+      "name": "Dexteem Plus Tab (isi 100)",
+      "category": "Tablet/Kapsul",
+      "current_stock": 7,
+      "days_since_last_sale": 22,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.637
+    },
+    {
+      "name": "Erlamycetin Ear Drop",
+      "category": "Tetes",
+      "current_stock": 3,
+      "days_since_last_sale": 19,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.636
+    },
+    {
+      "name": "Ovutest",
+      "category": "Alat Kesehatan",
+      "current_stock": 3,
+      "days_since_last_sale": 11,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.634
+    },
+    {
+      "name": "Fresh Care Green Tea 10 ml",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": -1,
+      "days_since_last_sale": 49,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.633
+    },
+    {
+      "name": "Vastigo",
+      "category": "Tablet/Kapsul",
+      "current_stock": 4,
+      "days_since_last_sale": 20,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.633
+    },
+    {
+      "name": "Cefixime Dry Syr 100 mg (Ifars)",
+      "category": "Sirup/Suspensi",
+      "current_stock": 6,
+      "days_since_last_sale": 30,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.631
+    },
+    {
+      "name": "Vigel 60 gr",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 2,
+      "days_since_last_sale": 23,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.628
+    },
+    {
+      "name": "Woods' Cough Exp 60 ml",
+      "category": "Sirup/Suspensi",
+      "current_stock": 4,
+      "days_since_last_sale": 0,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.627
+    },
+    {
+      "name": "Paramex Flu & Batuk",
+      "category": "Tablet/Kapsul",
+      "current_stock": 20,
+      "days_since_last_sale": 37,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.626
+    },
+    {
+      "name": "Mycoral CR 2% 5 gr",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 5,
+      "days_since_last_sale": 50,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.626
+    },
+    {
+      "name": "Bufacome Cream 5 gr",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 3,
+      "days_since_last_sale": 42,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.626
+    },
+    {
+      "name": "Metronidazole 500 mg",
+      "category": "Tablet/Kapsul",
+      "current_stock": 16,
+      "days_since_last_sale": 54,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.626
+    },
+    {
+      "name": "Vitacid CR 0.025% 15 gr",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 1,
+      "days_since_last_sale": 15,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.625
+    },
+    {
+      "name": "Borraginol S",
+      "category": "Suppositoria",
+      "current_stock": -1,
+      "days_since_last_sale": 22,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.624
+    },
+    {
+      "name": "Calcifar Plus",
+      "category": "Vitamin/Suplemen",
+      "current_stock": 8,
+      "days_since_last_sale": 45,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.623
+    },
+    {
+      "name": "Mediklin Gel 15 gr",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 5,
+      "days_since_last_sale": 29,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.619
+    },
+    {
+      "name": "Acifar 400 mg",
+      "category": "Tablet/Kapsul",
+      "current_stock": 7,
+      "days_since_last_sale": 33,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.617
+    },
+    {
+      "name": "Transpulmin Kids 10 gr",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 1,
+      "days_since_last_sale": 20,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.615
+    },
+    {
+      "name": "Vital Ear Drop 10 ml",
+      "category": "Tetes",
+      "current_stock": 0,
+      "days_since_last_sale": 21,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.615
+    },
+    {
+      "name": "Clopidogrel 75 mg",
+      "category": "Tablet/Kapsul",
+      "current_stock": 8,
+      "days_since_last_sale": 22,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.613
+    },
+    {
+      "name": "Vicks Inhaler",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 3,
+      "days_since_last_sale": 33,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.611
+    },
+    {
+      "name": "Selsun Blue 120 ml",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 2,
+      "days_since_last_sale": 56,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.611
+    },
+    {
+      "name": "Hot In Cream 120 gr",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 0,
+      "days_since_last_sale": 49,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.609
+    },
+    {
+      "name": "Benzolac Gel 5%gr",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 1,
+      "days_since_last_sale": 53,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.608
+    },
+    {
+      "name": "Minyak GPU Jahe 30 ml",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 2,
+      "days_since_last_sale": 46,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.604
+    },
+    {
+      "name": "Betadine Cleanser 100 ml",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 2,
+      "days_since_last_sale": 16,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.603
+    },
+    {
+      "name": "Glycore 8 Cream 10 gr",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 2,
+      "days_since_last_sale": 24,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.602
+    },
+    {
+      "name": "Betadine Solution 5 ml",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 10,
+      "days_since_last_sale": 64,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.602
+    },
+    {
+      "name": "Postinor-2",
+      "category": "Tablet/Kapsul",
+      "current_stock": 5,
+      "days_since_last_sale": 45,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.601
+    },
+    {
+      "name": "Herocin 150 gr",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 2,
+      "days_since_last_sale": 60,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.598
+    },
+    {
+      "name": "Vicks F.44 Dewasa 54 ml",
+      "category": "Sirup/Suspensi",
+      "current_stock": 1,
+      "days_since_last_sale": 5,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.598
+    },
+    {
+      "name": "Cefadroxil 125 mg Syr (Rama)",
+      "category": "Sirup/Suspensi",
+      "current_stock": 7,
+      "days_since_last_sale": 15,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.597
+    },
+    {
+      "name": "Sanmol Syrup 60 ml",
+      "category": "Sirup/Suspensi",
+      "current_stock": 10,
+      "days_since_last_sale": 37,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.595
+    },
+    {
+      "name": "Dermatix Ultra 5 gr",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 1,
+      "days_since_last_sale": 18,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.594
+    },
+    {
+      "name": "Abocath 20G (Infus)",
+      "category": "Alat Kesehatan",
+      "current_stock": 44,
+      "days_since_last_sale": 55,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.593
+    },
+    {
+      "name": "Entrostop Tablet (isi 6x20)",
+      "category": "Tablet/Kapsul",
+      "current_stock": 8,
+      "days_since_last_sale": 36,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.593
+    },
+    {
+      "name": "Lactacyd All Day Care 150 ml",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 2,
+      "days_since_last_sale": 22,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.592
+    },
+    {
+      "name": "Masker Hijab 2000-An",
+      "category": "Alat Kesehatan",
+      "current_stock": 42,
+      "days_since_last_sale": 47,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.592
+    },
+    {
+      "name": "Dumin Rectal 250 mg/4 ml (Paracetamol Suppo/PCT Suppo)",
+      "category": "Suppositoria",
+      "current_stock": 24,
+      "days_since_last_sale": 4,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.59
+    },
+    {
+      "name": "My Well Vitamin D3 1000",
+      "category": "Vitamin/Suplemen",
+      "current_stock": 0,
+      "days_since_last_sale": 56,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.587
+    },
+    {
+      "name": "Cek Lengkap",
+      "category": "Alat Kesehatan",
+      "current_stock": 97,
+      "days_since_last_sale": 2,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.585
+    },
+    {
+      "name": "Eyefresh 5 ml. (Cendo)",
+      "category": "Tetes",
+      "current_stock": 2,
+      "days_since_last_sale": 12,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.584
+    },
+    {
+      "name": "Azitromycin 500 mg Kapl",
+      "category": "Tablet/Kapsul",
+      "current_stock": 16,
+      "days_since_last_sale": 55,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.582
+    },
+    {
+      "name": "Transpulmin Baby 10 gr",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 0,
+      "days_since_last_sale": 29,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.582
+    },
+    {
+      "name": "Andalan Inj 3 Bulan/KB Suntik",
+      "category": "Injeksi",
+      "current_stock": 38,
+      "days_since_last_sale": 16,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.58
+    },
+    {
+      "name": "Becefort Tab (isi 100)",
+      "category": "Tablet/Kapsul",
+      "current_stock": 16,
+      "days_since_last_sale": 56,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.58
+    },
+    {
+      "name": "Bodrexin Flu & Batuk Tak Berdhk DPH Syr",
+      "category": "Sirup/Suspensi",
+      "current_stock": 1,
+      "days_since_last_sale": 7,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.575
+    },
+    {
+      "name": "Betadine Solution 30 ml",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 2,
+      "days_since_last_sale": 46,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.575
+    },
+    {
+      "name": "Apialys Syr 100 ml",
+      "category": "Sirup/Suspensi",
+      "current_stock": 2,
+      "days_since_last_sale": 15,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.571
+    },
+    {
+      "name": "Cefadroxyl 500 mg",
+      "category": "Tablet/Kapsul",
+      "current_stock": 28,
+      "days_since_last_sale": 53,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.568
+    },
+    {
+      "name": "Alkohol 70% 100 ml/AFI",
+      "category": "Alat Kesehatan",
+      "current_stock": 10,
+      "days_since_last_sale": 15,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.567
+    },
+    {
+      "name": "My Baby M. Telon Plus 90 ml",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 2,
+      "days_since_last_sale": 50,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.562
+    },
+    {
+      "name": "Durex Extra Safe (isi 3)",
+      "category": "Alat Kesehatan",
+      "current_stock": 6,
+      "days_since_last_sale": 7,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.562
+    },
+    {
+      "name": "Woods' Cough Atts 100 ml",
+      "category": "Sirup/Suspensi",
+      "current_stock": 2,
+      "days_since_last_sale": 16,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.561
+    },
+    {
+      "name": "Nesco Glucose Test Strip",
+      "category": "Alat Kesehatan",
+      "current_stock": 3,
+      "days_since_last_sale": 17,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.56
+    },
+    {
+      "name": "Antasida Doen Susp 60 ml",
+      "category": "Sirup/Suspensi",
+      "current_stock": 11,
+      "days_since_last_sale": 21,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.558
+    },
+    {
+      "name": "Bodrex Flu&Batuk Berdahak",
+      "category": "Tablet/Kapsul",
+      "current_stock": 47,
+      "days_since_last_sale": 60,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.555
+    },
+    {
+      "name": "Balsem Aktiv 20 gr",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 2,
+      "days_since_last_sale": 62,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.554
+    },
+    {
+      "name": "Bodrex Flu & Batuk PE",
+      "category": "Tablet/Kapsul",
+      "current_stock": 45,
+      "days_since_last_sale": 56,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.553
+    },
+    {
+      "name": "Hansaplast Transparan",
+      "category": "Alat Kesehatan",
+      "current_stock": 1,
+      "days_since_last_sale": 43,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.551
+    },
+    {
+      "name": "Forumen Ear Drop",
+      "category": "Tetes",
+      "current_stock": 5,
+      "days_since_last_sale": 21,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.55
+    },
+    {
+      "name": "Ampicillin 500 mg Capl (NV) (isi 100)",
+      "category": "Tablet/Kapsul",
+      "current_stock": 30,
+      "days_since_last_sale": 76,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.55
+    },
+    {
+      "name": "Lelap Kaplet (isi 25x4)",
+      "category": "Tablet/Kapsul",
+      "current_stock": 18,
+      "days_since_last_sale": 63,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.55
+    },
+    {
+      "name": "Daktarin CR 2% 5 gr",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 1,
+      "days_since_last_sale": 49,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.549
+    },
+    {
+      "name": "Farsifen 400 mg",
+      "category": "Tablet/Kapsul",
+      "current_stock": 6,
+      "days_since_last_sale": 61,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.549
+    },
+    {
+      "name": "Kapas Pembalut One Med 25 gr",
+      "category": "Alat Kesehatan",
+      "current_stock": 4,
+      "days_since_last_sale": 45,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.549
+    },
+    {
+      "name": "Om3Heart/BTL (isi 30)",
+      "category": "Vitamin/Suplemen",
+      "current_stock": 0,
+      "days_since_last_sale": 52,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.548
+    },
+    {
+      "name": "FG Troches Tab (isi 120)",
+      "category": "Tablet/Kapsul",
+      "current_stock": 11,
+      "days_since_last_sale": 48,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.545
+    },
+    {
+      "name": "Antangin JRG Cair 15 ml/12 SCT",
+      "category": "Sirup/Suspensi",
+      "current_stock": 28,
+      "days_since_last_sale": 15,
+      "movement_class": "medium",
+      "prob_sold_next_4w": 0.544
+    },
+    {
+      "name": "Xitrol Eye Oint 3,5 gr (Cendo)",
+      "category": "Tetes",
+      "current_stock": 1,
+      "days_since_last_sale": 15,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.54
+    },
+    {
+      "name": "Balsem Otot Geliga 40 gr",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 1,
+      "days_since_last_sale": 58,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.538
+    },
+    {
+      "name": "Batugin Elixir 300 ml",
+      "category": "Sirup/Suspensi",
+      "current_stock": 1,
+      "days_since_last_sale": 12,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.538
+    },
+    {
+      "name": "Tremenza Tab",
+      "category": "Tablet/Kapsul",
+      "current_stock": 20,
+      "days_since_last_sale": 74,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.536
+    },
+    {
+      "name": "Tempra Drops 15 ml",
+      "category": "Tetes",
+      "current_stock": 5,
+      "days_since_last_sale": 17,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.536
+    },
+    {
+      "name": "Colchicine Tab (Yarindo)/Kolkisin (isi 30)",
+      "category": "Tablet/Kapsul",
+      "current_stock": 2,
+      "days_since_last_sale": 37,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.536
+    },
+    {
+      "name": "Aza 20 Cream 10 gr",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 2,
+      "days_since_last_sale": 54,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.532
+    },
+    {
+      "name": "Lecozinc Syr 60 ml",
+      "category": "Sirup/Suspensi",
+      "current_stock": 3,
+      "days_since_last_sale": 19,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.531
+    },
+    {
+      "name": "Termo One Alpha 1 gr",
+      "category": "Alat Kesehatan",
+      "current_stock": 2,
+      "days_since_last_sale": 16,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.527
+    },
+    {
+      "name": "Neurobion",
+      "category": "Vitamin/Suplemen",
+      "current_stock": 19,
+      "days_since_last_sale": 62,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.526
+    },
+    {
+      "name": "Anakonidin OBH Syr 60 ml",
+      "category": "Sirup/Suspensi",
+      "current_stock": 0,
+      "days_since_last_sale": 48,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.525
+    },
+    {
+      "name": "CDR EFF Orange 15 Tablet",
+      "category": "Tablet/Kapsul",
+      "current_stock": 2,
+      "days_since_last_sale": 45,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.523
+    },
+    {
+      "name": "Curcuma Plus Syr 60 ml",
+      "category": "Sirup/Suspensi",
+      "current_stock": 2,
+      "days_since_last_sale": 22,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.523
+    },
+    {
+      "name": "Termorex 60 ml",
+      "category": "Sirup/Suspensi",
+      "current_stock": 4,
+      "days_since_last_sale": 24,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.517
+    },
+    {
+      "name": "Cenfresh 0,6 ml",
+      "category": "Tetes",
+      "current_stock": 0,
+      "days_since_last_sale": 18,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.514
+    },
+    {
+      "name": "Mecobalamin 500 mg",
+      "category": "Tablet/Kapsul",
+      "current_stock": 6,
+      "days_since_last_sale": 66,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.512
+    },
+    {
+      "name": "Konicare M Telon Plus 60 ml",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 2,
+      "days_since_last_sale": 60,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.511
+    },
+    {
+      "name": "Forumen",
+      "category": "Tetes",
+      "current_stock": null,
+      "days_since_last_sale": null,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.51
+    },
+    {
+      "name": "Miconazole 2% Cream 10 gr (KF)",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 12,
+      "days_since_last_sale": 72,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.509
+    },
+    {
+      "name": "Vicks F.44 Anak Straw 27 ml",
+      "category": "Sirup/Suspensi",
+      "current_stock": 3,
+      "days_since_last_sale": 24,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.509
+    },
+    {
+      "name": "Ob Herbal 60 ml",
+      "category": "Sirup/Suspensi",
+      "current_stock": 2,
+      "days_since_last_sale": 29,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.502
+    },
+    {
+      "name": "Andalan Inj 1 Bulan/KB Suntik",
+      "category": "Injeksi",
+      "current_stock": 38,
+      "days_since_last_sale": 42,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.502
+    },
+    {
+      "name": "OBHC Batuk Flu Anak Original 60 ml",
+      "category": "Sirup/Suspensi",
+      "current_stock": 1,
+      "days_since_last_sale": 54,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.497
+    },
+    {
+      "name": "Bisolvon Extra Syr 60 ml",
+      "category": "Sirup/Suspensi",
+      "current_stock": 1,
+      "days_since_last_sale": 16,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.49
+    },
+    {
+      "name": "Borraginol N",
+      "category": "Suppositoria",
+      "current_stock": 2,
+      "days_since_last_sale": 28,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.49
+    },
+    {
+      "name": "Novachlor 250 mg (Dus 100 Tab)",
+      "category": "Tablet/Kapsul",
+      "current_stock": 9,
+      "days_since_last_sale": 69,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.489
+    },
+    {
+      "name": "Handscoon Eceran Sepasang",
+      "category": "Alat Kesehatan",
+      "current_stock": 88,
+      "days_since_last_sale": 55,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.488
+    },
+    {
+      "name": "Becom-C Kapl (isi 100)",
+      "category": "Vitamin/Suplemen",
+      "current_stock": 28,
+      "days_since_last_sale": 73,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.488
+    },
+    {
+      "name": "Selsun Gold 12o ml",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 2,
+      "days_since_last_sale": 62,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.487
+    },
+    {
+      "name": "Sutra OK Hitam (isi 12)",
+      "category": "Alat Kesehatan",
+      "current_stock": 4,
+      "days_since_last_sale": 31,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.487
+    },
+    {
+      "name": "Vit Magnesium Tab IPI (New) (isi 45)",
+      "category": "Vitamin/Suplemen",
+      "current_stock": 10,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.486
+    },
+    {
+      "name": "Combivent 2,5 ml",
+      "category": "Lainnya",
+      "current_stock": 19,
+      "days_since_last_sale": 75,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.486
+    },
+    {
+      "name": "Batugin Elixir 120 ml",
+      "category": "Sirup/Suspensi",
+      "current_stock": 1,
+      "days_since_last_sale": 32,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.486
+    },
+    {
+      "name": "Rohto Obat Mata 7 ml",
+      "category": "Tetes",
+      "current_stock": 1,
+      "days_since_last_sale": 65,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.484
+    },
+    {
+      "name": "Dexketoprofen 25 mg Tab (Nulab) (isi 100)",
+      "category": "Tablet/Kapsul",
+      "current_stock": 9,
+      "days_since_last_sale": 59,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.48
+    },
+    {
+      "name": "Nesco Uric Acid Test Strip",
+      "category": "Alat Kesehatan",
+      "current_stock": 1,
+      "days_since_last_sale": 22,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.475
+    },
+    {
+      "name": "Salonpas Super Koyo (isi 5x2)",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 18,
+      "days_since_last_sale": 81,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.474
+    },
+    {
+      "name": "Histigo 6 mg",
+      "category": "Tablet/Kapsul",
+      "current_stock": 8,
+      "days_since_last_sale": 80,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.471
+    },
+    {
+      "name": "Hufagripp Demam 160 mg/5 ml 60 ml",
+      "category": "Sirup/Suspensi",
+      "current_stock": 9,
+      "days_since_last_sale": 60,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.469
+    },
+    {
+      "name": "Kasa Roll 10x3,6 cm",
+      "category": "Alat Kesehatan",
+      "current_stock": 20,
+      "days_since_last_sale": 56,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.468
+    },
+    {
+      "name": "Nesco Cholesterol Test Strip",
+      "category": "Alat Kesehatan",
+      "current_stock": 2,
+      "days_since_last_sale": 22,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.468
+    },
+    {
+      "name": "Hansaplast Kain Elastis PR Dos",
+      "category": "Alat Kesehatan",
+      "current_stock": 0,
+      "days_since_last_sale": 51,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.465
+    },
+    {
+      "name": "OB Combi Antitusive 60 ml Mentol",
+      "category": "Sirup/Suspensi",
+      "current_stock": 1,
+      "days_since_last_sale": 48,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.459
+    },
+    {
+      "name": "Paratusin DMP Tab",
+      "category": "Tablet/Kapsul",
+      "current_stock": 20,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.452
+    },
+    {
+      "name": "Tremenza Syr",
+      "category": "Sirup/Suspensi",
+      "current_stock": 5,
+      "days_since_last_sale": 40,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.451
+    },
+    {
+      "name": "Clobetasol Propionate 10 mg",
+      "category": "Tablet/Kapsul",
+      "current_stock": 4,
+      "days_since_last_sale": 82,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.448
+    },
+    {
+      "name": "Metamizole Injeksi (Infus)",
+      "category": "Cairan Infus",
+      "current_stock": 1,
+      "days_since_last_sale": 116,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.446
+    },
+    {
+      "name": "Alkohol Swab 2 Ply 100s Baymedika",
+      "category": "Alat Kesehatan",
+      "current_stock": 5,
+      "days_since_last_sale": 48,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.446
+    },
+    {
+      "name": "Siladex Antitussiv 60 ml",
+      "category": "Sirup/Suspensi",
+      "current_stock": 2,
+      "days_since_last_sale": 53,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.443
+    },
+    {
+      "name": "Gabapentin 300 mg Kaps (PPS) (isi 100)",
+      "category": "Tablet/Kapsul",
+      "current_stock": 9,
+      "days_since_last_sale": 78,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.443
+    },
+    {
+      "name": "Woods Cough Exp 100 ml",
+      "category": "Sirup/Suspensi",
+      "current_stock": 4,
+      "days_since_last_sale": 48,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.439
+    },
+    {
+      "name": "Cetirizine Syr 60 ml",
+      "category": "Sirup/Suspensi",
+      "current_stock": 9,
+      "days_since_last_sale": 60,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.432
+    },
+    {
+      "name": "Lactulose Syr 60 ml",
+      "category": "Sirup/Suspensi",
+      "current_stock": 3,
+      "days_since_last_sale": 68,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.429
+    },
+    {
+      "name": "Komix Herbal Jahe 15 ml",
+      "category": "Sirup/Suspensi",
+      "current_stock": 67,
+      "days_since_last_sale": 75,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.429
+    },
+    {
+      "name": "Adem Sari 5 Sachet",
+      "category": "Lainnya",
+      "current_stock": 6,
+      "days_since_last_sale": 84,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.427
+    },
+    {
+      "name": "Scott's Emulsion 200 ml",
+      "category": "Sirup/Suspensi",
+      "current_stock": 1,
+      "days_since_last_sale": 45,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.425
+    },
+    {
+      "name": "Tobrosan Minidose Eye Drop",
+      "category": "Tetes",
+      "current_stock": 8,
+      "days_since_last_sale": 57,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.422
+    },
+    {
+      "name": "Norelut",
+      "category": "Tablet/Kapsul",
+      "current_stock": 4,
+      "days_since_last_sale": 82,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.415
+    },
+    {
+      "name": "Kasa Steril 16x16 Onemed",
+      "category": "Alat Kesehatan",
+      "current_stock": 11,
+      "days_since_last_sale": 71,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.413
+    },
+    {
+      "name": "Amoxicillin Dry Susp 125 mg/Amoksisilin",
+      "category": "Sirup/Suspensi",
+      "current_stock": 7,
+      "days_since_last_sale": 58,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.407
+    },
+    {
+      "name": "Tempra Forte 60 ml",
+      "category": "Sirup/Suspensi",
+      "current_stock": 7,
+      "days_since_last_sale": 51,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.402
+    },
+    {
+      "name": "Siladex C&C 30 ml",
+      "category": "Sirup/Suspensi",
+      "current_stock": 4,
+      "days_since_last_sale": 68,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.4
+    },
+    {
+      "name": "Sensitif Compact (isi 1)",
+      "category": "Alat Kesehatan",
+      "current_stock": 4,
+      "days_since_last_sale": 71,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.4
+    },
+    {
+      "name": "Proris Susp 60 ml",
+      "category": "Sirup/Suspensi",
+      "current_stock": 1,
+      "days_since_last_sale": 57,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.399
+    },
+    {
+      "name": "Infus Set Anak",
+      "category": "Alat Kesehatan",
+      "current_stock": 2,
+      "days_since_last_sale": 72,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.395
+    },
+    {
+      "name": "Aspilet 100 mg Tab",
+      "category": "Tablet/Kapsul",
+      "current_stock": 8,
+      "days_since_last_sale": 84,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.392
+    },
+    {
+      "name": "Hypafix 5 cm x 1 m (New)",
+      "category": "Alat Kesehatan",
+      "current_stock": 2,
+      "days_since_last_sale": 59,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.392
+    },
+    {
+      "name": "Glimepiride 2 mg",
+      "category": "Tablet/Kapsul",
+      "current_stock": 8,
+      "days_since_last_sale": 97,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.389
+    },
+    {
+      "name": "Oskadon SP (isi 25x4)",
+      "category": "Tablet/Kapsul",
+      "current_stock": 24,
+      "days_since_last_sale": 87,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.385
+    },
+    {
+      "name": "Andalan Pil 15x2 Bliste",
+      "category": "Tablet/Kapsul",
+      "current_stock": null,
+      "days_since_last_sale": null,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.384
+    },
+    {
+      "name": "Etoricoxib 60 mg/Eterocoxib",
+      "category": "Tablet/Kapsul",
+      "current_stock": 2,
+      "days_since_last_sale": 81,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.383
+    },
+    {
+      "name": "Insto Cool 7,5 ml (New)",
+      "category": "Tetes",
+      "current_stock": 5,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.377
+    },
+    {
+      "name": "Levofloxacin 500 mg",
+      "category": "Tablet/Kapsul",
+      "current_stock": 18,
+      "days_since_last_sale": 86,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.376
+    },
+    {
+      "name": "Pimtrakol Plus Cherry 60 ml",
+      "category": "Sirup/Suspensi",
+      "current_stock": 5,
+      "days_since_last_sale": 65,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.376
+    },
+    {
+      "name": "Cooling 5 Spray Plus Orange",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 3,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.374
+    },
+    {
+      "name": "Madu TJ Murni 150 gr",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 3,
+      "days_since_last_sale": 86,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.373
+    },
+    {
+      "name": "Biolysin Appetite Syr 60 ml",
+      "category": "Sirup/Suspensi",
+      "current_stock": 4,
+      "days_since_last_sale": 72,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.369
+    },
+    {
+      "name": "Oralit",
+      "category": "Lainnya",
+      "current_stock": 97,
+      "days_since_last_sale": 118,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.367
+    },
+    {
+      "name": "Ondansentron Injeksi",
+      "category": "Injeksi",
+      "current_stock": null,
+      "days_since_last_sale": null,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.365
+    },
+    {
+      "name": "Calcium Lactate/Kalsium Laktat",
+      "category": "Vitamin/Suplemen",
+      "current_stock": 6,
+      "days_since_last_sale": 101,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.365
+    },
+    {
+      "name": "Lansoproazol 30 mg",
+      "category": "Tablet/Kapsul",
+      "current_stock": 17,
+      "days_since_last_sale": 87,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.36
+    },
+    {
+      "name": "Mextril",
+      "category": "Tablet/Kapsul",
+      "current_stock": 18,
+      "days_since_last_sale": 100,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.358
+    },
+    {
+      "name": "Konicare M Telon Plus 125 ml",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 1,
+      "days_since_last_sale": 90,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.352
+    },
+    {
+      "name": "Decolsin Cap",
+      "category": "Tablet/Kapsul",
+      "current_stock": 13,
+      "days_since_last_sale": 112,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.352
+    },
+    {
+      "name": "Piroxicam 10 mg",
+      "category": "Tablet/Kapsul",
+      "current_stock": 10,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.35
+    },
+    {
+      "name": "Vitamin B Comp Tab",
+      "category": "Vitamin/Suplemen",
+      "current_stock": null,
+      "days_since_last_sale": null,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.344
+    },
+    {
+      "name": "Selsun Blue 60 ml",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 5,
+      "days_since_last_sale": 93,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.343
+    },
+    {
+      "name": "Sucralfate Tab 500 mg (Combi) (isi 60)",
+      "category": "Tablet/Kapsul",
+      "current_stock": 11,
+      "days_since_last_sale": 95,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.341
+    },
+    {
+      "name": "Dettol Antiseptic Liq 95 ml",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 1,
+      "days_since_last_sale": 98,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.34
+    },
+    {
+      "name": "Siladex C&C (BTK Pilek) 60 ml",
+      "category": "Sirup/Suspensi",
+      "current_stock": 5,
+      "days_since_last_sale": 77,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.34
+    },
+    {
+      "name": "Vitaquin 5%",
+      "category": "Vitamin/Suplemen",
+      "current_stock": 2,
+      "days_since_last_sale": 88,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.336
+    },
+    {
+      "name": "Vitabumin Madu Ikan Gabus Syr 60 ml (New)",
+      "category": "Sirup/Suspensi",
+      "current_stock": 3,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.334
+    },
+    {
+      "name": "Strepsil LMN&Herb Sugar Free",
+      "category": "Tablet/Kapsul",
+      "current_stock": 11,
+      "days_since_last_sale": 95,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.334
+    },
+    {
+      "name": "Sutra Gerigi (isi 12)",
+      "category": "Alat Kesehatan",
+      "current_stock": 4,
+      "days_since_last_sale": 77,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.333
+    },
+    {
+      "name": "Methylprednisolon 4 mg",
+      "category": "Tablet/Kapsul",
+      "current_stock": null,
+      "days_since_last_sale": null,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.328
+    },
+    {
+      "name": "Andalut",
+      "category": "Tablet/Kapsul",
+      "current_stock": 1,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.323
+    },
+    {
+      "name": "Ranitidine 50 mg",
+      "category": "Tablet/Kapsul",
+      "current_stock": null,
+      "days_since_last_sale": null,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.322
+    },
+    {
+      "name": "Tempra Syr 100 ml",
+      "category": "Sirup/Suspensi",
+      "current_stock": 2,
+      "days_since_last_sale": 74,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.319
+    },
+    {
+      "name": "Kasa Sterile 16x16 KS B10",
+      "category": "Alat Kesehatan",
+      "current_stock": 15,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.316
+    },
+    {
+      "name": "Madu TJ Murni 250 gr",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 3,
+      "days_since_last_sale": 104,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.316
+    },
+    {
+      "name": "Benzolac Gel 2,5%gr",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 2,
+      "days_since_last_sale": 117,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.308
+    },
+    {
+      "name": "Mefenamic Acid 500 mg",
+      "category": "Tablet/Kapsul",
+      "current_stock": null,
+      "days_since_last_sale": null,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.308
+    },
+    {
+      "name": "Vitamin C 250 mg",
+      "category": "Vitamin/Suplemen",
+      "current_stock": null,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.307
+    },
+    {
+      "name": "Vit C IPI Tab (isi 80)",
+      "category": "Vitamin/Suplemen",
+      "current_stock": 4,
+      "days_since_last_sale": 115,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.306
+    },
+    {
+      "name": "Simvastatin 20 mg",
+      "category": "Tablet/Kapsul",
+      "current_stock": 27,
+      "days_since_last_sale": 124,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.303
+    },
+    {
+      "name": "Rivanol 100 ml",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 4,
+      "days_since_last_sale": 119,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.302
+    },
+    {
+      "name": "Fresh Care Lavender 10 ml",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 11,
+      "days_since_last_sale": 119,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.299
+    },
+    {
+      "name": "Plossa Eucalyptus",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 7,
+      "days_since_last_sale": 121,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.299
+    },
+    {
+      "name": "Niacef 4% Gel 15 gr",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 3,
+      "days_since_last_sale": 107,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.297
+    },
+    {
+      "name": "Vit Sim Ce",
+      "category": "Vitamin/Suplemen",
+      "current_stock": 9,
+      "days_since_last_sale": 112,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.296
+    },
+    {
+      "name": "Xitrol Eye Drop 5 ml",
+      "category": "Tetes",
+      "current_stock": 3,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.289
+    },
+    {
+      "name": "Amoxicilin 500 mg",
+      "category": "Tablet/Kapsul",
+      "current_stock": null,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.286
+    },
+    {
+      "name": "Sodium Diclofenac 50 mg",
+      "category": "Tablet/Kapsul",
+      "current_stock": null,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.285
+    },
+    {
+      "name": "Molacort 0,75 mg",
+      "category": "Tablet/Kapsul",
+      "current_stock": 18,
+      "days_since_last_sale": 130,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.285
+    },
+    {
+      "name": "Cek Kolesterol",
+      "category": "Alat Kesehatan",
+      "current_stock": 96,
+      "days_since_last_sale": 87,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.279
+    },
+    {
+      "name": "Allopurinol 300 mg",
+      "category": "Tablet/Kapsul",
+      "current_stock": 28,
+      "days_since_last_sale": 120,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.279
+    },
+    {
+      "name": "Promag Suspensi BTL 60 ml",
+      "category": "Sirup/Suspensi",
+      "current_stock": 3,
+      "days_since_last_sale": 87,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.279
+    },
+    {
+      "name": "Mylanta Syr 50 ml",
+      "category": "Sirup/Suspensi",
+      "current_stock": 6,
+      "days_since_last_sale": 87,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.275
+    },
+    {
+      "name": "Lyterss Ed 15 ml (Cendo)",
+      "category": "Tetes",
+      "current_stock": 2,
+      "days_since_last_sale": 93,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.274
+    },
+    {
+      "name": "Daktarin Cream 10 gr",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 3,
+      "days_since_last_sale": 116,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.274
+    },
+    {
+      "name": "Gabapentin 100 mg",
+      "category": "Tablet/Kapsul",
+      "current_stock": 13,
+      "days_since_last_sale": 124,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.272
+    },
+    {
+      "name": "Hufagripp Demam Kapsul",
+      "category": "Tablet/Kapsul",
+      "current_stock": 13,
+      "days_since_last_sale": 133,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.27
+    },
+    {
+      "name": "Captopril 25 mg",
+      "category": "Tablet/Kapsul",
+      "current_stock": 19,
+      "days_since_last_sale": 139,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.27
+    },
+    {
+      "name": "Sodium Diclofenac 25 mg",
+      "category": "Tablet/Kapsul",
+      "current_stock": null,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.27
+    },
+    {
+      "name": "Scabimite 5% Tube 30 gr",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 1,
+      "days_since_last_sale": 114,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.27
+    },
+    {
+      "name": "Medicrepe 3\" Onemed",
+      "category": "Alat Kesehatan",
+      "current_stock": 3,
+      "days_since_last_sale": 96,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.267
+    },
+    {
+      "name": "Madu TJ Murni 500 gr",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 3,
+      "days_since_last_sale": 117,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.265
+    },
+    {
+      "name": "Mediklin TR Gel 15 gr",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 4,
+      "days_since_last_sale": 119,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.265
+    },
+    {
+      "name": "Cenfresh 5 ml",
+      "category": "Tetes",
+      "current_stock": 3,
+      "days_since_last_sale": 91,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.265
+    },
+    {
+      "name": "Sodium Diclofenac 25 mg/Natrium Diklofenak/Nadic",
+      "category": "Tablet/Kapsul",
+      "current_stock": 14,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.264
+    },
+    {
+      "name": "Plossa Bluemontain",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 8,
+      "days_since_last_sale": 137,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.261
+    },
+    {
+      "name": "Bodrexin Demam Orange 60 ml",
+      "category": "Sirup/Suspensi",
+      "current_stock": 2,
+      "days_since_last_sale": 91,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.261
+    },
+    {
+      "name": "Spoit 3 ml",
+      "category": "Alat Kesehatan",
+      "current_stock": null,
+      "days_since_last_sale": null,
+      "movement_class": "slow",
+      "prob_sold_next_4w": 0.26
+    },
+    {
+      "name": "Strepsil Cool (isi 12x8)",
+      "category": "Tablet/Kapsul",
+      "current_stock": 10,
+      "days_since_last_sale": 121,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.259
+    },
+    {
+      "name": "Andalan Inj 3 Bulan",
+      "category": "Injeksi",
+      "current_stock": null,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.257
+    },
+    {
+      "name": "Griseofulvin 500 mg Tab (isi 100)",
+      "category": "Tablet/Kapsul",
+      "current_stock": 8,
+      "days_since_last_sale": 120,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.257
+    },
+    {
+      "name": "Betadine Solution 60 ml",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 3,
+      "days_since_last_sale": 127,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.255
+    },
+    {
+      "name": "Asam Folat 400 mcg",
+      "category": "Vitamin/Suplemen",
+      "current_stock": 27,
+      "days_since_last_sale": 154,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.251
+    },
+    {
+      "name": "Kapas Pembalut One Med 100 gr",
+      "category": "Alat Kesehatan",
+      "current_stock": 1,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.244
+    },
+    {
+      "name": "Faxiden 20 mg Kapl (isi 100)",
+      "category": "Tablet/Kapsul",
+      "current_stock": 9,
+      "days_since_last_sale": 134,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.243
+    },
+    {
+      "name": "Methylprednisolon 8 mg",
+      "category": "Tablet/Kapsul",
+      "current_stock": null,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.242
+    },
+    {
+      "name": "Spoit 1 ml",
+      "category": "Alat Kesehatan",
+      "current_stock": null,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.24
+    },
+    {
+      "name": "Rivanol 300 ml",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 3,
+      "days_since_last_sale": 144,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.238
+    },
+    {
+      "name": "Biolysin Appetite Syr 100 ml",
+      "category": "Sirup/Suspensi",
+      "current_stock": 4,
+      "days_since_last_sale": 104,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.238
+    },
+    {
+      "name": "Cooling 5 Spray Cerry",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 2,
+      "days_since_last_sale": 133,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.237
+    },
+    {
+      "name": "New Diatabs Tab (isi 100)",
+      "category": "Tablet/Kapsul",
+      "current_stock": 23,
+      "days_since_last_sale": 144,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.237
+    },
+    {
+      "name": "Folic Acid 1000 mcg",
+      "category": "Vitamin/Suplemen",
+      "current_stock": 9,
+      "days_since_last_sale": 156,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.237
+    },
+    {
+      "name": "Sim C",
+      "category": "Vitamin/Suplemen",
+      "current_stock": 16,
+      "days_since_last_sale": 146,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.236
+    },
+    {
+      "name": "Antrain 2 ml",
+      "category": "Injeksi",
+      "current_stock": 7,
+      "days_since_last_sale": 126,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.232
+    },
+    {
+      "name": "Hansaplast Per PCS",
+      "category": "Alat Kesehatan",
+      "current_stock": null,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.228
+    },
+    {
+      "name": "Mixagrip Flu & Batuk",
+      "category": "Tablet/Kapsul",
+      "current_stock": null,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.228
+    },
+    {
+      "name": "Mixagrip Flu",
+      "category": "Tablet/Kapsul",
+      "current_stock": null,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.227
+    },
+    {
+      "name": "Hufagripp Pilek Syr",
+      "category": "Sirup/Suspensi",
+      "current_stock": 5,
+      "days_since_last_sale": 107,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.226
+    },
+    {
+      "name": "Green Oil Herbal 3 ml",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 6,
+      "days_since_last_sale": 155,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.226
+    },
+    {
+      "name": "Asam Traneksamat Injeksi (Infus)",
+      "category": "Cairan Infus",
+      "current_stock": 5,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.223
+    },
+    {
+      "name": "MBK Silver (isi 12)",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 12,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.223
+    },
+    {
+      "name": "Cloramphenicol 250 mg",
+      "category": "Tablet/Kapsul",
+      "current_stock": 19,
+      "days_since_last_sale": 151,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.221
+    },
+    {
+      "name": "Acyclovir 400 mg",
+      "category": "Tablet/Kapsul",
+      "current_stock": 29,
+      "days_since_last_sale": 148,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.219
+    },
+    {
+      "name": "Lanzoproazol 30 mg",
+      "category": "Tablet/Kapsul",
+      "current_stock": null,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.217
+    },
+    {
+      "name": "Mecobalamin 500 mg Injeksi (Infus)",
+      "category": "Cairan Infus",
+      "current_stock": 10,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.215
+    },
+    {
+      "name": "Metronidazole Infus",
+      "category": "Cairan Infus",
+      "current_stock": 3,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.215
+    },
+    {
+      "name": "Kenalog In Orabase 5 gr",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 2,
+      "days_since_last_sale": 136,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.214
+    },
+    {
+      "name": "Koolfever Anak",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 17,
+      "days_since_last_sale": 167,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.213
+    },
+    {
+      "name": "Microlax Tab (isi 10)",
+      "category": "Tablet/Kapsul",
+      "current_stock": 2,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.213
+    },
+    {
+      "name": "Allergen Tab (isi 200)",
+      "category": "Tablet/Kapsul",
+      "current_stock": 20,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.213
+    },
+    {
+      "name": "Amoksisilin 500 mg",
+      "category": "Tablet/Kapsul",
+      "current_stock": null,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.213
+    },
+    {
+      "name": "Vit C Flavour Tab (IPI) (isi 45)",
+      "category": "Vitamin/Suplemen",
+      "current_stock": 3,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.211
+    },
+    {
+      "name": "Domperidone Syr 60 ml",
+      "category": "Sirup/Suspensi",
+      "current_stock": 8,
+      "days_since_last_sale": 121,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.211
+    },
+    {
+      "name": "Andalan Inj 1 Bulan",
+      "category": "Injeksi",
+      "current_stock": null,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.209
+    },
+    {
+      "name": "Catgut Chrom 3/0 + Jarum",
+      "category": "Alat Kesehatan",
+      "current_stock": 9,
+      "days_since_last_sale": 119,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.209
+    },
+    {
+      "name": "Inza Kapl (isi 25x4)",
+      "category": "Tablet/Kapsul",
+      "current_stock": 25,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.209
+    },
+    {
+      "name": "Dextrose 10%",
+      "category": "Cairan Infus",
+      "current_stock": 3,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.208
+    },
+    {
+      "name": "Ambeven",
+      "category": "Tablet/Kapsul",
+      "current_stock": null,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.207
+    },
+    {
+      "name": "Cek Gula Darah",
+      "category": "Alat Kesehatan",
+      "current_stock": 97,
+      "days_since_last_sale": 123,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.207
+    },
+    {
+      "name": "Guaifenesin 100 mg",
+      "category": "Tablet/Kapsul",
+      "current_stock": null,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.205
+    },
+    {
+      "name": "Dexametasone 0,75 MEF mg 200",
+      "category": "Tablet/Kapsul",
+      "current_stock": 19,
+      "days_since_last_sale": 163,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.205
+    },
+    {
+      "name": "Nifedipin Tab (Dexa) (isi 100)",
+      "category": "Tablet/Kapsul",
+      "current_stock": 20,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.205
+    },
+    {
+      "name": "Entrostop Herbal Anak",
+      "category": "Tablet/Kapsul",
+      "current_stock": 6,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.205
+    },
+    {
+      "name": "Polysilane Susp 100 ml",
+      "category": "Sirup/Suspensi",
+      "current_stock": 2,
+      "days_since_last_sale": 113,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.204
+    },
+    {
+      "name": "Microgynon Tab",
+      "category": "Tablet/Kapsul",
+      "current_stock": 5,
+      "days_since_last_sale": 148,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.202
+    },
+    {
+      "name": "Blackmores Mulvit Min (isi 30)",
+      "category": "Vitamin/Suplemen",
+      "current_stock": 1,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.201
+    },
+    {
+      "name": "Green Oil Herbal 10 ml",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 2,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.2
+    },
+    {
+      "name": "Faxiden 10 mg Kapl (isi 100)",
+      "category": "Tablet/Kapsul",
+      "current_stock": 10,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.2
+    },
+    {
+      "name": "Atorvastatin 10 mg",
+      "category": "Tablet/Kapsul",
+      "current_stock": 27,
+      "days_since_last_sale": 155,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.2
+    },
+    {
+      "name": "Super Tetra (isi 120)",
+      "category": "Tablet/Kapsul",
+      "current_stock": null,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.2
+    },
+    {
+      "name": "Spoit 10 ml",
+      "category": "Alat Kesehatan",
+      "current_stock": null,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.199
+    },
+    {
+      "name": "Counterpain Cool 15 gr",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 3,
+      "days_since_last_sale": 156,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.199
+    },
+    {
+      "name": "Salep Kulit 88 @6 gr 12 Pot",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 12,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.196
+    },
+    {
+      "name": "Oxytetracycline SM 3,5 gr (Erela)",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 5,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.195
+    },
+    {
+      "name": "Santagesik 500 mg Tablet",
+      "category": "Tablet/Kapsul",
+      "current_stock": 20,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.193
+    },
+    {
+      "name": "Tetracyline 500 mg Cap (Seles) (isi 100)",
+      "category": "Tablet/Kapsul",
+      "current_stock": 10,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.193
+    },
+    {
+      "name": "Pot Krim 10 gr",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 17,
+      "days_since_last_sale": 175,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.192
+    },
+    {
+      "name": "Konicare Minyak Telon 60 ml",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 2,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.191
+    },
+    {
+      "name": "Vip Albumin Caps",
+      "category": "Tablet/Kapsul",
+      "current_stock": 5,
+      "days_since_last_sale": 140,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.19
+    },
+    {
+      "name": "Levofloxacin 500 mg (Berno) (isi 100)",
+      "category": "Tablet/Kapsul",
+      "current_stock": null,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.187
+    },
+    {
+      "name": "Rapet Wangi Blister (isi 10)",
+      "category": "Tablet/Kapsul",
+      "current_stock": 2,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.186
+    },
+    {
+      "name": "Lactacyd All Day Care 60 ml",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 2,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.185
+    },
+    {
+      "name": "Spoit 5 ml",
+      "category": "Alat Kesehatan",
+      "current_stock": null,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.184
+    },
+    {
+      "name": "Erythromycin 500 mg/Eritromicin",
+      "category": "Tablet/Kapsul",
+      "current_stock": 10,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.182
+    },
+    {
+      "name": "Mixalgin Kapl (isi 100)",
+      "category": "Tablet/Kapsul",
+      "current_stock": 10,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.182
+    },
+    {
+      "name": "Madu Kurma TJ 250 gr",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 2,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.182
+    },
+    {
+      "name": "Vitaquin 2% CR 15 gr",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 5,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.181
+    },
+    {
+      "name": "Siladex Antitusiv 30 ml",
+      "category": "Sirup/Suspensi",
+      "current_stock": 4,
+      "days_since_last_sale": 131,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.18
+    },
+    {
+      "name": "Dulcolax Supp 10 mg",
+      "category": "Suppositoria",
+      "current_stock": 4,
+      "days_since_last_sale": 134,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.18
+    },
+    {
+      "name": "Konicare Minyak Telon 125 ml",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 2,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.18
+    },
+    {
+      "name": "Nystatin Drop 15 ml",
+      "category": "Tetes",
+      "current_stock": 3,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.178
+    },
+    {
+      "name": "Vitacid CR 0.05% 20 gr",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 2,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.178
+    },
+    {
+      "name": "Allupurinol 100 mg",
+      "category": "Tablet/Kapsul",
+      "current_stock": null,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.178
+    },
+    {
+      "name": "Ursodeoxycholic Acid 250 mg (URSA) (Dus 5x6s)",
+      "category": "Tablet/Kapsul",
+      "current_stock": 5,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.177
+    },
+    {
+      "name": "Sinocort Oral Paste",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 3,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.177
+    },
+    {
+      "name": "CTM Botol 4 mg",
+      "category": "Tablet/Kapsul",
+      "current_stock": 100,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.177
+    },
+    {
+      "name": "Afucid CR 5 gr",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 3,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.176
+    },
+    {
+      "name": "Atorvastatin 20 mg",
+      "category": "Tablet/Kapsul",
+      "current_stock": 28,
+      "days_since_last_sale": 165,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.175
+    },
+    {
+      "name": "Vitacid CR 0.1% 20 gr",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 2,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.174
+    },
+    {
+      "name": "Dettol Antiseptic Liq 245 ml",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 2,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.174
+    },
+    {
+      "name": "Scabimite CR 10 gr",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 2,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.174
+    },
+    {
+      "name": "Paracatamol 500 mg",
+      "category": "Tablet/Kapsul",
+      "current_stock": null,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.174
+    },
+    {
+      "name": "Amoxicillin Dry Susp 250 mg/Amoksisilin",
+      "category": "Sirup/Suspensi",
+      "current_stock": 9,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.173
+    },
+    {
+      "name": "Vitamin B12 Tab",
+      "category": "Vitamin/Suplemen",
+      "current_stock": 29,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.173
+    },
+    {
+      "name": "Medicrepe 4\" Onemed",
+      "category": "Alat Kesehatan",
+      "current_stock": 4,
+      "days_since_last_sale": 135,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.172
+    },
+    {
+      "name": "Miconazole 2% Cream",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": null,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.172
+    },
+    {
+      "name": "Paratusin Tab",
+      "category": "Tablet/Kapsul",
+      "current_stock": null,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.172
+    },
+    {
+      "name": "Counterpain Cool 60 gr",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 3,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.171
+    },
+    {
+      "name": "Combatrin Syr Jeruk 10 ml",
+      "category": "Sirup/Suspensi",
+      "current_stock": 10,
+      "days_since_last_sale": 134,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.17
+    },
+    {
+      "name": "Calcium Lactate",
+      "category": "Vitamin/Suplemen",
+      "current_stock": null,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.168
+    },
+    {
+      "name": "Sutra Merah (isi 12)",
+      "category": "Alat Kesehatan",
+      "current_stock": 5,
+      "days_since_last_sale": 136,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.166
+    },
+    {
+      "name": "Neo - K Inj 2 mg/5'amp",
+      "category": "Injeksi",
+      "current_stock": 5,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.164
+    },
+    {
+      "name": "Pot Krim 5 gr",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 10,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.164
+    },
+    {
+      "name": "Tolak Angin Flu",
+      "category": "Sirup/Suspensi",
+      "current_stock": 24,
+      "days_since_last_sale": 155,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.161
+    },
+    {
+      "name": "Folamil Gold Kapl (isi 30)",
+      "category": "Vitamin/Suplemen",
+      "current_stock": 1,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.159
+    },
+    {
+      "name": "Sutra Lubricant 30 ml",
+      "category": "Alat Kesehatan",
+      "current_stock": 6,
+      "days_since_last_sale": 144,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.159
+    },
+    {
+      "name": "Acyclovir CR 5% 5 gr",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 5,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.158
+    },
+    {
+      "name": "Balsem Lang 10 gr",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 3,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.158
+    },
+    {
+      "name": "Vitamin B Complex IPI",
+      "category": "Vitamin/Suplemen",
+      "current_stock": null,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.156
+    },
+    {
+      "name": "Handscoon Steril 6,5",
+      "category": "Alat Kesehatan",
+      "current_stock": null,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.156
+    },
+    {
+      "name": "Minyak GPU Jahe 60 ml",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 2,
+      "days_since_last_sale": 187,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.156
+    },
+    {
+      "name": "Furosemide 40 mg",
+      "category": "Tablet/Kapsul",
+      "current_stock": 10,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.155
+    },
+    {
+      "name": "Amoxicillin Dry Susp 250 mg",
+      "category": "Sirup/Suspensi",
+      "current_stock": null,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.153
+    },
+    {
+      "name": "Komix Kid OBH Madu @5 ml (isi 10)",
+      "category": "Sirup/Suspensi",
+      "current_stock": 10,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.152
+    },
+    {
+      "name": "Komix Kid Strawberry @5 ml (isi 10)",
+      "category": "Sirup/Suspensi",
+      "current_stock": 10,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.152
+    },
+    {
+      "name": "Konidin OBH 7 ml/30 Sachet",
+      "category": "Sirup/Suspensi",
+      "current_stock": 30,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.152
+    },
+    {
+      "name": "Betahistine 6 mg",
+      "category": "Tablet/Kapsul",
+      "current_stock": 20,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.152
+    },
+    {
+      "name": "Metamizole Sodium 50 mg",
+      "category": "Tablet/Kapsul",
+      "current_stock": 10,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.152
+    },
+    {
+      "name": "Methoclopramide 10 mg",
+      "category": "Tablet/Kapsul",
+      "current_stock": 10,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.152
+    },
+    {
+      "name": "Dexaharsen 0,5 mg",
+      "category": "Tablet/Kapsul",
+      "current_stock": 20,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.152
+    },
+    {
+      "name": "Dexaharsen 0,75 mg",
+      "category": "Tablet/Kapsul",
+      "current_stock": 20,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.152
+    },
+    {
+      "name": "Dexa M 0,75 mg",
+      "category": "Tablet/Kapsul",
+      "current_stock": 50,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.152
+    },
+    {
+      "name": "Stolax Supp",
+      "category": "Suppositoria",
+      "current_stock": 12,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.151
+    },
+    {
+      "name": "Candistin Susp 12 ml",
+      "category": "Sirup/Suspensi",
+      "current_stock": 3,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.15
+    },
+    {
+      "name": "Neo Rheumacyl Biasa",
+      "category": "Tablet/Kapsul",
+      "current_stock": null,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.149
+    },
+    {
+      "name": "Kapas Pembalut One Med 500 gr",
+      "category": "Alat Kesehatan",
+      "current_stock": 2,
+      "days_since_last_sale": 144,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.149
+    },
+    {
+      "name": "Captopril 50 mg",
+      "category": "Tablet/Kapsul",
+      "current_stock": 20,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.147
+    },
+    {
+      "name": "Paratusin Syr 60 ml",
+      "category": "Sirup/Suspensi",
+      "current_stock": 1,
+      "days_since_last_sale": 140,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.147
+    },
+    {
+      "name": "Hemaviton Stamina",
+      "category": "Vitamin/Suplemen",
+      "current_stock": null,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.147
+    },
+    {
+      "name": "Neurobion Forte Tab",
+      "category": "Vitamin/Suplemen",
+      "current_stock": null,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.147
+    },
+    {
+      "name": "Dettol Antiseptic Liq 45 ml",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 3,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.146
+    },
+    {
+      "name": "Cotrimoxazole 480 mg Tab",
+      "category": "Tablet/Kapsul",
+      "current_stock": 40,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.145
+    },
+    {
+      "name": "Caladine Powder Adult 60 gr",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 5,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.144
+    },
+    {
+      "name": "Anakonidin SYR 30 ml Batuk Pilek",
+      "category": "Sirup/Suspensi",
+      "current_stock": 4,
+      "days_since_last_sale": 152,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.144
+    },
+    {
+      "name": "Otolin Ear Drop 10 ml",
+      "category": "Tetes",
+      "current_stock": 2,
+      "days_since_last_sale": 151,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.143
+    },
+    {
+      "name": "Mediban 3\" Onemed",
+      "category": "Alat Kesehatan",
+      "current_stock": 5,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.143
+    },
+    {
+      "name": "Bisoprolol 5 mg",
+      "category": "Tablet/Kapsul",
+      "current_stock": 6,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.142
+    },
+    {
+      "name": "Acifar 200 mg",
+      "category": "Tablet/Kapsul",
+      "current_stock": 0,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.142
+    },
+    {
+      "name": "Allupurinol 300 mg",
+      "category": "Tablet/Kapsul",
+      "current_stock": null,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.142
+    },
+    {
+      "name": "Digoxine 0,25 mg",
+      "category": "Tablet/Kapsul",
+      "current_stock": 10,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.142
+    },
+    {
+      "name": "Acyclovir 200 mg",
+      "category": "Tablet/Kapsul",
+      "current_stock": 30,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.142
+    },
+    {
+      "name": "Vigel 30 gr",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 6,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.142
+    },
+    {
+      "name": "Sutra Cinta (isi 24x3)",
+      "category": "Alat Kesehatan",
+      "current_stock": 24,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.142
+    },
+    {
+      "name": "Antangin JRG Cair",
+      "category": "Sirup/Suspensi",
+      "current_stock": null,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.141
+    },
+    {
+      "name": "Sakatonik ABC Grape",
+      "category": "Vitamin/Suplemen",
+      "current_stock": 2,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.141
+    },
+    {
+      "name": "Sakatonik ABC Orange",
+      "category": "Vitamin/Suplemen",
+      "current_stock": 2,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.141
+    },
+    {
+      "name": "Balsem Tawon 18 gr",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 3,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.14
+    },
+    {
+      "name": "Permethrine CR 5% 10 gr",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 3,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.14
+    },
+    {
+      "name": "Oxyflow (Nasal Canula) Anak Onemed",
+      "category": "Alat Kesehatan",
+      "current_stock": 3,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.14
+    },
+    {
+      "name": "Sutra Gerigi (isi 3x24)",
+      "category": "Alat Kesehatan",
+      "current_stock": 24,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.14
+    },
+    {
+      "name": "Cek Asam Urat",
+      "category": "Alat Kesehatan",
+      "current_stock": 100,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.14
+    },
+    {
+      "name": "Anakonidin Syr 60 ml Batuk Pilek",
+      "category": "Sirup/Suspensi",
+      "current_stock": 2,
+      "days_since_last_sale": 158,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.138
+    },
+    {
+      "name": "Dipenhidramin",
+      "category": "Tablet/Kapsul",
+      "current_stock": null,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.137
+    },
+    {
+      "name": "Piracetam 800 mg",
+      "category": "Tablet/Kapsul",
+      "current_stock": 10,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.137
+    },
+    {
+      "name": "Isosorbite Dinitrate 5 mg",
+      "category": "Tablet/Kapsul",
+      "current_stock": 10,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.137
+    },
+    {
+      "name": "Fiesta Black Coffee (isi 3)",
+      "category": "Alat Kesehatan",
+      "current_stock": 2,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.136
+    },
+    {
+      "name": "Handscoon Steril 6,5 Safeglow",
+      "category": "Alat Kesehatan",
+      "current_stock": 9,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.136
+    },
+    {
+      "name": "Fiesta STRW (isi 3)",
+      "category": "Alat Kesehatan",
+      "current_stock": 2,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.136
+    },
+    {
+      "name": "Metylprednisolone 8 mg",
+      "category": "Tablet/Kapsul",
+      "current_stock": null,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.135
+    },
+    {
+      "name": "Fiesta Max Dotted (isi 3)",
+      "category": "Alat Kesehatan",
+      "current_stock": 2,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.135
+    },
+    {
+      "name": "Fiesta Wet N Wild (isi 3)",
+      "category": "Alat Kesehatan",
+      "current_stock": 2,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.135
+    },
+    {
+      "name": "Hot In Cream Strong 120 gr",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 5,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.134
+    },
+    {
+      "name": "Hot In CR Aroma Terpy 120r",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 7,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.134
+    },
+    {
+      "name": "Laserin Syr 30 ml",
+      "category": "Sirup/Suspensi",
+      "current_stock": 1,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.133
+    },
+    {
+      "name": "Decolsin Syr 60 ml",
+      "category": "Sirup/Suspensi",
+      "current_stock": 2,
+      "days_since_last_sale": 155,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.132
+    },
+    {
+      "name": "Erythrimycin 500 mg",
+      "category": "Tablet/Kapsul",
+      "current_stock": null,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.132
+    },
+    {
+      "name": "Anakonidin OBH 30 ml",
+      "category": "Sirup/Suspensi",
+      "current_stock": 5,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.132
+    },
+    {
+      "name": "Ultrafix 5x5",
+      "category": "Alat Kesehatan",
+      "current_stock": 3,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.131
+    },
+    {
+      "name": "Counterpain Cool 30 gr",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 4,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.13
+    },
+    {
+      "name": "Ferlin Drop 30 ml",
+      "category": "Tetes",
+      "current_stock": 2,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.13
+    },
+    {
+      "name": "Sutra Cinta (isi 12)",
+      "category": "Alat Kesehatan",
+      "current_stock": 4,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.129
+    },
+    {
+      "name": "Masker Bedah Karet Hijau 50s Onemed",
+      "category": "Alat Kesehatan",
+      "current_stock": 3,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.129
+    },
+    {
+      "name": "Durex Close Fit (isi 3)",
+      "category": "Alat Kesehatan",
+      "current_stock": 7,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.128
+    },
+    {
+      "name": "Ferriz Drop 15 ml",
+      "category": "Tetes",
+      "current_stock": 2,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.128
+    },
+    {
+      "name": "Daryant Tulle",
+      "category": "Alat Kesehatan",
+      "current_stock": 10,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.127
+    },
+    {
+      "name": "Laserin Syr 60 ml",
+      "category": "Sirup/Suspensi",
+      "current_stock": 3,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.126
+    },
+    {
+      "name": "Cedocard 5 mg",
+      "category": "Tablet/Kapsul",
+      "current_stock": 6,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.126
+    },
+    {
+      "name": "Masker Hijab Hijau 50s",
+      "category": "Alat Kesehatan",
+      "current_stock": 0,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.126
+    },
+    {
+      "name": "Minyak Tawon CC 60 ml",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 3,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.124
+    },
+    {
+      "name": "Mucos Syr 15/60 ml",
+      "category": "Sirup/Suspensi",
+      "current_stock": 3,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.124
+    },
+    {
+      "name": "Kealog In Orabase 5 gr",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": null,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.123
+    },
+    {
+      "name": "Counterpain 60 gr",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 4,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.123
+    },
+    {
+      "name": "Obat Injeksi",
+      "category": "Injeksi",
+      "current_stock": null,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.122
+    },
+    {
+      "name": "Woode Cough Exed 60 ml",
+      "category": "Sirup/Suspensi",
+      "current_stock": null,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.121
+    },
+    {
+      "name": "Woode Cough Exp 60 ml",
+      "category": "Sirup/Suspensi",
+      "current_stock": null,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.121
+    },
+    {
+      "name": "Laserin Syr 110 ml",
+      "category": "Sirup/Suspensi",
+      "current_stock": 3,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.12
+    },
+    {
+      "name": "Fleet Enema",
+      "category": "Suppositoria",
+      "current_stock": 2,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.118
+    },
+    {
+      "name": "Bisolvon Drops Solution/50 ml",
+      "category": "Tetes",
+      "current_stock": 2,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.118
+    },
+    {
+      "name": "Handscoon Latex Powder S Safeglow",
+      "category": "Alat Kesehatan",
+      "current_stock": 2,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.117
+    },
+    {
+      "name": "Handscoon Latex Powder M Safeglow",
+      "category": "Alat Kesehatan",
+      "current_stock": 2,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.117
+    },
+    {
+      "name": "Sanprima Syrup",
+      "category": "Sirup/Suspensi",
+      "current_stock": 5,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.117
+    },
+    {
+      "name": "Vicks F.44 Dewasa 100 ml",
+      "category": "Sirup/Suspensi",
+      "current_stock": 3,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.116
+    },
+    {
+      "name": "Sanmol Syr 60 ml",
+      "category": "Sirup/Suspensi",
+      "current_stock": null,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.116
+    },
+    {
+      "name": "Vibumin Plus Sach",
+      "category": "Vitamin/Suplemen",
+      "current_stock": 10,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.115
+    },
+    {
+      "name": "Ferriz Syr 100 ml",
+      "category": "Sirup/Suspensi",
+      "current_stock": 2,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.114
+    },
+    {
+      "name": "Mylanta Syr 150 ml",
+      "category": "Sirup/Suspensi",
+      "current_stock": 6,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.114
+    },
+    {
+      "name": "Hypafix 5 cm x 5 m",
+      "category": "Alat Kesehatan",
+      "current_stock": 1,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.112
+    },
+    {
+      "name": "Infus Set",
+      "category": "Alat Kesehatan",
+      "current_stock": null,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.11
+    },
+    {
+      "name": "Sutra Merah",
+      "category": "Alat Kesehatan",
+      "current_stock": null,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.11
+    },
+    {
+      "name": "Komix Herbal Peppermint 15 ml",
+      "category": "Sirup/Suspensi",
+      "current_stock": 78,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.109
+    },
+    {
+      "name": "Komix Herbal Original 15 ml",
+      "category": "Sirup/Suspensi",
+      "current_stock": 18,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.109
+    },
+    {
+      "name": "Bodrexin Flu Batuk PE Syr 56 ml",
+      "category": "Sirup/Suspensi",
+      "current_stock": 4,
+      "days_since_last_sale": 180,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.108
+    },
+    {
+      "name": "Curcuma Plus Grow Strawberry 200 ml",
+      "category": "Sirup/Suspensi",
+      "current_stock": 3,
+      "days_since_last_sale": 174,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.107
+    },
+    {
+      "name": "Silex Syr 100 ml",
+      "category": "Sirup/Suspensi",
+      "current_stock": 5,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.106
+    },
+    {
+      "name": "Alkohol 70%",
+      "category": "Alat Kesehatan",
+      "current_stock": null,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.105
+    },
+    {
+      "name": "Ibuprofen Susp 60 ml",
+      "category": "Sirup/Suspensi",
+      "current_stock": 9,
+      "days_since_last_sale": 183,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.105
+    },
+    {
+      "name": "Hypafix 10x5 cm",
+      "category": "Alat Kesehatan",
+      "current_stock": 1,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.105
+    },
+    {
+      "name": "Reco Eye Drop 1% 10 ml",
+      "category": "Tetes",
+      "current_stock": 5,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.105
+    },
+    {
+      "name": "Bisturi",
+      "category": "Alat Kesehatan",
+      "current_stock": 20,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.104
+    },
+    {
+      "name": "Kapas Pembalut One Med25 gr",
+      "category": "Alat Kesehatan",
+      "current_stock": null,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.104
+    },
+    {
+      "name": "Diapet Anak Sachet 10 ml",
+      "category": "Sirup/Suspensi",
+      "current_stock": 6,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.104
+    },
+    {
+      "name": "Fasidol Drop 15 ml",
+      "category": "Tetes",
+      "current_stock": 5,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.102
+    },
+    {
+      "name": "Ceftriaxone Injeksi",
+      "category": "Injeksi",
+      "current_stock": null,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.102
+    },
+    {
+      "name": "LFX Minidose Eye Drop",
+      "category": "Tetes",
+      "current_stock": 5,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.101
+    },
+    {
+      "name": "Zing Sulfate Syr 20 mg 60 ml",
+      "category": "Sirup/Suspensi",
+      "current_stock": 10,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.1
+    },
+    {
+      "name": "Dulcolax Supp 5 mg",
+      "category": "Suppositoria",
+      "current_stock": 6,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.099
+    },
+    {
+      "name": "Sutra OK Hitam",
+      "category": "Alat Kesehatan",
+      "current_stock": null,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.099
+    },
+    {
+      "name": "Kasa Steril 16x16",
+      "category": "Alat Kesehatan",
+      "current_stock": null,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.098
+    },
+    {
+      "name": "H. Plast Kain Elastis 100s",
+      "category": "Alat Kesehatan",
+      "current_stock": null,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.098
+    },
+    {
+      "name": "Amoxicillin Dry Susp 125 mg",
+      "category": "Sirup/Suspensi",
+      "current_stock": null,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.098
+    },
+    {
+      "name": "Lyteers 0.6 ml (Cendo)",
+      "category": "Tetes",
+      "current_stock": 3,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.097
+    },
+    {
+      "name": "Catgut Chrom 4/0 + Jarum",
+      "category": "Alat Kesehatan",
+      "current_stock": 10,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.097
+    },
+    {
+      "name": "Handscoon Steril PP 6,5 Safeglow",
+      "category": "Alat Kesehatan",
+      "current_stock": null,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.097
+    },
+    {
+      "name": "Catgut Silk 3/0 + Jarum",
+      "category": "Alat Kesehatan",
+      "current_stock": 36,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.097
+    },
+    {
+      "name": "Cotrimoxazole Susp 60 ml",
+      "category": "Sirup/Suspensi",
+      "current_stock": 10,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.097
+    },
+    {
+      "name": "Ambroxol Syr 15 mg/5 ml 60 ml",
+      "category": "Sirup/Suspensi",
+      "current_stock": 10,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.097
+    },
+    {
+      "name": "Mylant Syr 150 ml",
+      "category": "Sirup/Suspensi",
+      "current_stock": null,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.095
+    },
+    {
+      "name": "Elasto 4 cm x 4 m",
+      "category": "Alat Kesehatan",
+      "current_stock": 3,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.093
+    },
+    {
+      "name": "Masker Bedah Karetblack 50s Onemed",
+      "category": "Alat Kesehatan",
+      "current_stock": 3,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.093
+    },
+    {
+      "name": "Elastis Bandage",
+      "category": "Alat Kesehatan",
+      "current_stock": 1,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.093
+    },
+    {
+      "name": "Termorex 30 ml",
+      "category": "Sirup/Suspensi",
+      "current_stock": 5,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.093
+    },
+    {
+      "name": "Sutra Cinta",
+      "category": "Alat Kesehatan",
+      "current_stock": null,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.092
+    },
+    {
+      "name": "Caviplex Kids Syr 60 ml",
+      "category": "Sirup/Suspensi",
+      "current_stock": 5,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.092
+    },
+    {
+      "name": "Vicks F.44 Dewasa 27 ml",
+      "category": "Sirup/Suspensi",
+      "current_stock": 6,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.092
+    },
+    {
+      "name": "Durex Close Fit",
+      "category": "Alat Kesehatan",
+      "current_stock": null,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.092
+    },
+    {
+      "name": "Durex Extra Safe",
+      "category": "Alat Kesehatan",
+      "current_stock": null,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.092
+    },
+    {
+      "name": "Andasida Doen Susp 60 ml",
+      "category": "Sirup/Suspensi",
+      "current_stock": null,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.092
+    },
+    {
+      "name": "Bodrex FB Berdahak Syr 60 ml",
+      "category": "Sirup/Suspensi",
+      "current_stock": 3,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.092
+    },
+    {
+      "name": "Cavicur Emulsion Jeruk 60 ml",
+      "category": "Sirup/Suspensi",
+      "current_stock": 2,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.092
+    },
+    {
+      "name": "Bodrex FB PE Tdk Berdahak Syr 60 ml",
+      "category": "Sirup/Suspensi",
+      "current_stock": 3,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.092
+    },
+    {
+      "name": "Anakonidin Syr 60 ml",
+      "category": "Sirup/Suspensi",
+      "current_stock": null,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.092
+    },
+    {
+      "name": "Bodrexin Pilek Alergi PE Syr 56 ml",
+      "category": "Sirup/Suspensi",
+      "current_stock": 2,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.091
+    },
+    {
+      "name": "Sutra Gerigi",
+      "category": "Alat Kesehatan",
+      "current_stock": null,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.09
+    },
+    {
+      "name": "Hufagripp Demam 120 mg/5 ml 60 ml",
+      "category": "Sirup/Suspensi",
+      "current_stock": 8,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.09
+    },
+    {
+      "name": "Timol 0,5% Botol 5 ml",
+      "category": "Tetes",
+      "current_stock": 2,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.089
+    },
+    {
+      "name": "Tobrosan Botol Eye Drop 5 ml",
+      "category": "Tetes",
+      "current_stock": 2,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.089
+    },
+    {
+      "name": "Apialys Drop 10 ml",
+      "category": "Tetes",
+      "current_stock": 5,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.088
+    },
+    {
+      "name": "Elasto One 12 cm x 4 m",
+      "category": "Alat Kesehatan",
+      "current_stock": 2,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.088
+    },
+    {
+      "name": "Ob Herbal 100 ml",
+      "category": "Sirup/Suspensi",
+      "current_stock": 2,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.086
+    },
+    {
+      "name": "LFX Eye Drop 5 ml",
+      "category": "Tetes",
+      "current_stock": 2,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.086
+    },
+    {
+      "name": "Becefort Syr 60 ml",
+      "category": "Sirup/Suspensi",
+      "current_stock": 4,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.086
+    },
+    {
+      "name": "Curcuma Plus Grow Jeruk 200 ml",
+      "category": "Sirup/Suspensi",
+      "current_stock": 2,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.083
+    },
+    {
+      "name": "Stimuno Syr Orange Berry 60 ml",
+      "category": "Sirup/Suspensi",
+      "current_stock": 3,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.083
+    },
+    {
+      "name": "Polysilane Susp 180 ml",
+      "category": "Sirup/Suspensi",
+      "current_stock": 5,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.083
+    },
+    {
+      "name": "Stimuno Syr Orange Berry 100 ml",
+      "category": "Sirup/Suspensi",
+      "current_stock": 2,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.08
+    },
+    {
+      "name": "Curcuma Plus Grow Jeruk 400 ml",
+      "category": "Sirup/Suspensi",
+      "current_stock": 2,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.078
+    },
+    {
+      "name": "Imboost Kids Syr 120 ml",
+      "category": "Sirup/Suspensi",
+      "current_stock": 5,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.078
+    },
+    {
+      "name": "Scott's Emulsion 400 ml",
+      "category": "Sirup/Suspensi",
+      "current_stock": 1,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.076
+    },
+    {
+      "name": "L. Plast Hypafix 10x5 cm",
+      "category": "Alat Kesehatan",
+      "current_stock": null,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.074
+    }
+  ],
+  "data_source": "operational"
+}

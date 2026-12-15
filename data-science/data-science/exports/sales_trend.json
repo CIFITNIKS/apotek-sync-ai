@@ -1,0 +1,191 @@
+{
+  "analysis_type": "sales_trend",
+  "period": "2026-06/2026-11",
+  "granularity": "weekly",
+  "week_ends_on": "Monday",
+  "points": [
+    {
+      "date": "2026-06-01",
+      "revenue": 1845000,
+      "quantity_sold": 145
+    },
+    {
+      "date": "2026-06-08",
+      "revenue": 2459000,
+      "quantity_sold": 228
+    },
+    {
+      "date": "2026-06-15",
+      "revenue": 2581000,
+      "quantity_sold": 170
+    },
+    {
+      "date": "2026-06-22",
+      "revenue": 2753000,
+      "quantity_sold": 193
+    },
+    {
+      "date": "2026-06-29",
+      "revenue": 1593000,
+      "quantity_sold": 126
+    },
+    {
+      "date": "2026-07-06",
+      "revenue": 2850000,
+      "quantity_sold": 234
+    },
+    {
+      "date": "2026-07-13",
+      "revenue": 5791000,
+      "quantity_sold": 372
+    },
+    {
+      "date": "2026-07-20",
+      "revenue": 5465000,
+      "quantity_sold": 181
+    },
+    {
+      "date": "2026-07-27",
+      "revenue": 3521000,
+      "quantity_sold": 156
+    },
+    {
+      "date": "2026-08-03",
+      "revenue": 5467000,
+      "quantity_sold": 267
+    },
+    {
+      "date": "2026-08-10",
+      "revenue": 5351000,
+      "quantity_sold": 247
+    },
+    {
+      "date": "2026-08-17",
+      "revenue": 4741000,
+      "quantity_sold": 162
+    },
+    {
+      "date": "2026-08-24",
+      "revenue": 6701000,
+      "quantity_sold": 206
+    },
+    {
+      "date": "2026-08-31",
+      "revenue": 6043000,
+      "quantity_sold": 217
+    },
+    {
+      "date": "2026-09-07",
+      "revenue": 3421000,
+      "quantity_sold": 284
+    },
+    {
+      "date": "2026-09-14",
+      "revenue": 2934000,
+      "quantity_sold": 263
+    },
+    {
+      "date": "2026-09-21",
+      "revenue": 2571000,
+      "quantity_sold": 179
+    },
+    {
+      "date": "2026-09-28",
+      "revenue": 1629000,
+      "quantity_sold": 127
+    },
+    {
+      "date": "2026-10-05",
+      "revenue": 2616000,
+      "quantity_sold": 208
+    },
+    {
+      "date": "2026-10-12",
+      "revenue": 2974000,
+      "quantity_sold": 204
+    },
+    {
+      "date": "2026-10-19",
+      "revenue": 3246000,
+      "quantity_sold": 250
+    },
+    {
+      "date": "2026-10-26",
+      "revenue": 1656000,
+      "quantity_sold": 161
+    },
+    {
+      "date": "2026-11-02",
+      "revenue": 3001000,
+      "quantity_sold": 237
+    },
+    {
+      "date": "2026-11-09",
+      "revenue": 3987000,
+      "quantity_sold": 257
+    },
+    {
+      "date": "2026-11-16",
+      "revenue": 4608000,
+      "quantity_sold": 352
+    },
+    {
+      "date": "2026-11-23",
+      "revenue": 2847000,
+      "quantity_sold": 229
+    },
+    {
+      "date": "2026-11-30",
+      "revenue": 2729000,
+      "quantity_sold": 173
+    }
+  ],
+  "monthly": [
+    {
+      "period": "2026-05",
+      "revenue": 1669000,
+      "growth_pct": null
+    },
+    {
+      "period": "2026-06",
+      "revenue": 10008000,
+      "growth_pct": 499.6
+    },
+    {
+      "period": "2026-07",
+      "revenue": 19294000,
+      "growth_pct": 92.8
+    },
+    {
+      "period": "2026-08",
+      "revenue": 26409000,
+      "growth_pct": 36.9
+    },
+    {
+      "period": "2026-09",
+      "revenue": 11324000,
+      "growth_pct": -57.1
+    },
+    {
+      "period": "2026-10",
+      "revenue": 11662000,
+      "growth_pct": 3.0
+    },
+    {
+      "period": "2026-11",
+      "revenue": 15233000,
+      "growth_pct": 30.6
+    }
+  ],
+  "busiest_day": "Minggu",
+  "avg_revenue_by_day": {
+    "Senin": 452392,
+    "Selasa": 480259,
+    "Rabu": 431703,
+    "Kamis": 573259,
+    "Jumat": 523074,
+    "Sabtu": 466370,
+    "Minggu": 575571
+  },
+  "data_source": "operational"
+}
