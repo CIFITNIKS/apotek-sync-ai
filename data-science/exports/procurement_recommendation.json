@@ -1,0 +1,590 @@
+{
+  "analysis_type": "procurement_recommendation",
+  "period": "2026-12",
+  "forecast_window": {
+    "start": "2026-12-01",
+    "end": "2026-12-28"
+  },
+  "model": "Moving Average 12 minggu",
+  "model_wape_pct": 78.1,
+  "safety_stock_pct": 25,
+  "products": [
+    {
+      "name": "Komix Peppermint 7 ml (isi 30)",
+      "category": "Sirup/Suspensi",
+      "current_stock": 0,
+      "forecast_qty_4w": 40.3,
+      "days_until_stockout": 0.0,
+      "recommended_order_qty": 51,
+      "status": "order_now"
+    },
+    {
+      "name": "Imboost Force",
+      "category": "Vitamin/Suplemen",
+      "current_stock": 3,
+      "forecast_qty_4w": 20.7,
+      "days_until_stockout": 4.1,
+      "recommended_order_qty": 23,
+      "status": "order_now"
+    },
+    {
+      "name": "Promag Tab",
+      "category": "Tablet/Kapsul",
+      "current_stock": 0,
+      "forecast_qty_4w": 8.7,
+      "days_until_stockout": 0.0,
+      "recommended_order_qty": 11,
+      "status": "order_now"
+    },
+    {
+      "name": "Grantusif Tab (isi 100)",
+      "category": "Tablet/Kapsul",
+      "current_stock": 1,
+      "forecast_qty_4w": 6.0,
+      "days_until_stockout": 4.7,
+      "recommended_order_qty": 7,
+      "status": "order_now"
+    },
+    {
+      "name": "Neo Rheumacyl (isi 2x10)",
+      "category": "Tablet/Kapsul",
+      "current_stock": 1,
+      "forecast_qty_4w": 4.0,
+      "days_until_stockout": 7.0,
+      "recommended_order_qty": 4,
+      "status": "order_now"
+    },
+    {
+      "name": "Rohto Cool 7 ml",
+      "category": "Tetes",
+      "current_stock": 0,
+      "forecast_qty_4w": 3.7,
+      "days_until_stockout": 0.0,
+      "recommended_order_qty": 5,
+      "status": "order_now"
+    },
+    {
+      "name": "Sangobion",
+      "category": "Vitamin/Suplemen",
+      "current_stock": 0,
+      "forecast_qty_4w": 3.0,
+      "days_until_stockout": 0.0,
+      "recommended_order_qty": 4,
+      "status": "order_now"
+    },
+    {
+      "name": "Cenfresh 0,6 ml",
+      "category": "Tetes",
+      "current_stock": 0,
+      "forecast_qty_4w": 1.7,
+      "days_until_stockout": 0.0,
+      "recommended_order_qty": 3,
+      "status": "order_now"
+    },
+    {
+      "name": "Eyefresh 0,6 ml",
+      "category": "Tetes",
+      "current_stock": 0,
+      "forecast_qty_4w": 1.7,
+      "days_until_stockout": 0.0,
+      "recommended_order_qty": 3,
+      "status": "order_now"
+    },
+    {
+      "name": "Bioplacenton 15 gr",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 0,
+      "forecast_qty_4w": 1.3,
+      "days_until_stockout": 0.0,
+      "recommended_order_qty": 2,
+      "status": "order_now"
+    },
+    {
+      "name": "Cavicur DHA+Prebiotik Syr 60 ml",
+      "category": "Sirup/Suspensi",
+      "current_stock": 0,
+      "forecast_qty_4w": 1.3,
+      "days_until_stockout": 0.0,
+      "recommended_order_qty": 2,
+      "status": "order_now"
+    },
+    {
+      "name": "Erlamycetin Eye Oint",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 0,
+      "forecast_qty_4w": 1.3,
+      "days_until_stockout": 0.0,
+      "recommended_order_qty": 2,
+      "status": "order_now"
+    },
+    {
+      "name": "Prednison 5 mg",
+      "category": "Tablet/Kapsul",
+      "current_stock": 0,
+      "forecast_qty_4w": 1.3,
+      "days_until_stockout": 0.0,
+      "recommended_order_qty": 2,
+      "status": "order_now"
+    },
+    {
+      "name": "Fresh Care Vapobalm Sakura",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 0,
+      "forecast_qty_4w": 1.0,
+      "days_until_stockout": 0.0,
+      "recommended_order_qty": 2,
+      "status": "order_now"
+    },
+    {
+      "name": "Hot In Cream 120 gr",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 0,
+      "forecast_qty_4w": 1.0,
+      "days_until_stockout": 0.0,
+      "recommended_order_qty": 2,
+      "status": "order_now"
+    },
+    {
+      "name": "Hot In Cream 60 gr",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 0,
+      "forecast_qty_4w": 1.0,
+      "days_until_stockout": 0.0,
+      "recommended_order_qty": 2,
+      "status": "order_now"
+    },
+    {
+      "name": "OBH Combi Batuk Flu MTHL 100 ml",
+      "category": "Sirup/Suspensi",
+      "current_stock": 0,
+      "forecast_qty_4w": 1.0,
+      "days_until_stockout": 0.0,
+      "recommended_order_qty": 2,
+      "status": "order_now"
+    },
+    {
+      "name": "Anakonidin OBH Syr 60 ml",
+      "category": "Sirup/Suspensi",
+      "current_stock": 0,
+      "forecast_qty_4w": 0.7,
+      "days_until_stockout": 0.0,
+      "recommended_order_qty": 1,
+      "status": "order_now"
+    },
+    {
+      "name": "Counterpain 30 gr",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 0,
+      "forecast_qty_4w": 0.7,
+      "days_until_stockout": 0.0,
+      "recommended_order_qty": 1,
+      "status": "order_now"
+    },
+    {
+      "name": "Green Oil Herbal 5 ml",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 0,
+      "forecast_qty_4w": 0.7,
+      "days_until_stockout": 0.0,
+      "recommended_order_qty": 1,
+      "status": "order_now"
+    },
+    {
+      "name": "Hansaplast Kain Elastis PR Dos",
+      "category": "Alat Kesehatan",
+      "current_stock": 0,
+      "forecast_qty_4w": 0.7,
+      "days_until_stockout": 0.0,
+      "recommended_order_qty": 1,
+      "status": "order_now"
+    },
+    {
+      "name": "Herocin 85 gr",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 0,
+      "forecast_qty_4w": 0.7,
+      "days_until_stockout": 0.0,
+      "recommended_order_qty": 1,
+      "status": "order_now"
+    },
+    {
+      "name": "My Well Vitamin D3 1000",
+      "category": "Vitamin/Suplemen",
+      "current_stock": 0,
+      "forecast_qty_4w": 0.7,
+      "days_until_stockout": 0.0,
+      "recommended_order_qty": 1,
+      "status": "order_now"
+    },
+    {
+      "name": "Om3Heart/BTL (isi 30)",
+      "category": "Vitamin/Suplemen",
+      "current_stock": 0,
+      "forecast_qty_4w": 0.7,
+      "days_until_stockout": 0.0,
+      "recommended_order_qty": 1,
+      "status": "order_now"
+    },
+    {
+      "name": "Sakatonik ABC Strawberry",
+      "category": "Vitamin/Suplemen",
+      "current_stock": 0,
+      "forecast_qty_4w": 0.7,
+      "days_until_stockout": 0.0,
+      "recommended_order_qty": 1,
+      "status": "order_now"
+    },
+    {
+      "name": "Transpulmin Baby 10 gr",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 0,
+      "forecast_qty_4w": 0.7,
+      "days_until_stockout": 0.0,
+      "recommended_order_qty": 1,
+      "status": "order_now"
+    },
+    {
+      "name": "Vital Ear Drop 10 ml",
+      "category": "Tetes",
+      "current_stock": 0,
+      "forecast_qty_4w": 0.7,
+      "days_until_stockout": 0.0,
+      "recommended_order_qty": 1,
+      "status": "order_now"
+    },
+    {
+      "name": "Komix Jeruk Nipis 7 ml",
+      "category": "Sirup/Suspensi",
+      "current_stock": 16,
+      "forecast_qty_4w": 38.3,
+      "days_until_stockout": 11.7,
+      "recommended_order_qty": 32,
+      "status": "next_po"
+    },
+    {
+      "name": "Komix Jahe 7 ml",
+      "category": "Sirup/Suspensi",
+      "current_stock": 4,
+      "forecast_qty_4w": 15.3,
+      "days_until_stockout": 7.3,
+      "recommended_order_qty": 16,
+      "status": "next_po"
+    },
+    {
+      "name": "Ringer Laktat (RL) (Infus)",
+      "category": "Cairan Infus",
+      "current_stock": 6,
+      "forecast_qty_4w": 11.7,
+      "days_until_stockout": 14.4,
+      "recommended_order_qty": 9,
+      "status": "next_po"
+    },
+    {
+      "name": "Iremax",
+      "category": "Vitamin/Suplemen",
+      "current_stock": 6,
+      "forecast_qty_4w": 6.7,
+      "days_until_stockout": 25.2,
+      "recommended_order_qty": 3,
+      "status": "next_po"
+    },
+    {
+      "name": "Mixagrip Flu Batuk PE (isi 25x4)",
+      "category": "Tablet/Kapsul",
+      "current_stock": 5,
+      "forecast_qty_4w": 6.7,
+      "days_until_stockout": 21.0,
+      "recommended_order_qty": 4,
+      "status": "next_po"
+    },
+    {
+      "name": "Domperidone 10 mg",
+      "category": "Tablet/Kapsul",
+      "current_stock": 5,
+      "forecast_qty_4w": 5.0,
+      "days_until_stockout": 28.0,
+      "recommended_order_qty": 2,
+      "status": "next_po"
+    },
+    {
+      "name": "MBK Putih",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 2,
+      "forecast_qty_4w": 5.0,
+      "days_until_stockout": 11.2,
+      "recommended_order_qty": 5,
+      "status": "next_po"
+    },
+    {
+      "name": "Caviplex CDEZ",
+      "category": "Vitamin/Suplemen",
+      "current_stock": 3,
+      "forecast_qty_4w": 4.0,
+      "days_until_stockout": 21.0,
+      "recommended_order_qty": 2,
+      "status": "next_po"
+    },
+    {
+      "name": "Herocin 50 gr",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 1,
+      "forecast_qty_4w": 2.7,
+      "days_until_stockout": 10.5,
+      "recommended_order_qty": 3,
+      "status": "next_po"
+    },
+    {
+      "name": "Betason N Cream 5 gr",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 2,
+      "forecast_qty_4w": 2.3,
+      "days_until_stockout": 24.0,
+      "recommended_order_qty": 1,
+      "status": "next_po"
+    },
+    {
+      "name": "Tera F Kapl (isi 100)",
+      "category": "Tablet/Kapsul",
+      "current_stock": 2,
+      "forecast_qty_4w": 2.3,
+      "days_until_stockout": 24.0,
+      "recommended_order_qty": 1,
+      "status": "next_po"
+    },
+    {
+      "name": "Folamil Genio Soft Cap (isi 30)",
+      "category": "Vitamin/Suplemen",
+      "current_stock": 2,
+      "forecast_qty_4w": 2.0,
+      "days_until_stockout": 28.0,
+      "recommended_order_qty": 1,
+      "status": "next_po"
+    },
+    {
+      "name": "Nisagon Cream",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 1,
+      "forecast_qty_4w": 1.7,
+      "days_until_stockout": 16.8,
+      "recommended_order_qty": 2,
+      "status": "next_po"
+    },
+    {
+      "name": "Salicyl Bedak 100 gr BTL",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 1,
+      "forecast_qty_4w": 1.7,
+      "days_until_stockout": 16.8,
+      "recommended_order_qty": 2,
+      "status": "next_po"
+    },
+    {
+      "name": "Vegeta Hanger Herbal (isi 12)",
+      "category": "Lainnya",
+      "current_stock": 1,
+      "forecast_qty_4w": 1.7,
+      "days_until_stockout": 16.8,
+      "recommended_order_qty": 2,
+      "status": "next_po"
+    },
+    {
+      "name": "Caladine Baby Powder 100 gr",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 1,
+      "forecast_qty_4w": 1.3,
+      "days_until_stockout": 21.0,
+      "recommended_order_qty": 1,
+      "status": "next_po"
+    },
+    {
+      "name": "Fungiderm Cream 5 gr",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 1,
+      "forecast_qty_4w": 1.3,
+      "days_until_stockout": 21.0,
+      "recommended_order_qty": 1,
+      "status": "next_po"
+    },
+    {
+      "name": "Benzolac Gel 5%gr",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 1,
+      "forecast_qty_4w": 1.0,
+      "days_until_stockout": 28.0,
+      "recommended_order_qty": 1,
+      "status": "next_po"
+    },
+    {
+      "name": "Betadine Gargle 190 ml",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 1,
+      "forecast_qty_4w": 1.0,
+      "days_until_stockout": 28.0,
+      "recommended_order_qty": 1,
+      "status": "next_po"
+    },
+    {
+      "name": "Kalpanax K CR 2% 5 gr",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 1,
+      "forecast_qty_4w": 1.0,
+      "days_until_stockout": 28.0,
+      "recommended_order_qty": 1,
+      "status": "next_po"
+    },
+    {
+      "name": "Bodrex Tab",
+      "category": "Tablet/Kapsul",
+      "current_stock": -12,
+      "forecast_qty_4w": 14.3,
+      "days_until_stockout": 0.0,
+      "recommended_order_qty": 0,
+      "status": "check_data"
+    },
+    {
+      "name": "Cetirizine 10 mg",
+      "category": "Tablet/Kapsul",
+      "current_stock": -9,
+      "forecast_qty_4w": 13.7,
+      "days_until_stockout": 0.0,
+      "recommended_order_qty": 0,
+      "status": "check_data"
+    },
+    {
+      "name": "Mixagrip Flu PE Kapl (isi 25x4)",
+      "category": "Tablet/Kapsul",
+      "current_stock": -4,
+      "forecast_qty_4w": 11.3,
+      "days_until_stockout": 0.0,
+      "recommended_order_qty": 0,
+      "status": "check_data"
+    },
+    {
+      "name": "Salonpas Biasa",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": -4,
+      "forecast_qty_4w": 10.7,
+      "days_until_stockout": 0.0,
+      "recommended_order_qty": 0,
+      "status": "check_data"
+    },
+    {
+      "name": "Biocombin (Infus)",
+      "category": "Cairan Infus",
+      "current_stock": -4,
+      "forecast_qty_4w": 9.7,
+      "days_until_stockout": 0.0,
+      "recommended_order_qty": 0,
+      "status": "check_data"
+    },
+    {
+      "name": "Alpara",
+      "category": "Tablet/Kapsul",
+      "current_stock": -6,
+      "forecast_qty_4w": 5.3,
+      "days_until_stockout": 0.0,
+      "recommended_order_qty": 0,
+      "status": "check_data"
+    },
+    {
+      "name": "Aquades",
+      "category": "Cairan Infus",
+      "current_stock": -2,
+      "forecast_qty_4w": 3.3,
+      "days_until_stockout": 0.0,
+      "recommended_order_qty": 0,
+      "status": "check_data"
+    },
+    {
+      "name": "Caladin Lotion 60 ml",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": -4,
+      "forecast_qty_4w": 3.3,
+      "days_until_stockout": 0.0,
+      "recommended_order_qty": 0,
+      "status": "check_data"
+    },
+    {
+      "name": "Paratusin PSE DMP Syr 60 ml",
+      "category": "Sirup/Suspensi",
+      "current_stock": -4,
+      "forecast_qty_4w": 1.7,
+      "days_until_stockout": 0.0,
+      "recommended_order_qty": 0,
+      "status": "check_data"
+    },
+    {
+      "name": "Bodrexin Demam 120 mg Tab Kunyah",
+      "category": "Tablet/Kapsul",
+      "current_stock": -1,
+      "forecast_qty_4w": 1.3,
+      "days_until_stockout": 0.0,
+      "recommended_order_qty": 0,
+      "status": "check_data"
+    },
+    {
+      "name": "EM Kapsul (isi 12)",
+      "category": "Tablet/Kapsul",
+      "current_stock": -1,
+      "forecast_qty_4w": 1.3,
+      "days_until_stockout": 0.0,
+      "recommended_order_qty": 0,
+      "status": "check_data"
+    },
+    {
+      "name": "Balsem Otot Geliga 10 gr",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": -1,
+      "forecast_qty_4w": 1.0,
+      "days_until_stockout": 0.0,
+      "recommended_order_qty": 0,
+      "status": "check_data"
+    },
+    {
+      "name": "Borraginol S",
+      "category": "Suppositoria",
+      "current_stock": -1,
+      "forecast_qty_4w": 1.0,
+      "days_until_stockout": 0.0,
+      "recommended_order_qty": 0,
+      "status": "check_data"
+    },
+    {
+      "name": "Nebacetin Powder 5 gr",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": -1,
+      "forecast_qty_4w": 1.0,
+      "days_until_stockout": 0.0,
+      "recommended_order_qty": 0,
+      "status": "check_data"
+    },
+    {
+      "name": "OBH Combi Batuk Flu MTHL 60 ml",
+      "category": "Sirup/Suspensi",
+      "current_stock": -1,
+      "forecast_qty_4w": 1.0,
+      "days_until_stockout": 0.0,
+      "recommended_order_qty": 0,
+      "status": "check_data"
+    },
+    {
+      "name": "Fresh Care Green Tea 10 ml",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": -1,
+      "forecast_qty_4w": 0.7,
+      "days_until_stockout": 0.0,
+      "recommended_order_qty": 0,
+      "status": "check_data"
+    },
+    {
+      "name": "Fresh Care Smash Ori 8 ml",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": -1,
+      "forecast_qty_4w": 0.3,
+      "days_until_stockout": 0.0,
+      "recommended_order_qty": 0,
+      "status": "check_data"
+    }
+  ],
+  "data_source": "operational"
+}

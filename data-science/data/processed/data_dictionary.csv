@@ -1,0 +1,103 @@
+tabel,kolom,tipe,deskripsi,%_kosong,contoh
+penjualan_harian,tanggal,datetime64[ns],"Tanggal transaksi (ditentukan dari urutan kolom, bukan teks header)",0.0,2026-05-24 00:00:00
+penjualan_harian,periode,object,"Periode data, format YYYY-MM (dari sheet bulanan asal)",0.0,2026-05
+penjualan_harian,nama_key,object,Kunci nama obat yang sudah dinormalisasi (dipakai untuk join antar tabel),0.0,abocath 20g
+penjualan_harian,nama_obat,object,"Nama obat dengan penulisan baku (Kapital Tiap Kata, ukuran ""500 mg"", isi kemasan ""(isi 100)"")",0.0,Abocath 20G (Infus)
+penjualan_harian,satuan,object,"Satuan jual baku (strip, botol, box, pcs, tube, ...)",1.5,pcs
+penjualan_harian,harga_jual,float64,Harga jual per satuan (Rp). Harga kosong diisi harga bulan lain untuk obat yang sama,0.1,12000.0
+penjualan_harian,harga_tercatat,float64,Harga jual persis seperti tertulis di sheet bulan itu (kosong jika tidak diisi). Dipakai model,2.5,12000.0
+penjualan_harian,stok_awal_bulan,float64,Stok di awal bulan (unit),0.0,50.0
+penjualan_harian,restock_bulan,float64,"Total barang masuk bulan itu, kolom T1-T4 (unit; ada mulai Juli)",0.0,0.0
+penjualan_harian,terjual,float64,Unit terjual hari itu (kosong = 0),0.0,0.0
+penjualan_harian,sisa_stok,float64,Sisa stok di akhir hari menurut catatan (unit),0.0,50.0
+penjualan_harian,pemasukan,float64,"Pemasukan dari obat itu hari itu, seperti tertulis di Excel (Rp)",0.0,0.0
+penjualan_harian,pemasukan_hitung,float64,terjual x harga_jual (Rp),0.1,0.0
+penjualan_harian,flag_pemasukan_beda,bool,True jika pemasukan tertulis != terjual x harga (salah input),0.0,False
+penjualan_harian,flag_stok_negatif,bool,True jika sisa stok tercatat < 0 (perlu dicek saat opname),0.0,False
+penjualan_harian,bentuk_sediaan,object,Kelompok produk (rule-based dari nama; bukan golongan obat),0.0,Alat Kesehatan
+rekap_kas_harian,tanggal,datetime64[ns],Tanggal,0.0,2026-05-24 00:00:00
+rekap_kas_harian,periode,object,"Periode data, format YYYY-MM",0.0,2026-05
+rekap_kas_harian,pemasukan_rinci,int64,Total Pemasukan Harian = jumlah pemasukan yang dirinci per obat (Rp),0.0,156000
+rekap_kas_harian,pengeluaran,float64,Pengeluaran operasional hari itu (Rp),0.0,0.0
+rekap_kas_harian,tambahan,float64,Pemasukan yang TIDAK dirinci per obat (Rp),0.0,4000.0
+rekap_kas_harian,tf,float64,Pembayaran via transfer (Rp; tidak tersedia di semua bulan),35.1,0.0
+rekap_kas_harian,tunai,float64,Pembayaran tunai (Rp; tidak tersedia di semua bulan),4.2,350000.0
+rekap_kas_harian,omzet_kotor,float64,pemasukan_rinci + tambahan (Rp),0.0,160000.0
+rekap_kas_harian,omzet_bersih,float64,"omzet_kotor - pengeluaran (Rp); totalnya per bulan = ""Omset Perbulan"" di Excel",0.0,160000.0
+stok_bulanan,periode,object,"Periode data, format YYYY-MM",0.0,2026-05
+stok_bulanan,nama_key,object,Kunci nama obat,0.0,abocath 20g
+stok_bulanan,nama_obat,object,Nama obat (penulisan baku),0.0,Abocath 20G (Infus)
+stok_bulanan,satuan,object,Satuan baku,1.4,pcs
+stok_bulanan,harga_jual,float64,Harga jual per satuan (Rp),0.2,12000.0
+stok_bulanan,stok_awal,float64,Stok awal bulan (unit),0.0,50.0
+stok_bulanan,restock,float64,Barang masuk bulan itu (unit),0.0,0.0
+stok_bulanan,terjual,float64,Total unit terjual bulan itu,0.0,0.0
+stok_bulanan,stok_akhir,float64,Sisa stok di hari terakhir bulan itu (unit),0.0,50.0
+master_harga,nama_key,object,Kunci nama obat,0.0,acetylsisteine 200 mg
+master_harga,nama_obat,object,"Nama obat (penulisan baku, sama dengan penjualan_harian)",0.0,Acetylsisteine 200 mg
+master_harga,modal_plus_ppn,float64,Harga modal per satuan + PPN 11% (Rp),0.2,9990.0
+master_harga,harga_margin_kebijakan,float64,"Harga sesuai kebijakan margin (modal+PPN x 1,3) (Rp)",0.5,12987.000000000002
+master_harga,harga_jual,float64,Harga jual di daftar harga (Rp),8.5,14000.0
+master_harga,satuan,object,Satuan baku,0.7,strip
+master_harga,harga_modal_satuan,float64,Harga modal per satuan sebelum PPN (Rp),0.7,9000.0
+master_harga,isi_per_box,float64,Jumlah satuan dalam 1 box,0.7,10.0
+master_harga,margin_%,float64,(harga_jual / modal_plus_ppn - 1) x 100,8.5,40.14014014014013
+pembelian_pbf,pbf,object,"Kode PBF pemasok (GSM, BSP, HMI, ...)",0.0,BSP
+pembelian_pbf,nama_pesanan,object,Nama obat di katalog PBF (penulisan baku),0.0,Forumen
+pembelian_pbf,jumlah_pesanan,float64,"Jumlah yang dipesan (satuan pesan, mis. box)",0.0,1.0
+pembelian_pbf,jumlah_satuan,float64,Jumlah dalam satuan jual,0.2,1.0
+pembelian_pbf,harga_pesanan,float64,Harga per satuan pesan (Rp),0.2,30350.0
+pembelian_pbf,harga_modal_satuan,float64,Harga modal per satuan jual (Rp),0.2,30350.0
+pembelian_pbf,harga_satuan_ppn,float64,Harga modal per satuan jual + PPN 11% (Rp),0.2,33688.5
+pembelian_pbf,isi_per_box,float64,Jumlah satuan jual per satuan pesan,0.2,1.0
+pembelian_pbf,harga_jual,float64,Harga jual yang direncanakan (Rp),26.4,47000.0
+pembelian_pbf,tanggal_pesan,datetime64[s],Tanggal pesanan,0.0,2026-06-11 00:00:00
+pembelian_pbf,total_belanja,float64,jumlah_pesanan x harga_pesanan (Rp),0.2,30350.0
+pembelian_pbf,margin_%,float64,(harga_jual / harga_satuan_ppn - 1) x 100,26.4,39.513483829793536
+rekonsiliasi_stok,periode,object,Bulan yang dicek (YYYY-MM),0.0,2026-05
+rekonsiliasi_stok,periode_berikut,object,Bulan berikutnya (YYYY-MM),0.0,2026-06
+rekonsiliasi_stok,nama_key,object,Kunci nama obat,0.0,abocath 20g
+rekonsiliasi_stok,nama_obat,object,Nama obat (penulisan baku),0.0,Abocath 20G (Infus)
+rekonsiliasi_stok,satuan,object,Satuan baku,1.0,pcs
+rekonsiliasi_stok,harga_jual,float64,Harga jual per satuan (Rp),0.0,12000.0
+rekonsiliasi_stok,stok_awal,float64,Stok awal bulan (unit),0.0,50.0
+rekonsiliasi_stok,restock,float64,Barang masuk (unit),0.0,0.0
+rekonsiliasi_stok,terjual,float64,Unit terjual bulan itu,0.0,0.0
+rekonsiliasi_stok,stok_akhir_hitung,float64,stok_awal + restock - terjual (unit),0.0,50.0
+rekonsiliasi_stok,stok_awal_bulan_berikut,float64,Stok awal bulan berikutnya yang diisi pemilik (unit),0.0,50.0
+rekonsiliasi_stok,selisih_unit,float64,stok_awal_bulan_berikut - stok_akhir_hitung; negatif = barang keluar tanpa tercatat,0.0,0.0
+rekonsiliasi_stok,selisih_rp,float64,selisih_unit x harga_jual (Rp),0.0,0.0
+rekonsiliasi_stok,flag_beda_satuan,bool,"True jika selisih kemungkinan hanya karena beda satuan (box vs strip), bukan barang hilang",0.0,False
+riwayat_harga,nama_key,object,Kunci nama obat,0.0,abocath 20g
+riwayat_harga,periode,object,Bulan (YYYY-MM),0.0,2026-05
+riwayat_harga,nama_obat,object,Nama obat (penulisan baku),0.0,Abocath 20G (Infus)
+riwayat_harga,harga_jual,float64,Harga jual per satuan bulan itu (Rp),0.2,12000.0
+produk_ringkasan,nama_key,object,Kunci nama obat,0.0,ringer laktat
+produk_ringkasan,nama_obat,object,Nama obat (penulisan baku),0.0,Ringer Laktat (RL) (Infus)
+produk_ringkasan,satuan,object,Satuan baku,3.2,kolf
+produk_ringkasan,harga_jual,float64,Harga jual terakhir (Rp),1.1,17000.0
+produk_ringkasan,stok_terakhir,float64,Sisa stok di hari terakhir obat tercatat (unit),0.0,6.0
+produk_ringkasan,tanggal_terakhir,datetime64[ns],Tanggal terakhir obat tercatat di sheet,0.0,2026-11-30 00:00:00
+produk_ringkasan,masih_dijual,bool,True jika obat masih tercatat per 30 Nov 2026,0.0,True
+produk_ringkasan,total_terjual,float64,Total unit terjual 24 Mei – 30 Nov 2026,0.0,93.0
+produk_ringkasan,total_omzet,float64,Total omzet rinci (terjual x harga) (Rp),0.0,1573000.0
+produk_ringkasan,hari_terjual,int64,Jumlah hari dengan penjualan,0.0,60
+produk_ringkasan,bentuk_sediaan,object,Kelompok produk (rule-based dari nama; bukan golongan obat),0.0,Cairan Infus
+produk_ringkasan,harga_modal_ppn,float64,Harga modal + PPN per satuan dari master harga (Rp),44.7,11100.000000000002
+produk_ringkasan,nilai_stok_jual,float64,stok_terakhir x harga_jual (Rp),1.1,102000.0
+produk_ringkasan,nilai_stok_modal,float64,stok_terakhir x harga_modal_ppn (Rp),44.7,66600.00000000001
+kpi_bulanan,periode,object,Bulan (YYYY-MM),0.0,2026-05
+kpi_bulanan,unit_terjual,float64,Total unit terjual yang dirinci per obat,0.0,131.0
+kpi_bulanan,omzet_rinci_per_obat,float64,Omzet dari rincian per obat (Rp),0.0,1538000.0
+kpi_bulanan,obat_terjual,int64,Jumlah obat berbeda yang terjual,0.0,58
+kpi_bulanan,hari_buka,int64,Jumlah hari dengan transaksi,0.0,8
+kpi_bulanan,tambahan,float64,Pemasukan tidak dirinci per obat (Rp),0.0,131000.0
+kpi_bulanan,omzet_kotor,float64,Omzet kas (Rp),0.0,1669000.0
+kpi_bulanan,pengeluaran,float64,Pengeluaran operasional (Rp),0.0,19000.0
+kpi_bulanan,omzet_bersih,float64,omzet_kotor - pengeluaran (Rp),0.0,1650000.0
+kpi_bulanan,persen_tidak_dirinci,float64,tambahan / omzet_kotor x 100,0.0,7.8
+pemetaan_nama_pbf,nama_key,object,Kunci nama obat,0.0,acetylsisteine 200 mg
+pemetaan_nama_pbf,nama_obat_apotek,object,Nama obat di apotek (penulisan baku),0.0,Acetylsisteine 200 mg
+pemetaan_nama_pbf,nama_pesanan_pbf,object,Nama obat di katalog PBF (kosong = belum dipetakan),42.4,Acyclovir 200 mg Tab Yar (isi 100)
+pemetaan_nama_pbf,pbf,object,Kode PBF,3.0,GSM
+pemetaan_nama_pbf,sisa_stok_saat_order,float64,Sisa stok saat daftar pesanan dibuat (unit),2.8,30.0
