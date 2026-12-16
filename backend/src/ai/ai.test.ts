@@ -221,7 +221,7 @@ describe("POST /ai/chat", () => {
       "X-Service-Token": "secret-token",
     });
     expect(JSON.parse(String(init?.body ?? ""))).toEqual({
-      question: "Stok Paracetamol berapa?",
+n      question: "Stok Paracetamol berapa?",
       userId,
       userRole: "pemilik",
       locale: "id",
