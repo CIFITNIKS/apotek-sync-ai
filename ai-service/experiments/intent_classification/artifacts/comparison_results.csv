@@ -1,0 +1,4 @@
+﻿Model,Best Params,Accuracy,Macro Precision,Macro Recall,Macro F1,CV Macro F1,Latency (ms/query),Model Size (MB)
+TF-IDF + Linear SVM (calibrated),"{""classifier__C"": 2.0, ""tfidf__ngram_range"": [1, 1]}",0.95,0.9512,0.95,0.949,0.942,3.606,0.083
+TF-IDF + Logistic Regression,"{""classifier__C"": 5.0, ""tfidf__ngram_range"": [1, 1]}",0.9333,0.9364,0.9333,0.9332,0.9381,1.161,0.021
+Multilingual Sentence Transformer + Logistic Regression,"{""C"": 5.0}",0.9333,0.9419,0.9333,0.9329,0.9363,13.057,465.142

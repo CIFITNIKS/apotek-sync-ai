@@ -1,3 +1,4 @@
+
 import cors from "cors";
 import express, { type Express } from "express";
 import helmet from "helmet";
@@ -48,15 +49,8 @@ export function createApp({
   app.use(helmet());
   app.use(cors({ origin: frontendOrigin }));
   app.use(express.json({ limit: "100kb" }));
-  app.use(`${apiPrefix}/auth`, createAuthRouter(authService));
-  app.use(apiPrefix, createAiRouter(authService, aiService));
-  app.use(`${apiPrefix}/sales`, createSalesRouter(authService, salesRepository));
-  app.use(apiPrefix, createInventoryRouter(authService, inventoryRepository));
-  app.use(apiPrefix, createInsightsRouter(authService, insightsRepository, pool));
-  if (pool) {
-    app.use(apiPrefix, createAuditRouter(authService, createPgAuditRepository(pool)));
-  }
 
+  // Public system endpoints: register before protected API routers.
   app.get(`${apiPrefix}/health`, (_request, response) => {
     response.status(200).json({ status: "ok" });
   });
@@ -74,6 +68,21 @@ export function createApp({
     }
   });
 
+  // API routers.
+  app.use(`${apiPrefix}/auth`, createAuthRouter(authService));
+  app.use(apiPrefix, createAiRouter(authService, aiService));
+  app.use(`${apiPrefix}/sales`, createSalesRouter(authService, salesRepository));
+  app.use(apiPrefix, createInventoryRouter(authService, inventoryRepository));
+  app.use(apiPrefix, createInsightsRouter(authService, insightsRepository, pool));
+
+  if (pool) {
+    app.use(
+      apiPrefix,
+      createAuditRouter(authService, createPgAuditRepository(pool)),
+    );
+  }
+
+  // 404 handler.
   app.use((_request, response) => {
     response.status(404).json({
       error: {
@@ -83,6 +92,7 @@ export function createApp({
     });
   });
 
+  // Global error handler.
   app.use(apiErrorHandler);
 
   return app;

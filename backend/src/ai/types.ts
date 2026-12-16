@@ -8,5 +8,5 @@ export interface ChatPayload {
   question: string;
   userId: string;
   userRole: string;
-  locale: "id";
+  locale: "id-ID";
 }

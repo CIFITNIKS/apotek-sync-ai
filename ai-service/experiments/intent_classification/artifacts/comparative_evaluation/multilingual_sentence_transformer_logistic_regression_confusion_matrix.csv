@@ -1,0 +1,7 @@
+﻿,predicted_business_summary,predicted_procurement_recommendation,predicted_product_catalog,predicted_sales_trend,predicted_stock_movement,predicted_top_selling_products
+actual_business_summary,10,0,0,0,0,0
+actual_procurement_recommendation,0,10,0,0,0,0
+actual_product_catalog,0,0,10,0,0,0
+actual_sales_trend,1,0,0,9,0,0
+actual_stock_movement,0,0,1,0,9,0
+actual_top_selling_products,0,1,1,0,0,8
