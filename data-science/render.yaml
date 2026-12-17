@@ -1,0 +1,17 @@
+# Konfigurasi API untuk Render. Agar terbaca sebagai Blueprint, file ini harus berada di root repo;
+# jika tidak, isi pengaturan yang sama secara manual (lihat DEPLOY.md §3).
+services:
+  - type: web
+    name: apoteksync-ds-api
+    runtime: python
+    rootDir: data-science
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn api.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/v1/ds/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: DS_API_KEY
+        sync: false
+      - key: DS_CORS_ORIGINS
+        sync: false

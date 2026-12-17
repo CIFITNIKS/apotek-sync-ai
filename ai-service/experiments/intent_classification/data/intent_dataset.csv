@@ -1,0 +1,301 @@
+﻿text,intent,split,sample_id
+bagaimana kondisi bisnis apotek saat ini,business_summary,train,business_summary_001
+tolong berikan ringkasan performa apotek,business_summary,train,business_summary_002
+seberapa baik kinerja bisnis apotek,business_summary,train,business_summary_003
+tampilkan gambaran umum usaha apotek,business_summary,train,business_summary_004
+bagaimana perkembangan usaha apotek belakangan ini,business_summary,train,business_summary_005
+berapa ringkasan omzet dan penjualan apotek,business_summary,train,business_summary_006
+tolong analisis kondisi operasional bisnis apotek,business_summary,train,business_summary_007
+apa saja indikator utama kinerja apotek,business_summary,train,business_summary_008
+bagaimana performa keseluruhan apotek bulan ini,business_summary,train,business_summary_009
+berikan ikhtisar bisnis apotek,business_summary,train,business_summary_010
+apakah kinerja apotek mengalami perkembangan,business_summary,train,business_summary_011
+bagaimana hasil operasional apotek pada periode terbaru,business_summary,train,business_summary_012
+tampilkan ringkasan bisnis berdasarkan data yang tersedia,business_summary,train,business_summary_013
+apa gambaran pendapatan dan aktivitas penjualan apotek,business_summary,train,business_summary_014
+tolong cek kondisi bisnis apotek dari sisi penjualan,business_summary,train,business_summary_015
+bagaimana pencapaian bisnis apotek selama periode analisis,business_summary,train,business_summary_016
+apa temuan utama dari data bisnis apotek,business_summary,train,business_summary_017
+berikan laporan singkat kondisi usaha apotek,business_summary,train,business_summary_018
+bagaimana tren kinerja bisnis apotek secara keseluruhan,business_summary,train,business_summary_019
+berapa gambaran umum aktivitas bisnis apotek,business_summary,train,business_summary_020
+tolong rangkum indikator bisnis apotek,business_summary,train,business_summary_021
+apa yang bisa diketahui dari performa apotek,business_summary,train,business_summary_022
+bagaimana keadaan usaha apotek berdasarkan laporan,business_summary,train,business_summary_023
+tampilkan ikhtisar kinerja apotek terbaru,business_summary,train,business_summary_024
+apakah ada perubahan penting pada kinerja bisnis apotek,business_summary,train,business_summary_025
+tolong jelaskan ringkasan operasional apotek,business_summary,train,business_summary_026
+bagaimana hasil bisnis apotek dalam beberapa bulan terakhir,business_summary,train,business_summary_027
+apa saja temuan penting dari ringkasan bisnis,business_summary,train,business_summary_028
+berikan overview performa apotek,business_summary,train,business_summary_029
+bagaimana kondisi pendapatan usaha apotek,business_summary,train,business_summary_030
+tolong evaluasi gambaran umum bisnis apotek,business_summary,train,business_summary_031
+apa ringkasan aktivitas penjualan dan pendapatan apotek,business_summary,train,business_summary_032
+bagaimana pencapaian operasional apotek berdasarkan data,business_summary,train,business_summary_033
+tampilkan KPI bisnis apotek,business_summary,train,business_summary_034
+apa indikator yang menggambarkan kondisi apotek,business_summary,train,business_summary_035
+bisakah saya melihat ringkasan performa usaha apotek,business_summary,train,business_summary_036
+tolong tampilkan laporan eksekutif bisnis apotek,business_summary,train,business_summary_037
+bagaimana kondisi usaha apotek pada periode terbaru,business_summary,train,business_summary_038
+apa kesimpulan umum dari data operasional apotek,business_summary,train,business_summary_039
+rangkum kondisi bisnis apotek dari data yang tersedia,business_summary,train,business_summary_040
+jika dilihat secara keseluruhan bagaimana performa apotek,business_summary,test,business_summary_041
+tolong berikan gambaran singkat mengenai bisnis apotek,business_summary,test,business_summary_042
+apa status kinerja usaha apotek saat ini,business_summary,test,business_summary_043
+bisa jelaskan hasil kinerja apotek secara menyeluruh,business_summary,test,business_summary_044
+bagaimana ringkasan pencapaian apotek untuk periode ini,business_summary,test,business_summary_045
+apa saja informasi utama mengenai bisnis apotek,business_summary,test,business_summary_046
+tolong sajikan rangkuman indikator usaha apotek,business_summary,test,business_summary_047
+bagaimana performa apotek jika dilihat dari KPI,business_summary,test,business_summary_048
+apa gambaran bisnis apotek berdasarkan rekap bulanan,business_summary,test,business_summary_049
+buatkan ringkasan kondisi usaha apotek untuk saya,business_summary,test,business_summary_050
+berapa harga obat yang tersedia di apotek,product_catalog,train,product_catalog_001
+tampilkan daftar produk obat di apotek,product_catalog,train,product_catalog_002
+cari informasi produk paracetamol,product_catalog,train,product_catalog_003
+apakah produk amoxicillin tersedia dalam katalog,product_catalog,train,product_catalog_004
+tolong tampilkan katalog produk apotek,product_catalog,train,product_catalog_005
+berapa harga jual produk vitamin,product_catalog,train,product_catalog_006
+cari produk dengan nama bodrex,product_catalog,train,product_catalog_007
+tampilkan informasi detail suatu produk obat,product_catalog,train,product_catalog_008
+produk apa saja yang termasuk kategori vitamin,product_catalog,train,product_catalog_009
+tolong cari obat berdasarkan nama produknya,product_catalog,train,product_catalog_010
+berapa harga produk promag,product_catalog,train,product_catalog_011
+apakah ada katalog untuk produk sirup,product_catalog,train,product_catalog_012
+tampilkan daftar obat kategori tablet,product_catalog,train,product_catalog_013
+cari informasi harga dan kategori produk,product_catalog,train,product_catalog_014
+tolong perlihatkan data katalog obat,product_catalog,train,product_catalog_015
+produk apa saja yang tercatat di katalog apotek,product_catalog,train,product_catalog_016
+bisa cari produk dengan kata kunci tertentu,product_catalog,train,product_catalog_017
+tampilkan detail produk dengan nama tertentu,product_catalog,train,product_catalog_018
+berapa harga jual masing-masing produk,product_catalog,train,product_catalog_019
+cari obat dengan nama yang saya sebutkan,product_catalog,train,product_catalog_020
+tolong cek informasi produk di katalog,product_catalog,train,product_catalog_021
+apakah katalog memuat produk sangobion,product_catalog,train,product_catalog_022
+tampilkan daftar produk berdasarkan kategori,product_catalog,train,product_catalog_023
+cari produk kategori tetes,product_catalog,train,product_catalog_024
+apa informasi dasar produk yang tersedia,product_catalog,train,product_catalog_025
+tolong tampilkan harga obat dalam katalog,product_catalog,train,product_catalog_026
+berapa harga produk yang tercatat,product_catalog,train,product_catalog_027
+bisa lihat daftar produk apotek,product_catalog,train,product_catalog_028
+cari data produk berdasarkan nama obat,product_catalog,train,product_catalog_029
+tampilkan katalog obat beserta kategorinya,product_catalog,train,product_catalog_030
+produk apa yang tersedia dalam daftar katalog,product_catalog,train,product_catalog_031
+tolong periksa apakah suatu obat ada di katalog,product_catalog,train,product_catalog_032
+bagaimana cara melihat detail produk obat,product_catalog,train,product_catalog_033
+cari informasi produk dengan kata kunci vitamin,product_catalog,train,product_catalog_034
+tampilkan data harga untuk produk tertentu,product_catalog,train,product_catalog_035
+apakah ada produk dengan nama komix,product_catalog,train,product_catalog_036
+lihat daftar obat berdasarkan kelompok produk,product_catalog,train,product_catalog_037
+tolong berikan informasi katalog untuk produk tertentu,product_catalog,train,product_catalog_038
+berapa harga satu produk yang ada di sistem,product_catalog,train,product_catalog_039
+cari produk obat berdasarkan nama atau kategori,product_catalog,train,product_catalog_040
+aku ingin melihat daftar barang farmasi,product_catalog,test,product_catalog_041
+bisa tunjukkan detail item obat di sistem,product_catalog,test,product_catalog_042
+tolong carikan harga jual sebuah produk,product_catalog,test,product_catalog_043
+produk apa saja yang masuk kategori sirup,product_catalog,test,product_catalog_044
+apakah data produk memuat informasi satuan,product_catalog,test,product_catalog_045
+tampilkan informasi nama kategori dan harga produk,product_catalog,test,product_catalog_046
+cari item dengan nama produk yang cocok,product_catalog,test,product_catalog_047
+tolong cek katalog untuk obat tertentu,product_catalog,test,product_catalog_048
+bisakah saya menelusuri daftar produk apotek,product_catalog,test,product_catalog_049
+lihat informasi produk yang tersimpan di katalog,product_catalog,test,product_catalog_050
+produk apa yang paling laris di apotek,top_selling_products,train,top_selling_products_001
+tampilkan sepuluh produk dengan penjualan tertinggi,top_selling_products,train,top_selling_products_002
+obat apa yang paling banyak terjual,top_selling_products,train,top_selling_products_003
+urutkan produk berdasarkan jumlah penjualan terbanyak,top_selling_products,train,top_selling_products_004
+siapa produk terlaris pada periode ini,top_selling_products,train,top_selling_products_005
+tampilkan daftar obat dengan unit terjual tertinggi,top_selling_products,train,top_selling_products_006
+produk mana yang menjadi best seller,top_selling_products,train,top_selling_products_007
+apa saja obat yang paling sering dibeli pelanggan,top_selling_products,train,top_selling_products_008
+tolong cari produk dengan penjualan paling tinggi,top_selling_products,train,top_selling_products_009
+daftar produk teratas berdasarkan kuantitas penjualan,top_selling_products,train,top_selling_products_010
+obat mana yang paling laku bulan ini,top_selling_products,train,top_selling_products_011
+tampilkan ranking produk berdasarkan unit terjual,top_selling_products,train,top_selling_products_012
+produk apa yang mendominasi penjualan apotek,top_selling_products,train,top_selling_products_013
+sebutkan lima produk dengan penjualan terbanyak,top_selling_products,train,top_selling_products_014
+mana saja produk unggulan dari sisi penjualan,top_selling_products,train,top_selling_products_015
+tolong tampilkan top selling products,top_selling_products,train,top_selling_products_016
+apa produk dengan volume penjualan terbesar,top_selling_products,train,top_selling_products_017
+obat apa yang paling diminati pembeli,top_selling_products,train,top_selling_products_018
+produk mana yang menghasilkan jumlah penjualan tertinggi,top_selling_products,train,top_selling_products_019
+tampilkan peringkat obat berdasarkan jumlah terjual,top_selling_products,train,top_selling_products_020
+cari produk dengan angka penjualan tertinggi,top_selling_products,train,top_selling_products_021
+apa daftar produk paling populer berdasarkan transaksi,top_selling_products,train,top_selling_products_022
+produk apa yang paling banyak keluar dari apotek,top_selling_products,train,top_selling_products_023
+tampilkan obat terlaris berdasarkan data penjualan,top_selling_products,train,top_selling_products_024
+mana produk dengan unit penjualan paling besar,top_selling_products,train,top_selling_products_025
+tolong urutkan obat dari yang paling laku,top_selling_products,train,top_selling_products_026
+apa tiga produk teratas dalam penjualan,top_selling_products,train,top_selling_products_027
+produk mana yang memiliki kuantitas terjual terbanyak,top_selling_products,train,top_selling_products_028
+sebutkan obat yang paling sering terjual,top_selling_products,train,top_selling_products_029
+tampilkan daftar best seller apotek,top_selling_products,train,top_selling_products_030
+produk apa yang menempati posisi pertama penjualan,top_selling_products,train,top_selling_products_031
+mana obat dengan jumlah unit terjual terbesar,top_selling_products,train,top_selling_products_032
+tolong identifikasi produk paling laku,top_selling_products,train,top_selling_products_033
+apa saja produk dengan performa penjualan tertinggi,top_selling_products,train,top_selling_products_034
+tampilkan ranking penjualan produk apotek,top_selling_products,train,top_selling_products_035
+produk mana yang paling banyak dibeli selama periode data,top_selling_products,train,top_selling_products_036
+obat apa yang menjadi produk terlaris,top_selling_products,train,top_selling_products_037
+cari sepuluh item dengan penjualan terbesar,top_selling_products,train,top_selling_products_038
+apa produk dengan total unit terjual paling tinggi,top_selling_products,train,top_selling_products_039
+berikan daftar produk berdasarkan volume penjualan,top_selling_products,train,top_selling_products_040
+kalau dilihat dari jumlah unit produk apa paling laris,top_selling_products,test,top_selling_products_041
+produk mana yang paling unggul dalam kuantitas penjualan,top_selling_products,test,top_selling_products_042
+tolong tampilkan obat yang paling banyak terjual,top_selling_products,test,top_selling_products_043
+apa urutan produk terlaris dari data apotek,top_selling_products,test,top_selling_products_044
+bisa lihat daftar produk dengan penjualan tertinggi,top_selling_products,test,top_selling_products_045
+sebutkan produk yang paling diminati pelanggan,top_selling_products,test,top_selling_products_046
+mana produk dengan angka unit terjual paling tinggi,top_selling_products,test,top_selling_products_047
+tampilkan produk terlaris untuk periode terbaru,top_selling_products,test,top_selling_products_048
+produk apa saja yang masuk daftar penjualan teratas,top_selling_products,test,top_selling_products_049
+buatkan daftar peringkat produk paling laku,top_selling_products,test,top_selling_products_050
+bagaimana tren penjualan apotek,sales_trend,train,sales_trend_001
+tampilkan perkembangan penjualan dari waktu ke waktu,sales_trend,train,sales_trend_002
+berapa omzet penjualan setiap bulan,sales_trend,train,sales_trend_003
+bagaimana perubahan penjualan mingguan,sales_trend,train,sales_trend_004
+apakah penjualan apotek meningkat atau menurun,sales_trend,train,sales_trend_005
+tampilkan grafik tren omzet bulanan,sales_trend,train,sales_trend_006
+bagaimana pola penjualan selama beberapa bulan terakhir,sales_trend,train,sales_trend_007
+berapa total penjualan per periode,sales_trend,train,sales_trend_008
+tolong analisis tren pendapatan apotek,sales_trend,train,sales_trend_009
+bagaimana perkembangan omzet dari bulan ke bulan,sales_trend,train,sales_trend_010
+tampilkan data penjualan berdasarkan minggu,sales_trend,train,sales_trend_011
+apa pola penjualan apotek dalam periode analisis,sales_trend,train,sales_trend_012
+bagaimana pergerakan omzet sepanjang waktu,sales_trend,train,sales_trend_013
+apakah ada kenaikan penjualan pada bulan terbaru,sales_trend,train,sales_trend_014
+tolong bandingkan omzet antarbulan,sales_trend,train,sales_trend_015
+tampilkan ringkasan tren penjualan mingguan,sales_trend,train,sales_trend_016
+berapa rata-rata penjualan berdasarkan hari,sales_trend,train,sales_trend_017
+hari apa yang memiliki rata-rata omzet tertinggi,sales_trend,train,sales_trend_018
+bagaimana pola penjualan pada setiap hari dalam seminggu,sales_trend,train,sales_trend_019
+tampilkan tren pendapatan apotek,sales_trend,train,sales_trend_020
+apa perubahan omzet dari periode sebelumnya,sales_trend,train,sales_trend_021
+bagaimana penjualan berkembang selama periode data,sales_trend,train,sales_trend_022
+tolong perlihatkan riwayat tren penjualan,sales_trend,train,sales_trend_023
+apakah omzet bulan ini lebih tinggi dari bulan lalu,sales_trend,train,sales_trend_024
+tampilkan perkembangan unit terjual per minggu,sales_trend,train,sales_trend_025
+bagaimana fluktuasi penjualan apotek,sales_trend,train,sales_trend_026
+berapa pertumbuhan omzet dari bulan ke bulan,sales_trend,train,sales_trend_027
+apa kecenderungan penjualan berdasarkan data historis,sales_trend,train,sales_trend_028
+tolong sajikan analisis penjualan per bulan,sales_trend,train,sales_trend_029
+tampilkan tren jumlah produk terjual,sales_trend,train,sales_trend_030
+bagaimana perbandingan penjualan mingguan,sales_trend,train,sales_trend_031
+periode mana yang menunjukkan omzet tertinggi,sales_trend,train,sales_trend_032
+bagaimana pola pendapatan apotek selama periode tersedia,sales_trend,train,sales_trend_033
+tolong cek apakah penjualan sedang mengalami penurunan,sales_trend,train,sales_trend_034
+apa tren penjualan dalam tujuh bulan terakhir,sales_trend,train,sales_trend_035
+tampilkan omzet bersih berdasarkan bulan,sales_trend,train,sales_trend_036
+berapa perubahan penjualan dari minggu sebelumnya,sales_trend,train,sales_trend_037
+hari apa yang paling ramai berdasarkan nilai penjualan,sales_trend,train,sales_trend_038
+bagaimana distribusi penjualan menurut hari,sales_trend,train,sales_trend_039
+tolong rangkum perkembangan penjualan apotek,sales_trend,train,sales_trend_040
+bisa lihat grafik omzet dari waktu ke waktu,sales_trend,test,sales_trend_041
+apa arah perkembangan penjualan belakangan ini,sales_trend,test,sales_trend_042
+bandingkan total omzet setiap bulan,sales_trend,test,sales_trend_043
+tampilkan data historis penjualan apotek,sales_trend,test,sales_trend_044
+bagaimana tren unit penjualan dalam beberapa minggu,sales_trend,test,sales_trend_045
+apakah ada pola musiman dalam data penjualan,sales_trend,test,sales_trend_046
+berapa nilai omzet untuk setiap periode bulanan,sales_trend,test,sales_trend_047
+tolong evaluasi perubahan performa penjualan,sales_trend,test,sales_trend_048
+bagaimana perkembangan pendapatan dari periode ke periode,sales_trend,test,sales_trend_049
+buatkan ringkasan tren penjualan berdasarkan waktu,sales_trend,test,sales_trend_050
+bagaimana pergerakan stok obat di apotek,stock_movement,train,stock_movement_001
+produk mana yang termasuk fast moving,stock_movement,train,stock_movement_002
+tampilkan klasifikasi pergerakan stok produk,stock_movement,train,stock_movement_003
+obat apa yang pergerakan stoknya lambat,stock_movement,train,stock_movement_004
+produk mana yang tergolong dead stock,stock_movement,train,stock_movement_005
+berapa jumlah produk dalam setiap kelas pergerakan stok,stock_movement,train,stock_movement_006
+tolong analisis pergerakan persediaan obat,stock_movement,train,stock_movement_007
+tampilkan daftar produk slow moving,stock_movement,train,stock_movement_008
+obat apa yang paling cepat perputaran stoknya,stock_movement,train,stock_movement_009
+bagaimana klasifikasi fast medium slow dan dead stock,stock_movement,train,stock_movement_010
+cari produk dengan pergerakan stok tinggi,stock_movement,train,stock_movement_011
+produk mana yang jarang terjual berdasarkan klasifikasi stok,stock_movement,train,stock_movement_012
+tampilkan ringkasan kategori pergerakan stok,stock_movement,train,stock_movement_013
+berapa banyak produk fast moving,stock_movement,train,stock_movement_014
+obat mana yang masuk kategori medium moving,stock_movement,train,stock_movement_015
+tolong cek kelompok pergerakan stok apotek,stock_movement,train,stock_movement_016
+apa saja produk yang masuk dead stock,stock_movement,train,stock_movement_017
+tampilkan produk berdasarkan kelas pergerakan,stock_movement,train,stock_movement_018
+bagaimana kondisi perputaran persediaan,stock_movement,train,stock_movement_019
+produk mana yang memiliki pergerakan rendah,stock_movement,train,stock_movement_020
+sebutkan obat dengan kategori fast moving,stock_movement,train,stock_movement_021
+berapa nilai stok pada setiap kelas pergerakan,stock_movement,train,stock_movement_022
+tolong tampilkan analisis inventory movement,stock_movement,train,stock_movement_023
+produk apa yang termasuk slow moving stock,stock_movement,train,stock_movement_024
+bagaimana distribusi produk berdasarkan kecepatan pergerakan,stock_movement,train,stock_movement_025
+cari obat yang perputarannya paling lambat,stock_movement,train,stock_movement_026
+berapa jumlah item dead stock di apotek,stock_movement,train,stock_movement_027
+tampilkan daftar obat fast moving,stock_movement,train,stock_movement_028
+apa hasil pengelompokan pergerakan persediaan,stock_movement,train,stock_movement_029
+bagaimana pembagian stok berdasarkan kelas pergerakan,stock_movement,train,stock_movement_030
+produk mana yang masuk kelompok pergerakan sedang,stock_movement,train,stock_movement_031
+tolong identifikasi produk yang kurang bergerak,stock_movement,train,stock_movement_032
+obat apa saja yang memiliki perputaran cepat,stock_movement,train,stock_movement_033
+tampilkan ringkasan fast moving dan slow moving,stock_movement,train,stock_movement_034
+berapa banyak produk yang masuk kategori dead stock,stock_movement,train,stock_movement_035
+bagaimana pola pergerakan persediaan produk,stock_movement,train,stock_movement_036
+produk apa yang stoknya memiliki pergerakan rendah,stock_movement,train,stock_movement_037
+lihat klasifikasi stok seluruh produk,stock_movement,train,stock_movement_038
+tolong cek kategori pergerakan untuk suatu produk,stock_movement,train,stock_movement_039
+mana produk dengan kelas pergerakan paling tinggi,stock_movement,train,stock_movement_040
+bisa tampilkan hasil clustering pergerakan stok,stock_movement,test,stock_movement_041
+apa komposisi produk berdasarkan movement class,stock_movement,test,stock_movement_042
+tunjukkan produk yang jarang mengalami penjualan,stock_movement,test,stock_movement_043
+bagaimana hasil segmentasi pergerakan obat,stock_movement,test,stock_movement_044
+berapa produk yang tergolong slow moving,stock_movement,test,stock_movement_045
+produk mana yang memiliki klasifikasi fast,stock_movement,test,stock_movement_046
+tolong rangkum kondisi pergerakan stok,stock_movement,test,stock_movement_047
+apa saja kelompok produk berdasarkan perputaran stok,stock_movement,test,stock_movement_048
+tampilkan informasi klasifikasi inventory,stock_movement,test,stock_movement_049
+bagaimana pembagian produk menurut kecepatan penjualan,stock_movement,test,stock_movement_050
+obat apa yang perlu segera dipesan,procurement_recommendation,train,procurement_recommendation_001
+tampilkan rekomendasi pengadaan obat,procurement_recommendation,train,procurement_recommendation_002
+produk mana yang harus segera dibeli kembali,procurement_recommendation,train,procurement_recommendation_003
+berapa jumlah pemesanan yang disarankan untuk setiap obat,procurement_recommendation,train,procurement_recommendation_004
+tolong berikan daftar kebutuhan pengadaan apotek,procurement_recommendation,train,procurement_recommendation_005
+obat apa yang diprediksi akan segera habis,procurement_recommendation,train,procurement_recommendation_006
+produk mana yang perlu restock berdasarkan prediksi,procurement_recommendation,train,procurement_recommendation_007
+tampilkan rekomendasi pembelian untuk empat minggu ke depan,procurement_recommendation,train,procurement_recommendation_008
+berapa kebutuhan pemesanan produk berdasarkan forecast,procurement_recommendation,train,procurement_recommendation_009
+mana saja produk dengan status order now,procurement_recommendation,train,procurement_recommendation_010
+tolong identifikasi obat yang perlu dipesan sekarang,procurement_recommendation,train,procurement_recommendation_011
+produk apa yang perlu ditambah stoknya,procurement_recommendation,train,procurement_recommendation_012
+tampilkan daftar rekomendasi restock,procurement_recommendation,train,procurement_recommendation_013
+obat mana yang memiliki perkiraan stok habis paling cepat,procurement_recommendation,train,procurement_recommendation_014
+berapa estimasi kebutuhan obat untuk bulan depan,procurement_recommendation,train,procurement_recommendation_015
+tolong hitung rekomendasi jumlah pengadaan produk,procurement_recommendation,train,procurement_recommendation_016
+produk mana yang perlu masuk daftar pembelian,procurement_recommendation,train,procurement_recommendation_017
+apa rekomendasi pemesanan berdasarkan prediksi permintaan,procurement_recommendation,train,procurement_recommendation_018
+tampilkan produk yang harus segera diorder,procurement_recommendation,train,procurement_recommendation_019
+obat apa yang perlu pengadaan ulang,procurement_recommendation,train,procurement_recommendation_020
+berapa jumlah stok tambahan yang direkomendasikan,procurement_recommendation,train,procurement_recommendation_021
+tolong tampilkan prioritas pengadaan obat,procurement_recommendation,train,procurement_recommendation_022
+produk mana yang diperkirakan mengalami kekurangan stok,procurement_recommendation,train,procurement_recommendation_023
+apa saja rekomendasi procurement untuk apotek,procurement_recommendation,train,procurement_recommendation_024
+tampilkan kebutuhan pembelian berdasarkan proyeksi penjualan,procurement_recommendation,train,procurement_recommendation_025
+obat apa yang sebaiknya segera direstock,procurement_recommendation,train,procurement_recommendation_026
+produk mana yang perlu dipesan sebelum stok habis,procurement_recommendation,train,procurement_recommendation_027
+berapa estimasi jumlah order untuk setiap produk,procurement_recommendation,train,procurement_recommendation_028
+tolong cek rekomendasi pengadaan periode berikutnya,procurement_recommendation,train,procurement_recommendation_029
+daftar obat apa yang perlu dibeli kembali,procurement_recommendation,train,procurement_recommendation_030
+produk apa yang masuk prioritas pemesanan,procurement_recommendation,train,procurement_recommendation_031
+tampilkan prediksi kebutuhan produk dan jumlah order,procurement_recommendation,train,procurement_recommendation_032
+mana obat yang perlu segera ditambahkan persediaannya,procurement_recommendation,train,procurement_recommendation_033
+berapa unit yang sebaiknya dipesan untuk produk tertentu,procurement_recommendation,train,procurement_recommendation_034
+tolong susun daftar pembelian berdasarkan forecast,procurement_recommendation,train,procurement_recommendation_035
+produk mana yang diprediksi membutuhkan restock,procurement_recommendation,train,procurement_recommendation_036
+apa rekomendasi pengadaan untuk empat minggu mendatang,procurement_recommendation,train,procurement_recommendation_037
+obat apa saja yang berstatus segera pesan,procurement_recommendation,train,procurement_recommendation_038
+tampilkan estimasi waktu sampai stok produk habis,procurement_recommendation,train,procurement_recommendation_039
+tolong berikan saran jumlah pemesanan obat,procurement_recommendation,train,procurement_recommendation_040
+mana produk yang harus diprioritaskan untuk pembelian,procurement_recommendation,test,procurement_recommendation_041
+bagaimana rekomendasi stok pengadaan berdasarkan prediksi,procurement_recommendation,test,procurement_recommendation_042
+produk apa yang perlu dipesan untuk memenuhi perkiraan permintaan,procurement_recommendation,test,procurement_recommendation_043
+tampilkan daftar produk dengan kebutuhan restock tertinggi,procurement_recommendation,test,procurement_recommendation_044
+obat mana yang berpotensi kehabisan persediaan,procurement_recommendation,test,procurement_recommendation_045
+berapa jumlah pengadaan yang disarankan sistem,procurement_recommendation,test,procurement_recommendation_046
+tolong periksa produk yang perlu dipesan ulang,procurement_recommendation,test,procurement_recommendation_047
+apa daftar prioritas procurement berdasarkan data,procurement_recommendation,test,procurement_recommendation_048
+produk mana yang perlu dibeli untuk periode mendatang,procurement_recommendation,test,procurement_recommendation_049
+buatkan ringkasan rekomendasi pengadaan apotek,procurement_recommendation,test,procurement_recommendation_050

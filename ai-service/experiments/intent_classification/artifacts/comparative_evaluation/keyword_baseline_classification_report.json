@@ -1,0 +1,56 @@
+{
+  "business_summary": {
+    "precision": 1.0,
+    "recall": 0.3,
+    "f1-score": 0.46153846153846156,
+    "support": 10.0
+  },
+  "procurement_recommendation": {
+    "precision": 1.0,
+    "recall": 0.4,
+    "f1-score": 0.5714285714285714,
+    "support": 10.0
+  },
+  "product_catalog": {
+    "precision": 0.6666666666666666,
+    "recall": 0.2,
+    "f1-score": 0.3076923076923077,
+    "support": 10.0
+  },
+  "sales_trend": {
+    "precision": 1.0,
+    "recall": 0.2,
+    "f1-score": 0.3333333333333333,
+    "support": 10.0
+  },
+  "stock_movement": {
+    "precision": 1.0,
+    "recall": 0.4,
+    "f1-score": 0.5714285714285714,
+    "support": 10.0
+  },
+  "top_selling_products": {
+    "precision": 1.0,
+    "recall": 0.5,
+    "f1-score": 0.6666666666666666,
+    "support": 10.0
+  },
+  "micro avg": {
+    "precision": 0.9523809523809523,
+    "recall": 0.3333333333333333,
+    "f1-score": 0.49382716049382713,
+    "support": 60.0
+  },
+  "macro avg": {
+    "precision": 0.9444444444444443,
+    "recall": 0.3333333333333333,
+    "f1-score": 0.48534798534798534,
+    "support": 60.0
+  },
+  "weighted avg": {
+    "precision": 0.9444444444444444,
+    "recall": 0.3333333333333333,
+    "f1-score": 0.4853479853479853,
+    "support": 60.0
+  }
+}

@@ -1,0 +1,10 @@
+,MAE,RMSE,WAPE (%)
+Moving Average 12 minggu,1.061,3.168,78.111
+Moving Average 8 minggu,1.09,3.306,80.262
+Ensemble (RF dengan FE + MA 12),1.125,3.289,82.837
+HistGB-Poisson (dengan FE),1.216,3.801,89.522
+Moving Average 4 minggu,1.233,4.15,90.743
+RandomForest (dengan FE),1.248,3.7,91.885
+RandomForest (tanpa FE),1.563,4.075,115.054
+HistGB-Poisson (tanpa FE),1.575,4.067,115.973
+Naive (minggu lalu x4),1.631,5.901,120.095

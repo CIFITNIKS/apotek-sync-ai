@@ -1,0 +1,97 @@
+{
+  "dataset_file": "data\\intent_dataset.csv",
+  "dataset_sha256": "3ca0272739d2e6a54b77ae4507daf6a9f4630b21ee14ae3845a930e96dc36208",
+  "total_samples": 300,
+  "train_samples": 240,
+  "test_samples": 60,
+  "class_count": 6,
+  "labels": [
+    "business_summary",
+    "procurement_recommendation",
+    "product_catalog",
+    "sales_trend",
+    "stock_movement",
+    "top_selling_products"
+  ],
+  "class_distribution": {
+    "business_summary": {
+      "train": 40,
+      "test": 10
+    },
+    "procurement_recommendation": {
+      "train": 40,
+      "test": 10
+    },
+    "product_catalog": {
+      "train": 40,
+      "test": 10
+    },
+    "sales_trend": {
+      "train": 40,
+      "test": 10
+    },
+    "stock_movement": {
+      "train": 40,
+      "test": 10
+    },
+    "top_selling_products": {
+      "train": 40,
+      "test": 10
+    }
+  },
+  "split_policy": "Pre-assigned CSV split; no random repartition.",
+  "leakage_checks": {
+    "sample_id_unique": true,
+    "normalized_text_unique": true,
+    "train_test_text_overlap": 0,
+    "tfidf_fit_within_pipeline": true,
+    "cross_validation_uses_train_only": true,
+    "test_used_for_model_selection": false
+  },
+  "random_state": 42,
+  "cross_validation": "StratifiedKFold(n_splits=5, shuffle=True)",
+  "selection_basis": "Highest train-only CV Macro F1; latency is tie-breaker.",
+  "selected_model": "TF-IDF + Linear SVM (calibrated)",
+  "selected_model_files": "model_2_tfidf_svm_calibrated.joblib",
+  "models": [
+    {
+      "Model": "TF-IDF + Logistic Regression",
+      "Best Params": "{\"classifier__C\": 5.0, \"tfidf__ngram_range\": [1, 1]}",
+      "Accuracy": 0.9333,
+      "Macro Precision": 0.9364,
+      "Macro Recall": 0.9333,
+      "Macro F1": 0.9332,
+      "CV Macro F1": 0.9381,
+      "Latency (ms/query)": 1.161,
+      "Model Size (MB)": 0.021
+    },
+    {
+      "Model": "TF-IDF + Linear SVM (calibrated)",
+      "Best Params": "{\"classifier__C\": 2.0, \"tfidf__ngram_range\": [1, 1]}",
+      "Accuracy": 0.95,
+      "Macro Precision": 0.9512,
+      "Macro Recall": 0.95,
+      "Macro F1": 0.949,
+      "CV Macro F1": 0.942,
+      "Latency (ms/query)": 3.606,
+      "Model Size (MB)": 0.083
+    },
+    {
+      "Model": "Multilingual Sentence Transformer + Logistic Regression",
+      "Best Params": "{\"C\": 5.0}",
+      "Accuracy": 0.9333,
+      "Macro Precision": 0.9419,
+      "Macro Recall": 0.9333,
+      "Macro F1": 0.9329,
+      "CV Macro F1": 0.9363,
+      "Latency (ms/query)": 13.057,
+      "Model Size (MB)": 465.142
+    }
+  ],
+  "limitations": [
+    "Dataset is manually authored, not real customer conversation data.",
+    "The benchmark contains only six supported intent classes.",
+    "The pretrained Sentence Transformer is not fine-tuned on this dataset.",
+    "External validation on independently collected questions is still needed."
+  ]
+}

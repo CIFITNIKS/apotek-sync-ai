@@ -22,7 +22,7 @@ function throwValidation(error: Joi.ValidationError, message: string): never {
 }
 
 function buildChatPayload(question: string, userId: string, userRole: string): ChatPayload {
-  return { question, userId, userRole, locale: "id" };
+  return { question, userId, userRole, locale: "id-ID" };
 }
 
 export function createAiRouter(authService: AuthService, config: AiServiceConfig): Router {

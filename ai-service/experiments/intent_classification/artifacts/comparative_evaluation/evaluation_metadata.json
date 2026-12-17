@@ -1,0 +1,19 @@
+{
+  "dataset_sha256": "3ca0272739d2e6a54b77ae4507daf6a9f4630b21ee14ae3845a930e96dc36208",
+  "test_samples": 60,
+  "classes": [
+    "business_summary",
+    "procurement_recommendation",
+    "product_catalog",
+    "sales_trend",
+    "stock_movement",
+    "top_selling_products"
+  ],
+  "models_retrained": false,
+  "hyperparameter_tuning_performed": false,
+  "dataset_modified": false,
+  "evaluation_split": "Pre-assigned test split",
+  "latency_repeats": 3,
+  "keyword_model_size": "Not applicable: rule-based implementation, not a separately serialized model.",
+  "note": "The fixed test set had already been used in the previous model evaluation. This comparison is additional diagnostic evaluation, not an independent new holdout evaluation."
+}

@@ -1,0 +1,4 @@
+,Precision,Recall,F1,ROC-AUC
+Logistic Regression,0.676,0.631,0.653,0.802
+RandomForest,0.71,0.577,0.636,0.8
+Baseline (laku 4 minggu terakhir),0.646,0.598,0.621,
