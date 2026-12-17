@@ -22,3 +22,4 @@ __pycache__/
 .pytest_cache/
 .venv/
 venv/
+ai-service/experiments/intent_classification/artifacts/model_3_sentence_transformer_encoder/model.safetensors

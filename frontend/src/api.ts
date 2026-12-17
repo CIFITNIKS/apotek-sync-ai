@@ -260,20 +260,26 @@ export type RestockResult =
       items: RestockItem[];
     };
 
-export interface AiChatOk {
-  status: "ok";
-  intent: string;
-  confidence: number;
-  answer: string;
-  sources: unknown[];
-}
+export interface AiChatResponse {
+  status:
+    | "success"
+    | "unsupported"
+    | "not_implemented"
+    | "clarification"
+    | "error"
+    | "service_unavailable"
+    | "timeout"
+    | "low_confidence"
+    | "out_of_scope"
+    | "empty_data";
 
-export interface AiChatStatus {
-  status: "low_confidence" | "out_of_scope" | "empty_data" | "timeout" | "service_unavailable";
+  intent?: string;
+  confidence?: number;
+  answer?: string;
+  data?: Record<string, unknown> | null;
+  error_code?: string | null;
   message?: string;
 }
-
-export type AiChatResponse = AiChatOk | AiChatStatus;
 
 export interface ReceiptInput {
   supplierId: string;

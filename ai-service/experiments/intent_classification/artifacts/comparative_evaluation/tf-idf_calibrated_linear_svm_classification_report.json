@@ -1,0 +1,51 @@
+{
+  "business_summary": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1-score": 1.0,
+    "support": 10.0
+  },
+  "procurement_recommendation": {
+    "precision": 1.0,
+    "recall": 0.9,
+    "f1-score": 0.9473684210526315,
+    "support": 10.0
+  },
+  "product_catalog": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1-score": 1.0,
+    "support": 10.0
+  },
+  "sales_trend": {
+    "precision": 0.9090909090909091,
+    "recall": 1.0,
+    "f1-score": 0.9523809523809523,
+    "support": 10.0
+  },
+  "stock_movement": {
+    "precision": 0.8888888888888888,
+    "recall": 0.8,
+    "f1-score": 0.8421052631578947,
+    "support": 10.0
+  },
+  "top_selling_products": {
+    "precision": 0.9090909090909091,
+    "recall": 1.0,
+    "f1-score": 0.9523809523809523,
+    "support": 10.0
+  },
+  "accuracy": 0.95,
+  "macro avg": {
+    "precision": 0.9511784511784511,
+    "recall": 0.9500000000000001,
+    "f1-score": 0.9490392648287385,
+    "support": 60.0
+  },
+  "weighted avg": {
+    "precision": 0.9511784511784512,
+    "recall": 0.95,
+    "f1-score": 0.9490392648287386,
+    "support": 60.0
+  }
+}
