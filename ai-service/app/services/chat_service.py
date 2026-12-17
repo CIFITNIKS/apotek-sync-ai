@@ -1,5 +1,6 @@
 
 import logging
+import re
 
 from app.schemas.chat import ChatResponse
 from app.services.intent_classifier import classify_intent
@@ -23,6 +24,25 @@ from app.services.response_formatter import (
 logger = logging.getLogger(__name__)
 
 
+def is_expiry_question(question: str) -> bool:
+    """Mendeteksi pertanyaan terkait kedaluwarsa."""
+
+    keywords = [
+        r"\bkedaluwarsa\b",
+        r"\bkadaluarsa\b",
+        r"\bexpired\b",
+        r"\bexpiry\b",
+        r"\bexpiration\b",
+    ]
+
+    normalized = question.lower()
+
+    return any(
+        re.search(keyword, normalized)
+        for keyword in keywords
+    )
+
+
 async def process_chat(
     question: str,
     locale: str = "id-ID",
@@ -34,6 +54,19 @@ async def process_chat(
     3. Pengambilan data DS
     4. Penyusunan respons secara deterministik
     """
+
+    # 0. Tangani pertanyaan kedaluwarsa yang belum didukung
+    if is_expiry_question(question):
+        return ChatResponse(
+            status="not_implemented",
+            intent="expiry_monitoring",
+            confidence=1.0,
+            answer=(
+                "Maaf, data kedaluwarsa belum tersedia "
+                "saat ini."
+            ),
+            data=None,
+        )
 
     # 1. Klasifikasi pertanyaan
     try:
