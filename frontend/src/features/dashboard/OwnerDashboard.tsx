@@ -3,6 +3,7 @@ import { motion } from "motion/react";
 import { api, type MonthlySalesSummary, type SalesSummary } from "../../api";
 import { errorMessage } from "../../format";
 import { Icon } from "../../components/atoms/Icon";
+import { AUTO_REFRESH_INTERVAL_MS, useAutoRefresh } from "../../hooks/useAutoRefresh";
 import { LaporanView } from "./LaporanView";
 import ActivityFeedCard from "./ActivityFeedCard";
 
@@ -98,9 +99,11 @@ export default function OwnerDashboard({ token = "" }: { token?: string }) {
   const [toMonth, setToMonth] = useState(currentMonth);
   const [summary, setSummary] = useState<SalesSummary | null>(null);
   const [error, setError] = useState("");
+  const [refreshError, setRefreshError] = useState("");
   const [exportMessage, setExportMessage] = useState("");
   const [isLoading, setIsLoading] = useState(true);
   const [isExporting, setIsExporting] = useState(false);
+  const [lastUpdatedAt, setLastUpdatedAt] = useState<Date | null>(null);
 
   useEffect(() => {
     let isCurrent = true;
@@ -108,10 +111,13 @@ export default function OwnerDashboard({ token = "" }: { token?: string }) {
     api
       .getSalesSummary(token, yearStart, yearEnd)
       .then((result) => {
-        if (isCurrent) setSummary(result);
+        if (isCurrent) {
+          setSummary(result);
+          setLastUpdatedAt(new Date());
+        }
       })
       .catch((loadError: unknown) => {
-        if (isCurrent) setError(errorMessage(loadError));
+        if (isCurrent) setRefreshError(errorMessage(loadError));
       })
       .finally(() => {
         if (isCurrent) setIsLoading(false);
@@ -120,6 +126,25 @@ export default function OwnerDashboard({ token = "" }: { token?: string }) {
       isCurrent = false;
     };
   }, [token]);
+
+  useAutoRefresh(async () => {
+    if (isLoading) {
+      return;
+    }
+
+    try {
+      const result = await api.getSalesSummary(
+        token,
+        summary?.from ?? yearStart,
+        summary?.to ?? yearEnd,
+      );
+      setSummary(result);
+      setLastUpdatedAt(new Date());
+      setRefreshError("");
+    } catch (refreshFailure: unknown) {
+      setRefreshError(errorMessage(refreshFailure));
+    }
+  });
 
   async function applyFilters(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -141,6 +166,8 @@ export default function OwnerDashboard({ token = "" }: { token?: string }) {
     setIsLoading(true);
     try {
       setSummary(await api.getSalesSummary(token, dateRange.from, dateRange.to));
+      setLastUpdatedAt(new Date());
+      setRefreshError("");
     } catch (loadError: unknown) {
       setError(errorMessage(loadError));
     } finally {
@@ -201,6 +228,16 @@ export default function OwnerDashboard({ token = "" }: { token?: string }) {
               </p>
               <p className="mt-1 text-sm text-light-on-surface-variant">
                 Pilih satu tahun penuh atau rentang bulan untuk memuat omzet.
+              </p>
+              <p className="mt-2 flex items-center gap-1.5 text-xs text-light-on-surface-variant">
+                <Icon className="size-3.5" name="refresh" />
+                {lastUpdatedAt
+                  ? `Sinkron otomatis · terakhir ${lastUpdatedAt.toLocaleTimeString("id-ID", {
+                      hour: "2-digit",
+                      minute: "2-digit",
+                      second: "2-digit",
+                    })}`
+                  : `Sinkron otomatis setiap ${AUTO_REFRESH_INTERVAL_MS / 1000} detik`}
               </p>
             </div>
           </div>
@@ -321,6 +358,11 @@ export default function OwnerDashboard({ token = "" }: { token?: string }) {
         {error ? (
           <p className="notice-error mt-4" role="alert">
             {error}
+          </p>
+        ) : null}
+        {refreshError ? (
+          <p className="notice-error mt-4" role="alert">
+            Gagal memperbarui dashboard: {refreshError}
           </p>
         ) : null}
       </div>

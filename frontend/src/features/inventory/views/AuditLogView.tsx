@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { api, type AuditLog } from "../../../api";
 import { errorMessage, formatDateTime } from "../../../format";
+import { useRealtimeRefresh } from "../../../hooks/useRealtimeUpdates";
 
 const ACTION_LABELS: Record<string,string> = {
   LOGIN_SUCCESS:"Login berhasil", LOGIN_FAILED:"Login gagal",
@@ -30,7 +31,8 @@ export function AuditLogView({ token }: { token: string }) {
     } catch (e) { setError(errorMessage(e)); }
     finally { setLoading(false); }
   }
-  useEffect(() => { void load(1); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  useRealtimeRefresh(() => load(page));
+  useEffect(() => { void load(1); }, []);
 
   return (
     <div className="panel">

@@ -66,9 +66,12 @@ async function createSalesFixture(role: UserRole = "kasir", medicines: SaleMedic
     listStockMovements: vi.fn(async ({ page, limit }) => ({ items: [], page, limit, total: 0 })),
   };
   const app = createApp({
+    aiService: {} as never,
     authRepository,
     checkDatabase: async () => undefined,
     frontendOrigin: "http://localhost:5173",
+    insightsRepository: {} as never,
+    inventoryRepository: {} as never,
     jwtSecret,
     salesRepository,
   });
@@ -217,7 +220,7 @@ describe("GET /api/v1/sales/summary", () => {
     });
   });
 
-  it("rejects invalid date ranges and non-owner roles", async () => {
+  it("rejects invalid date ranges and allows admins to query summaries", async () => {
     const owner = await createSalesFixture("pemilik");
     const invalidRange = await request(owner.app)
       .get("/api/v1/sales/summary?from=2026-12-05&to=2026-12-04")
@@ -226,11 +229,14 @@ describe("GET /api/v1/sales/summary", () => {
     expect(owner.salesRepository.getSalesSummary).not.toHaveBeenCalled();
 
     const admin = await createSalesFixture("admin");
-    const forbidden = await request(admin.app)
+    const adminResponse = await request(admin.app)
       .get("/api/v1/sales/summary?from=2026-12-01&to=2026-12-04")
       .set("Authorization", `Bearer ${admin.accessToken}`);
-    expect(forbidden.status).toBe(403);
-    expect(admin.salesRepository.getSalesSummary).not.toHaveBeenCalled();
+    expect(adminResponse.status).toBe(200);
+    expect(admin.salesRepository.getSalesSummary).toHaveBeenCalledWith({
+      from: "2026-12-01",
+      to: "2026-12-04",
+    });
   });
 });
 

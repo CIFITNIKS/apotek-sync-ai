@@ -1,6 +1,7 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { api, type AuditLog } from "../../api";
 import { Icon } from "../../components/atoms/Icon";
+import { useAutoRefresh } from "../../hooks/useAutoRefresh";
 
 const actionLabel: Record<string, string> = {
   LOGIN_SUCCESS: "Masuk",
@@ -40,23 +41,31 @@ export default function ActivityFeedCard({ token }: { token: string }) {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
 
+  const loadActivity = useCallback(
+    async (showLoading: boolean) => {
+      if (showLoading) {
+        setLoading(true);
+      }
+      try {
+        const result = await api.getAuditActivity(token, 10);
+        setItems(result.items);
+        setError("");
+      } catch (loadError: unknown) {
+        setError(loadError instanceof Error ? loadError.message : "Gagal memuat aktivitas.");
+      } finally {
+        if (showLoading) {
+          setLoading(false);
+        }
+      }
+    },
+    [token],
+  );
+
   useEffect(() => {
-    let live = true;
-    api
-      .getAuditActivity(token, 10)
-      .then((r) => {
-        if (live) setItems(r.items);
-      })
-      .catch((e) => {
-        if (live) setError(e instanceof Error ? e.message : "Gagal memuat aktivitas.");
-      })
-      .finally(() => {
-        if (live) setLoading(false);
-      });
-    return () => {
-      live = false;
-    };
-  }, [token]);
+    void loadActivity(true);
+  }, [loadActivity]);
+
+  useAutoRefresh(() => (loading ? undefined : loadActivity(false)));
 
   return (
     <section className="panel">

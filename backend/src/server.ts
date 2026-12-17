@@ -5,8 +5,10 @@ import { loadConfig } from "./config/env.js";
 import { createPgInventoryRepository } from "./inventory/repository.js";
 import { createPgInsightsRepository } from "./insights/repository.js";
 import { createPgSalesRepository } from "./sales/repository.js";
+import { RealtimeHub } from "./realtime/hub.js";
 
 const config = loadConfig();
+const realtimeHub = new RealtimeHub();
 const pool = new Pool({
   connectionString: config.databaseUrl,
   max: 10,
@@ -30,6 +32,7 @@ const app = createApp({
   inventoryRepository: createPgInventoryRepository(pool),
   jwtSecret: config.jwtSecret,
   salesRepository: createPgSalesRepository(pool),
+  realtimeHub,
   pool,
 });
 
@@ -40,6 +43,7 @@ const server = app.listen(config.port, () => {
 async function shutdown(signal: NodeJS.Signals): Promise<void> {
   console.info(`Received ${signal}; shutting down`);
 
+  realtimeHub.closeAll();
   server.close(async (error) => {
     try {
       await pool.end();

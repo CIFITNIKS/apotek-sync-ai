@@ -7,6 +7,7 @@ import ManagerPanel, { type ManagerTab } from "../features/inventory/ManagerPane
 import CashierPanel from "../features/sales/CashierPanel";
 import CashierHistoryPanel from "../features/sales/CashierHistoryPanel";
 import { ChatBubble } from "../components/organisms/ChatBubble";
+import { useRealtimeUpdates } from "../hooks/useRealtimeUpdates";
 
 const ownerNav: ShellNavItem[] = [
   { key: "dashboard", icon: "dashboard", label: "Dashboard" },
@@ -39,6 +40,7 @@ function isManagerTab(key: string): key is ManagerTab {
 }
 
 export function AppShell({ session, onLogout }: { session: Session; onLogout: () => void }) {
+  const realtimeStatus = useRealtimeUpdates(session.accessToken);
   const role = session.user.role;
   const isCashier = role === "kasir";
   const items = isCashier ? cashierNav : role === "pemilik" ? ownerNav : adminNav;
@@ -96,6 +98,11 @@ export function AppShell({ session, onLogout }: { session: Session; onLogout: ()
       user={{ name: session.user.name, roleLabel }}
     >
       <PageHeader description={header.description} eyebrow={header.eyebrow} title={header.title} />
+      <p className="mb-3 text-xs text-light-on-surface-variant" role="status">
+        {realtimeStatus === "connected"
+          ? "Pembaruan langsung tersambung"
+          : "Menyambungkan pembaruan langsung..."}
+      </p>
       {isCashier ? (
         activeView === "history" ? (
           <CashierHistoryPanel token={session.accessToken} />

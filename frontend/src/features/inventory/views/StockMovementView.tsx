@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { api } from "../../../api";
 import { errorMessage, formatDateTime } from "../../../format";
+import { useRealtimeRefresh } from "../../../hooks/useRealtimeUpdates";
 
 type Movement = { id:string; medicineName:string; batchNumber:string|null; movementType:string; qtyDelta:number; reason:string|null; refType:string|null; actorName:string|null; createdAt:string };
 
@@ -19,7 +20,8 @@ export function StockMovementView({ token, onOpenOpname }: { token: string; onOp
     try { const r = await api.listStockMovements(token, p, limit); setItems(r.items as Movement[]); setTotal(r.total); setPage(r.page); }
     catch(e){ setError(errorMessage(e)); } finally { setLoading(false); }
   }
-  useEffect(()=>{ void load(1); },[]); // eslint-disable-line react-hooks/exhaustive-deps
+  useRealtimeRefresh(() => load(page));
+  useEffect(()=>{ void load(1); },[]);
 
   return (
     <div className="panel">

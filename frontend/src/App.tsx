@@ -1,4 +1,4 @@
-﻿import { useState } from "react";
+import { useState } from "react";
 import type { Session } from "./api";
 import { AppShell } from "./app/AppShell";
 import { LoginForm } from "./features/auth/LoginForm";

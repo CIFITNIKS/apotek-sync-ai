@@ -1,7 +1,8 @@
-﻿import { useEffect, useState } from "react";
+﻿import { useCallback, useEffect, useState } from "react";
 import { api, type RestockItem } from "../../api";
 import { errorMessage } from "../../format";
 import { Icon } from "../../components/atoms/Icon";
+import { useAutoRefresh } from "../../hooks/useAutoRefresh";
 
 export function RestockCard({ token }: { token: string }) {
   const [items, setItems] = useState<RestockItem[]>([]);
@@ -9,25 +10,32 @@ export function RestockCard({ token }: { token: string }) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
+  const loadRecommendations = useCallback(
+    async (showLoading: boolean) => {
+      if (showLoading) {
+        setLoading(true);
+      }
+      try {
+        const result = await api.getRestockRecommendations(token);
+        setAvailable(result.available);
+        setItems(result.items);
+        setError("");
+      } catch (loadError: unknown) {
+        setError(errorMessage(loadError));
+      } finally {
+        if (showLoading) {
+          setLoading(false);
+        }
+      }
+    },
+    [token],
+  );
+
   useEffect(() => {
-    let live = true;
-    api
-      .getRestockRecommendations(token)
-      .then((res) => {
-        if (!live) return;
-        setAvailable(res.available);
-        setItems(res.items);
-      })
-      .catch((e: unknown) => {
-        if (live) setError(errorMessage(e));
-      })
-      .finally(() => {
-        if (live) setLoading(false);
-      });
-    return () => {
-      live = false;
-    };
-  }, [token]);
+    void loadRecommendations(true);
+  }, [loadRecommendations]);
+
+  useAutoRefresh(() => (loading ? undefined : loadRecommendations(false)));
 
   return (
     <section className="panel">

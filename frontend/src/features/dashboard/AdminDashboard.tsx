@@ -1,10 +1,11 @@
-﻿import { useEffect, useState } from "react";
+﻿import { useCallback, useEffect, useState } from "react";
 import { motion } from "motion/react";
 import { api, type ExpiringBatch, type SalesSummary } from "../../api";
 import { errorMessage, formatCurrency } from "../../format";
 import { Icon } from "../../components/atoms/Icon";
 import { StatCard } from "../../components/molecules/StatCard";
 import { TiltCard } from "../../components/organisms/TiltCard";
+import { AUTO_REFRESH_INTERVAL_MS, useAutoRefresh } from "../../hooks/useAutoRefresh";
 import { RestockCard } from "./RestockCard";
 import ActivityFeedCard from "./ActivityFeedCard";
 
@@ -24,23 +25,50 @@ export default function AdminDashboard({ token }: { token: string }) {
   const [expiring, setExpiring] = useState<ExpiringBatch[]>([]);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
+  const [lastUpdatedAt, setLastUpdatedAt] = useState<Date | null>(null);
+
+  const loadDashboard = useCallback(
+    async (showLoading: boolean) => {
+      if (showLoading) {
+        setLoading(true);
+      }
+      const results = await Promise.allSettled([
+        api.getSalesSummary(token, monthStart, today),
+        api.listExpiringBatches(token, 30),
+      ]);
+      const failures: string[] = [];
+      let updated = false;
+      const [summaryResult, expiryResult] = results;
+
+      if (summaryResult.status === "fulfilled") {
+        setSummary(summaryResult.value);
+        updated = true;
+      } else {
+        failures.push(errorMessage(summaryResult.reason));
+      }
+      if (expiryResult.status === "fulfilled") {
+        setExpiring(expiryResult.value.items);
+        updated = true;
+      } else {
+        failures.push(errorMessage(expiryResult.reason));
+      }
+
+      setError(failures.join(" · "));
+      if (updated) {
+        setLastUpdatedAt(new Date());
+      }
+      if (showLoading) {
+        setLoading(false);
+      }
+    },
+    [token],
+  );
 
   useEffect(() => {
-    let live = true;
-    Promise.allSettled([
-      api.getSalesSummary(token, monthStart, today),
-      api.listExpiringBatches(token, 30),
-    ]).then(([s, e]) => {
-      if (!live) return;
-      if (s.status === "fulfilled") setSummary(s.value);
-      else setError(errorMessage(s.reason));
-      if (e.status === "fulfilled") setExpiring(e.value.items);
-      setLoading(false);
-    });
-    return () => {
-      live = false;
-    };
-  }, [token]);
+    void loadDashboard(true);
+  }, [loadDashboard]);
+
+  useAutoRefresh(() => (loading ? undefined : loadDashboard(false)));
 
   const expired = expiring.filter((b) => b.isExpired).length;
 
@@ -58,6 +86,16 @@ export default function AdminDashboard({ token }: { token: string }) {
         </h2>
         <p className="mt-1 text-sm text-light-on-surface-variant">
           Ringkasan bulan berjalan ({monthStart} s/d {today}). Data laba/HPP hanya untuk pemilik.
+        </p>
+        <p className="mt-2 flex items-center gap-1.5 text-xs text-light-on-surface-variant">
+          <Icon className="size-3.5" name="refresh" />
+          {lastUpdatedAt
+            ? `Sinkron otomatis · terakhir ${lastUpdatedAt.toLocaleTimeString("id-ID", {
+                hour: "2-digit",
+                minute: "2-digit",
+                second: "2-digit",
+              })}`
+            : `Sinkron otomatis setiap ${AUTO_REFRESH_INTERVAL_MS / 1000} detik`}
         </p>
       </header>
 

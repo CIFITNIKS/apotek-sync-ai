@@ -10,6 +10,8 @@ import { errorMessage } from "../../format";
 import { PosView } from "./views/PosView";
 import { StrukView } from "./views/StrukView";
 import { useDebouncedValue } from "../../hooks/useDebouncedValue";
+import { AUTO_REFRESH_INTERVAL_MS } from "../../hooks/useAutoRefresh";
+import { DATA_UPDATED_EVENT } from "../../hooks/useRealtimeUpdates";
 
 export default function CashierPanel({
   token,
@@ -35,55 +37,85 @@ export default function CashierPanel({
   const [preview, setPreview] = useState<ValidatedCart | null>(null);
   const [receipt, setReceipt] = useState<SaleReceipt | null>(null);
   const [error, setError] = useState("");
+  const [catalogError, setCatalogError] = useState("");
   const [success, setSuccess] = useState("");
   const [isLoading, setIsLoading] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [catalogUpdatedAt, setCatalogUpdatedAt] = useState<Date | null>(null);
   const idempotencyKeyRef = useRef<string | null>(null);
   const debouncedCatalogSearch = useDebouncedValue(catalogSearchInput, 250);
-  const firstCatalog = useRef(true);
 
   useEffect(() => {
     let isCurrent = true;
-    setIsLoading(true);
-    api
-      .listMedicines(token, catalogSearch, catalogPage, { activeOnly: true })
-      .then((result) => {
-        if (isCurrent) {
-          setMedicines(result.items);
-          setKnownMedicines((current) => {
-            const next = new Map(current);
-            result.items.forEach((medicine) => next.set(medicine.id, medicine));
-            return next;
-          });
-          setCatalogLimit(result.limit);
-          setCatalogTotal(result.total);
+    let isFetching = false;
+
+    async function refreshCatalog(showLoading: boolean) {
+      if (isFetching) {
+        return;
+      }
+
+      isFetching = true;
+      if (showLoading) {
+        setIsLoading(true);
+        setCatalogError("");
+      }
+      try {
+        const result = await api.listMedicines(token, catalogSearch, catalogPage, {
+          activeOnly: true,
+        });
+        if (!isCurrent) {
+          return;
         }
-      })
-      .catch((loadError: unknown) => {
+        setMedicines(result.items);
+        setKnownMedicines((current) => {
+          const next = new Map(current);
+          result.items.forEach((medicine) => next.set(medicine.id, medicine));
+          return next;
+        });
+        setCatalogLimit(result.limit);
+        setCatalogTotal(result.total);
+        setCatalogError("");
+        setMedicineId((current) =>
+          result.items.some((medicine) => medicine.id === current) ? current : "",
+        );
+        setCatalogUpdatedAt(new Date());
+      } catch (loadError: unknown) {
         if (isCurrent) {
-          setError(errorMessage(loadError));
+          setCatalogError(errorMessage(loadError));
         }
-      })
-      .finally(() => {
-        if (isCurrent) {
+      } finally {
+        isFetching = false;
+        if (isCurrent && showLoading) {
           setIsLoading(false);
         }
-      });
+      }
+    }
+
+    function refreshWhenVisible() {
+      if (document.visibilityState === "visible") {
+        void refreshCatalog(false);
+      }
+    }
+
+    void refreshCatalog(true);
+    const refreshTimer = window.setInterval(refreshWhenVisible, AUTO_REFRESH_INTERVAL_MS);
+    document.addEventListener("visibilitychange", refreshWhenVisible);
+    window.addEventListener("focus", refreshWhenVisible);
+    window.addEventListener(DATA_UPDATED_EVENT, refreshWhenVisible);
 
     return () => {
       isCurrent = false;
+      window.clearInterval(refreshTimer);
+      document.removeEventListener("visibilitychange", refreshWhenVisible);
+      window.removeEventListener("focus", refreshWhenVisible);
+      window.removeEventListener(DATA_UPDATED_EVENT, refreshWhenVisible);
     };
   }, [catalogPage, catalogSearch, token]);
 
   useEffect(() => {
-    if (firstCatalog.current) {
-      firstCatalog.current = false;
-      return;
-    }
     setMedicineId("");
     setCatalogPage(1);
     setCatalogSearch(debouncedCatalogSearch.trim());
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [debouncedCatalogSearch]);
 
   function invalidatePreview() {
@@ -98,6 +130,11 @@ export default function CashierPanel({
     setMedicineId("");
     setCatalogPage(1);
     setCatalogSearch(catalogSearchInput.trim());
+  }
+
+  function changeCatalogSearchInput(value: string) {
+    setCatalogSearchInput(value);
+    setMedicineId("");
   }
 
   function changeCatalogPage(page: number) {
@@ -195,6 +232,11 @@ export default function CashierPanel({
 
   return (
     <section>
+      {catalogError ? (
+        <p className="notice-error mb-4" role="alert">
+          Gagal memperbarui katalog: {catalogError}
+        </p>
+      ) : null}
       {error ? (
         <p className="notice-error mb-4" role="alert">
           {error}
@@ -214,10 +256,12 @@ export default function CashierPanel({
       ) : (
         <PosView
           cart={cart}
+          catalogSearch={catalogSearch}
           catalogLimit={catalogLimit}
           catalogPage={catalogPage}
           catalogSearchInput={catalogSearchInput}
           catalogTotal={catalogTotal}
+          catalogUpdatedAt={catalogUpdatedAt}
           isSubmitting={isSubmitting}
           isLoading={isLoading}
           knownMedicines={knownMedicines}
@@ -225,7 +269,7 @@ export default function CashierPanel({
           medicines={medicines}
           onAddToCart={addToCart}
           onCatalogPageChange={changeCatalogPage}
-          onCatalogSearchInputChange={setCatalogSearchInput}
+          onCatalogSearchInputChange={changeCatalogSearchInput}
           onCatalogSearchSubmit={submitCatalogSearch}
           onMedicineChange={setMedicineId}
           onQtyChange={setQty}

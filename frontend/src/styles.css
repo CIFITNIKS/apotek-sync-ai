@@ -158,6 +158,16 @@ body {
   background: var(--color-light-background);
 }
 
+.catalog-search-input::-webkit-search-cancel-button {
+  display: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.catalog-search-input::-ms-clear {
+  display: none;
+}
+
 @keyframes shimmer {
   0% {
     background-position: -400px 0;

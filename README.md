@@ -24,20 +24,24 @@ Backend dasar sudah mencakup autentikasi dan role, katalog obat, pemasok/kategor
 expiry, transaksi FEFO dengan idempotency, serta riwayat stok dan harga. Migration schema saat ini
 adalah **kontrak sementara untuk development dan pengujian sintetis**; tim perlu meninjau
 nama field, aturan penerimaan, serta keputusan invoice/expiry sebelum kontrak dipakai bersama atau
-production. API menyediakan ringkasan stok per obat/batch serta ringkasan penjualan per periode
-khusus Owner, termasuk rincian omzet bulanan untuk grafik perbandingan. UI menampilkan stok dan detail
-batch untuk Owner/Admin, dashboard omzet bulanan dengan pilihan satu tahun penuh (12 bulan) atau
-rentang bulan hingga 5 tahun. Grafik memakai ringkasan transaksi selesai dari database, bukan data
-visual statis; tersedia ekspor Excel (Ringkasan Omzet + sheet Pembukuan per bulan) dan cetak/simpan
-PDF untuk Owner. Dashboard menampilkan ikon kontekstual pada filter, ringkasan, dan aksi; riwayat
-transaksi Owner/Admin tetap tanpa HPP/modal. Insight Data Science belum terhubung.
+production. API menyediakan ringkasan stok per obat/batch, ringkasan penjualan per periode beserta
+rincian bulanan, endpoint insight, dan ekspor pembukuan.
 
-Frontend untuk login, pencarian master obat, validasi/penjualan kasir, struk rinci yang dapat dicetak,
-penerimaan batch, expiry, stok, riwayat transaksi Owner/Admin, ringkasan penjualan Owner, dan
-perubahan/riwayat harga sudah terhubung ke backend. Skema `analytics` (migration 003), endpoint
-insights/export, dan `POST /ai/chat` (proxy FastAPI) sudah tersedia di backend; isi tabel
-analytics oleh job Data Science, layanan FastAPI, serta integrasi end-to-end lainnya belum
-diimplementasikan. Karena itu repository belum merepresentasikan MVP seluruh tim yang selesai.
+Frontend menyediakan dashboard penjualan khusus Pemilik dengan grafik omzet bulanan, pilihan satu
+tahun penuh atau rentang hingga lima tahun, ekspor Excel, dan cetak/PDF. Dashboard Admin berfokus
+pada operasional, termasuk ringkasan transaksi, stok, batch kedaluwarsa, dan rekomendasi restock.
+Fitur lain yang terhubung mencakup login, POS kasir dan struk cetak, riwayat transaksi, pengelolaan
+master obat, penerimaan, stok, serta perubahan dan riwayat harga. Riwayat transaksi tidak
+menampilkan HPP/modal.
+Menu data yang sedang dibuka menerima pembaruan langsung melalui Server-Sent Events (SSE) setelah
+perubahan berhasil, termasuk transaksi, master obat, penerimaan, opname, dan aktivitas audit.
+Dashboard juga melakukan polling tiap 5 detik sebagai cadangan. Hub SSE saat ini berjalan di memori
+per proses backend; deployment dengan beberapa instance memerlukan kanal pub/sub bersama.
+
+Skema `analytics` (migration 003), endpoint insight/ekspor, dan `POST /ai/chat` (proxy ke FastAPI)
+tersedia di backend. Insight belum menyajikan hasil saat tabel analytics kosong; pengisian tabel
+oleh job Data Science dan layanan FastAPI eksternal belum tersedia. Karena itu repository belum
+merepresentasikan MVP seluruh tim yang selesai.
 
 Kontrak lintas tim (skema analytics, alur data, `POST /ai/chat`, taxonomy jawaban AI) terdokumentasi
 di [`agent/APOTEKSYNC_ERD_KONTRAK_v1.md`](./agent/APOTEKSYNC_ERD_KONTRAK_v1.md); pemberitahuan
@@ -102,6 +106,7 @@ Semua endpoint memakai prefix `/api/v1`.
 | --------------------- | ---------------------------------------------------------------------------------------------- | ------------------------------------------- |
 | Health                | `GET /health`, `GET /ready`                                                                    | Publik                                      |
 | Auth                  | `POST /auth/login`, `GET /auth/me`                                                             | Login publik; profil perlu Bearer JWT       |
+| Pembaruan langsung    | `GET /events`                                                                                  | Semua role terautentikasi (SSE)             |
 | Kategori              | `GET /categories`, `POST /categories`, `PATCH /categories/:id`                                 | Baca terautentikasi; ubah Owner/Admin       |
 | Pemasok               | `GET/POST /suppliers`, `PATCH /suppliers/:id`                                                  | Owner/Admin                                 |
 | Obat                  | `GET/POST /medicines`, `PATCH /medicines/:id`                                                  | Baca terautentikasi; ubah Owner/Admin       |
@@ -111,7 +116,7 @@ Semua endpoint memakai prefix `/api/v1`.
 | Stok inventori        | `GET /inventory/stock?page=1&limit=20`                                                         | Owner/Admin                                 |
 | Penjualan             | `POST /sales/validate`, `POST /sales`                                                          | Kasir; `POST /sales` wajib Idempotency-Key  |
 | Riwayat transaksi     | `GET /sales`, `GET /sales/:id`                                                                 | Owner/Admin; Kasir hanya transaksi miliknya |
-| Ringkasan penjualan   | `GET /sales/summary?from=YYYY-MM-DD&to=YYYY-MM-DD`                                             | Owner                                       |
+| Ringkasan penjualan   | `GET /sales/summary?from=YYYY-MM-DD&to=YYYY-MM-DD`                                             | Owner/Admin                                 |
 | Pergerakan stok       | `GET /sales/stock-movements`                                                                   | Owner/Admin                                 |
 | Insights Data Science | `GET /insights/top-selling`, `GET /insights/forecast`, `GET /insights/restock-recommendations` | Owner/Admin                                 |
 | Ekspor pembukuan      | `GET /export/pembukuan` (JSON), `GET /export/pembukuan.csv?from=YYYY-MM-DD&to=YYYY-MM-DD`      | Owner/Admin                                 |

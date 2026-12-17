@@ -1,6 +1,8 @@
 import request from "supertest";
+import { SignJWT } from "jose";
 import { describe, expect, it, vi } from "vitest";
 import { createApp } from "./app.js";
+import { RealtimeHub } from "./realtime/hub.js";
 import type { AuthRepository } from "./auth/types.js";
 import type { InventoryRepository } from "./inventory/types.js";
 import type { InsightsRepository } from "./insights/types.js";
@@ -10,6 +12,7 @@ const authRepository: AuthRepository = {
   findById: vi.fn(async () => null),
   findByUsername: vi.fn(async () => null),
   recordFailedLogin: vi.fn(async () => undefined),
+  recordLoginSuccess: vi.fn(async () => undefined),
 };
 const salesRepository: SalesRepository = {
   findMedicines: vi.fn(async () => []),
@@ -17,7 +20,7 @@ const salesRepository: SalesRepository = {
     id: "00000000-0000-4000-8000-000000000301",
     invoiceNo: "00000000-0000-4000-8000-000000000301",
     createdAt: "2026-12-06T10:00:00.000Z",
-    status: "selesai",
+    status: "selesai" as const,
     total: 0,
     isSynthetic: false,
     items: [],
@@ -65,15 +68,19 @@ const inventoryRepository: InventoryRepository = {
     invoiceNo: input.invoiceNo,
     items: [],
   })),
+  listReceipts: vi.fn(),
+  findReceiptById: vi.fn(),
+  createStockAdjustment: vi.fn(),
+  listStockMovements: vi.fn(),
   listExpiringBatches: vi.fn(async () => []),
 };
 const insightsRepository: InsightsRepository = {
   getTopSelling: vi.fn(async () => ({ available: false, generatedAt: null, items: [] })),
-  getForecast: vi.fn(async () => ({ available: false, generatedAt: null, items: [] })),
+  getForecast: vi.fn(async () => ({ available: false as const, generatedAt: null, items: [] })),
   getRestockRecommendations: vi.fn(async () => ({
-    available: false,
+    available: false as const,
     generatedAt: null,
-    items: [],
+    items: [] as const,
   })),
   getPembukuanRows: vi.fn(async () => []),
 };
@@ -135,5 +142,56 @@ describe("system endpoints", () => {
 
     expect(response.status).toBe(413);
     expect(response.body.error.code).toBe("VALIDATION_ERROR");
+  });
+
+  it("authenticates realtime clients and broadcasts successful data writes", async () => {
+    const userId = "00000000-0000-4000-8000-000000000401";
+    const jwtSecret = "0123456789abcdef0123456789abcdef";
+    const hub = new RealtimeHub();
+    const publish = vi.spyOn(hub, "publish");
+    const authenticatedRepository: AuthRepository = {
+      ...authRepository,
+      findById: vi.fn(async (id) =>
+        id === userId ? { id, name: "Admin", role: "admin" as const } : null,
+      ),
+    };
+    const app = createApp({
+      aiService: { serviceUrl: "", serviceToken: "", timeoutMs: 1_000 },
+      authRepository: authenticatedRepository,
+      checkDatabase: async () => undefined,
+      frontendOrigin: "http://localhost:5173",
+      insightsRepository,
+      inventoryRepository,
+      jwtSecret,
+      realtimeHub: hub,
+      salesRepository,
+    });
+    const token = await new SignJWT({})
+      .setProtectedHeader({ alg: "HS256" })
+      .setIssuer("apotek-sync-ai")
+      .setAudience("apotek-sync-ai-api")
+      .setSubject(userId)
+      .setIssuedAt()
+      .setExpirationTime("5m")
+      .sign(new TextEncoder().encode(jwtSecret));
+
+    const unauthenticated = await request(app).get("/api/v1/events");
+    expect(unauthenticated.status).toBe(401);
+
+    const invalidWrite = await request(app)
+      .post("/api/v1/categories")
+      .set("Authorization", `Bearer ${token}`)
+      .send({ name: "" });
+    expect(invalidWrite.status).toBe(400);
+    expect(publish).not.toHaveBeenCalled();
+
+    const response = await request(app)
+      .post("/api/v1/categories")
+      .set("Authorization", `Bearer ${token}`)
+      .send({ name: "Analgesik" });
+
+    expect(response.status).toBe(201);
+    expect(publish).toHaveBeenCalledOnce();
+    hub.closeAll();
   });
 });

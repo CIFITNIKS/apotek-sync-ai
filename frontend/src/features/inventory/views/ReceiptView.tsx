@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { api, type Supplier, type Medicine, type ReceiptListItem, type ReceiptDetail } from "../../../api";
 import { errorMessage, formatDateTime, formatCurrency } from "../../../format";
+import { useRealtimeRefresh } from "../../../hooks/useRealtimeUpdates";
 
 export type ReceiptViewProps = {
   token: string;
@@ -30,7 +31,8 @@ export function ReceiptView({ token, suppliers, medicines, isSubmitting, onSubmi
     try { const r = await api.listReceipts(token, p, limit); setReceipts(r.items); setTotal(r.total); setPage(r.page); }
     catch(e){ setErr(errorMessage(e)); }
   }
-  useEffect(()=>{ void loadReceipts(1); },[]); // eslint-disable-line
+  useRealtimeRefresh(() => loadReceipts(page));
+  useEffect(()=>{ void loadReceipts(1); },[]);
 
   function setItem(i:number, patch: Partial<ItemRow>) { setItems((cur)=>cur.map((r,idx)=> idx===i?{...r,...patch}:r)); }
   function addRow(){ setItems((cur)=>[...cur, emptyItem()]); }

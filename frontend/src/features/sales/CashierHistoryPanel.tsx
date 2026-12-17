@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { api, type SalesListResult } from "../../api";
 import { errorMessage } from "../../format";
 import { SalesHistoryView } from "../inventory/views/SalesHistoryView";
+import { useRealtimeRefresh } from "../../hooks/useRealtimeUpdates";
 
 export default function CashierHistoryPanel({ token }: { token: string }) {
   const [salesResult, setSalesResult] = useState<SalesListResult | null>(null);
@@ -18,7 +19,9 @@ export default function CashierHistoryPanel({ token }: { token: string }) {
     finally { setIsLoading(false); }
   }
 
-  useEffect(() => { void load(1); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  useRealtimeRefresh(() => load(salesPage));
+
+  useEffect(() => { void load(1); }, []);
 
   return (
     <div className="space-y-3">

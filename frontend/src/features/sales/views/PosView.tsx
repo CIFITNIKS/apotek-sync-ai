@@ -8,7 +8,9 @@ export type PosViewProps = {
   knownMedicines: Map<string, Medicine>;
   cart: SaleCartItem[];
   preview: ValidatedCart | null;
+  catalogSearch: string;
   catalogSearchInput: string;
+  catalogUpdatedAt: Date | null;
   catalogPage: number;
   catalogLimit: number;
   catalogTotal: number;
@@ -33,7 +35,9 @@ export function PosView({
   knownMedicines,
   cart,
   preview,
+  catalogSearch,
   catalogSearchInput,
+  catalogUpdatedAt,
   catalogPage,
   catalogLimit,
   catalogTotal,
@@ -56,9 +60,11 @@ export function PosView({
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1.3fr)_minmax(18rem,0.7fr)]">
       <CartPanel
         cart={cart}
+        catalogSearch={catalogSearch}
         catalogLimit={catalogLimit}
         catalogPage={catalogPage}
         catalogSearchInput={catalogSearchInput}
+        catalogUpdatedAt={catalogUpdatedAt}
         catalogTotal={catalogTotal}
         isLoading={isLoading}
         isSubmitting={isSubmitting}

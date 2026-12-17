@@ -20,6 +20,7 @@ import { SalesHistoryView } from "./views/SalesHistoryView";
 import { StockBatchView } from "./views/StockBatchView";
 import { AuditLogView } from "./views/AuditLogView";
 import { StockMovementView } from "./views/StockMovementView";
+import { useRealtimeRefresh } from "../../hooks/useRealtimeUpdates";
 
 export type ManagerTab = "dashboard" | "sales" | "master" | "receipt" | "stock" | "audit";
 
@@ -83,6 +84,46 @@ export default function ManagerPanel({
   const firstMed = useRef(true);
   const firstStock = useRef(true);
 
+  useRealtimeRefresh(async () => {
+    try {
+      if (activeTab === "sales") {
+        const result = await api.listSales(token, salesPage);
+        setSalesResult(result);
+        setSalesPage(result.page);
+      } else if (activeTab === "stock") {
+        const [stock, expiry] = await Promise.all([
+          api.listInventoryStock(token, debouncedStockSearch, stockPage),
+          api.listExpiringBatches(token, withinDays),
+        ]);
+        setStockResult(stock);
+        setStockPage(stock.page);
+        setExpiringBatches(expiry.items);
+      } else if (activeTab === "master" || activeTab === "receipt") {
+        const [categoryResult, supplierResult, medicineResult] = await Promise.all([
+          api.listCategories(token),
+          api.listSuppliers(token),
+          api.listMedicines(
+            token,
+            activeTab === "master" ? debouncedSearch : "",
+            activeTab === "master" ? medicinePage : 1,
+          ),
+        ]);
+        setCategories(categoryResult.items);
+        setSuppliers(supplierResult.items);
+        setMedicines(medicineResult.items);
+        setMedicinePage(medicineResult.page);
+        setMedicineLimit(medicineResult.limit);
+        setMedicineTotal(medicineResult.total);
+        if (priceHistoryMedicineId) {
+          const history = await api.listPriceHistory(token, priceHistoryMedicineId);
+          setPriceHistory(history.items);
+        }
+      }
+    } catch (refreshError: unknown) {
+      setError(errorMessage(refreshError));
+    }
+  });
+
   useEffect(() => {
     setError("");
     setSuccess("");
@@ -98,7 +139,6 @@ export default function ManagerPanel({
     if (activeTab === "master") {
       void loadMedicines(search, medicinePage);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeTab]);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -424,7 +464,6 @@ export default function ManagerPanel({
       return;
     }
     void loadMedicines(debouncedSearch, 1);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [debouncedSearch]);
 
   useEffect(() => {
@@ -433,7 +472,6 @@ export default function ManagerPanel({
       return;
     }
     void loadStock(debouncedStockSearch, 1);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [debouncedStockSearch]);
 
   async function submitPriceUpdate(event: FormEvent<HTMLFormElement>, medicineId: string) {

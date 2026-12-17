@@ -164,7 +164,12 @@ export interface AuditLog {
   metadata: Record<string, unknown>;
   createdAt: string;
 }
-export interface AuditListResult { items: AuditLog[]; page: number; limit: number; total: number; }
+export interface AuditListResult {
+  items: AuditLog[];
+  page: number;
+  limit: number;
+  total: number;
+}
 
 export interface ReceiptListItem {
   id: string;
@@ -177,11 +182,32 @@ export interface ReceiptListItem {
   itemCount: number;
   totalQty: number;
 }
-export interface ReceiptListResult { items: ReceiptListItem[]; page: number; limit: number; total: number; }
-export interface ReceiptDetail extends ReceiptListItem {
-  items: Array<{ medicineId:string; medicineName:string; unit:string; batchId:string; batchNumber:string; qty:number; unitCost:number; expiresOn:string; }>;
+export interface ReceiptListResult {
+  items: ReceiptListItem[];
+  page: number;
+  limit: number;
+  total: number;
 }
-export interface StockAdjustmentResult { batchId:string; medicineId:string; batchNumber:string; qtyBefore:number; qtyAfter:number; delta:number; }
+export interface ReceiptDetail extends ReceiptListItem {
+  items: Array<{
+    medicineId: string;
+    medicineName: string;
+    unit: string;
+    batchId: string;
+    batchNumber: string;
+    qty: number;
+    unitCost: number;
+    expiresOn: string;
+  }>;
+}
+export interface StockAdjustmentResult {
+  batchId: string;
+  medicineId: string;
+  batchNumber: string;
+  qtyBefore: number;
+  qtyAfter: number;
+  delta: number;
+}
 
 export interface SalesListResult {
   items: SaleSummary[];
@@ -268,9 +294,18 @@ export interface ReceiptInput {
   }>;
 }
 
-const apiBaseUrl =
-  (import.meta as ImportMeta & { env?: { VITE_API_BASE_URL?: string } }).env?.VITE_API_BASE_URL ??
-  "http://localhost:4000/api/v1";
+const apiBaseUrl = import.meta.env.VITE_API_BASE_URL ?? "http://localhost:4000/api/v1";
+
+export function connectRealtimeEvents(token: string, signal: AbortSignal): Promise<Response> {
+  return fetch(`${apiBaseUrl}/events`, {
+    headers: {
+      Accept: "text/event-stream",
+      Authorization: `Bearer ${token}`,
+    },
+    cache: "no-store",
+    signal,
+  });
+}
 
 async function request<T>(
   path: string,
@@ -278,6 +313,7 @@ async function request<T>(
   body?: unknown,
   method?: "GET" | "POST" | "PATCH",
   extraHeaders?: Record<string, string>,
+  cache?: RequestCache,
 ): Promise<T> {
   const headers = new Headers({ Accept: "application/json" });
   if (token) {
@@ -294,6 +330,7 @@ async function request<T>(
     method: method ?? (body === undefined ? "GET" : "POST"),
     headers,
     body: body === undefined ? undefined : JSON.stringify(body),
+    cache,
   });
   const responseText = await response.text();
   let payload: unknown;
@@ -349,7 +386,14 @@ export const api = {
     if (opts?.activeOnly) {
       params.set("activeOnly", "true");
     }
-    return request(`/medicines?${params.toString()}`, token);
+    return request(
+      `/medicines?${params.toString()}`,
+      token,
+      undefined,
+      "GET",
+      undefined,
+      "no-store",
+    );
   },
   async downloadPembukuanCsv(token: string, from: string, to: string): Promise<string> {
     const params = new URLSearchParams({ from, to });
@@ -414,12 +458,20 @@ export const api = {
   getReceipt(token: string, id: string): Promise<ReceiptDetail> {
     return request(`/receipts/${id}`, token);
   },
-  createStockAdjustment(token: string, input: { batchId: string; qtyPhysical: number; reason: string }): Promise<StockAdjustmentResult> {
+  createStockAdjustment(
+    token: string,
+    input: { batchId: string; qtyPhysical: number; reason: string },
+  ): Promise<StockAdjustmentResult> {
     return request("/stock-adjustments", token, input);
   },
-  listAuditLogs(token: string, params: Record<string, string | number | undefined> = {}): Promise<AuditListResult> {
+  listAuditLogs(
+    token: string,
+    params: Record<string, string | number | undefined> = {},
+  ): Promise<AuditListResult> {
     const q = new URLSearchParams();
-    Object.entries(params).forEach(([k, v]) => { if (v !== undefined && v !== "") q.set(k, String(v)); });
+    Object.entries(params).forEach(([k, v]) => {
+      if (v !== undefined && v !== "") q.set(k, String(v));
+    });
     const qs = q.toString();
     return request(`/audit/logs${qs ? `?${qs}` : ""}`, token);
   },
@@ -474,11 +526,28 @@ export const api = {
     }
     throw new Error(obj?.error?.message ?? `Permintaan gagal (HTTP ${response.status})`);
   },
-  async listStockMovements(token: string, page = 1, limit = 20) {
+  async listStockMovements(
+    token: string,
+    page = 1,
+    limit = 20,
+  ): Promise<{
+    items: Array<{
+      id: string;
+      medicineName: string;
+      batchNumber: string | null;
+      movementType: string;
+      qtyDelta: number;
+      reason: string | null;
+      refType: string | null;
+      actorName: string | null;
+      createdAt: string;
+    }>;
+    page: number;
+    limit: number;
+    total: number;
+  }> {
     const q = new URLSearchParams({ page: String(page), limit: String(limit) });
-    return request<{ items: { id:string; medicineName:string; batchNumber:string|null; movementType:string; qtyDelta:number; reason:string|null; refType:string|null; actorName:string|null; createdAt:string }[]; page:number; limit:number; total:number }>(
-      `/stock-movements?${q.toString()}`, token,
-    );
+    return request(`/stock-movements?${q.toString()}`, token);
   },
   validateSale(token: string, items: SaleCartItem[]): Promise<ValidatedCart> {
     return request("/sales/validate", token, { items });
