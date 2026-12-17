@@ -2,11 +2,63 @@
 
 Layanan percakapan berbasis AI untuk analitik operasional apotek, wawasan penjualan, pergerakan persediaan, dan rekomendasi pengadaan.
 
-**Program:** Dicoding Asah 2026 Capstone
-**Project Partner:** Apotek Gen Z
-**Service:** AI Service
-**Primary Language:** Python
-**API Framework:** FastAPI
+## Menjalankan Seluruh Aplikasi Secara Lokal
+
+Untuk menjalankan ApotekSync AI secara lokal, buka empat terminal PowerShell secara terpisah.
+
+### 1. Terminal 1 — Data Science API
+
+```powershell
+cd "C:\Users\ROG STRIX\Desktop\apotek-sync-ai\data-science"
+.\.venv\Scripts\Activate.ps1
+python -m uvicorn api.main:app --reload --port 8001
+```
+
+### 2. Terminal 2 — AI Service
+
+```powershell
+cd "C:\Users\ROG STRIX\Desktop\apotek-sync-ai\ai-service"
+.\.venv\Scripts\Activate.ps1
+python -m uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+```
+
+### 3. Terminal 3 — Express Backend
+
+```powershell
+cd "C:\Users\ROG STRIX\Desktop\apotek-sync-ai\backend"
+npm run dev
+```
+
+### 4. Terminal 4 — Frontend
+
+```powershell
+cd "C:\Users\ROG STRIX\Desktop\apotek-sync-ai\frontend"
+npm run dev
+```
+
+### Alamat Layanan Lokal
+
+| Layanan | URL |
+|---|---|
+| Frontend | http://localhost:5173 |
+| Express Backend | http://localhost:4000 |
+| AI Service | http://localhost:8000 |
+| Data Science API | http://localhost:8001 |
+
+**Catatan:**
+- Pastikan dependensi setiap layanan sudah terinstal.
+- Pastikan virtual environment Data Science dan AI Service sudah tersedia.
+- Pastikan konfigurasi environment variables sudah disiapkan.
+- Jalankan Data Science API terlebih dahulu agar AI Service dapat mengambil data analitik.
+- Jalankan seluruh layanan sebelum menguji aplikasi melalui frontend.
+
+---
+
+**Program:** Dicoding Asah 2026 Capstone  
+**Project Partner:** Apotek Gen Z  
+**Service:** AI Service  
+**Primary Language:** Python  
+**API Framework:** FastAPI  
 **Classifier Intent:** TF-IDF + Calibrated Linear SVM
 
 ## Kontributor
