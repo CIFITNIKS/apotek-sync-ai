@@ -1,6 +1,7 @@
 import cors from "cors";
 import express, { type Express } from "express";
 import helmet from "helmet";
+import { createAiContextRouter } from "./ai/context-routes.js";
 import { createAiRouter } from "./ai/routes.js";
 import { createAuditRouter } from "./audit/routes.js";
 import { createPgAuditRepository } from "./audit/repository.js";
@@ -84,6 +85,9 @@ export function createApp({
   });
 
   app.use(`${apiPrefix}/auth`, createAuthRouter(authService));
+  if (pool) {
+    app.use(apiPrefix, createAiContextRouter(pool, aiService.serviceToken));
+  }
   app.use(apiPrefix, createAiRouter(authService, aiService));
   app.use(`${apiPrefix}/sales`, createSalesRouter(authService, salesRepository));
   app.use(apiPrefix, createInventoryRouter(authService, inventoryRepository));

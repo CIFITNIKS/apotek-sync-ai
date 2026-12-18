@@ -1,9 +1,13 @@
-
 import logging
 import re
 
 from app.schemas.chat import ChatResponse
 from app.services.intent_classifier import classify_intent
+from app.services.backend_client import (
+    get_daily_sales,
+    get_expiring_batches,
+    get_realtime_stock,
+)
 from app.services.ds_client import (
     get_business_summary,
     get_product_catalog,
@@ -19,9 +23,18 @@ from app.services.response_formatter import (
     format_sales_trend,
     format_stock_movement,
     format_procurement_recommendation,
+    format_expiry_monitoring,
+    format_daily_sales,
+    format_realtime_stock,
 )
 
 logger = logging.getLogger(__name__)
+
+OPERATIONAL_INTENTS = {
+    "expiry_monitoring",
+    "daily_sales",
+    "realtime_stock",
+}
 
 
 def is_expiry_question(question: str) -> bool:
@@ -43,54 +56,81 @@ def is_expiry_question(question: str) -> bool:
     )
 
 
+def detect_operational_intent(question: str) -> str | None:
+    """Mendeteksi intent operasional real-time dari database (Backend API)."""
+
+    if is_expiry_question(question):
+        return "expiry_monitoring"
+
+    normalized = question.lower()
+
+    if any(
+        re.search(pattern, normalized)
+        for pattern in [
+            r"penjualan hari ini",
+            r"omzet hari ini",
+            r"transaksi hari ini",
+            r"ringkas(an)? penjualan hari ini",
+        ]
+    ):
+        return "daily_sales"
+
+    if any(
+        re.search(pattern, normalized)
+        for pattern in [
+            r"stok menipis",
+            r"stok habis",
+            r"stok kritis",
+            r"sisa stok",
+            r"cek stok",
+        ]
+    ):
+        return "realtime_stock"
+
+    return None
+
+
 async def process_chat(
     question: str,
     locale: str = "id-ID",
 ) -> ChatResponse:
     """
     Memproses pertanyaan pengguna melalui:
-    1. Intent classification
-    2. Validasi ambiguitas pertanyaan
-    3. Pengambilan data DS
-    4. Penyusunan respons secara deterministik
+1. Deteksi intent operasional & intent classification
+2. Validasi ambiguitas pertanyaan
+3. Pengambilan data DS / Backend API
+4. Penyusunan respons secara deterministik
     """
 
-    # 0. Tangani pertanyaan kedaluwarsa yang belum didukung
-    if is_expiry_question(question):
-        return ChatResponse(
-            status="not_implemented",
-            intent="expiry_monitoring",
-            confidence=1.0,
-            answer=(
-                "Maaf, data kedaluwarsa belum tersedia "
-                "saat ini."
-            ),
-            data=None,
-        )
+    # 0 & 1. Deteksi intent operasional (PostgreSQL via Backend) lalu fallback ke classifier DS
+    operational_intent = detect_operational_intent(question)
 
-    # 1. Klasifikasi pertanyaan
-    try:
-        classification = classify_intent(question)
+    if operational_intent:
+        intent = operational_intent
+        confidence = 1.0
+    else:
+        try:
+            classification = classify_intent(question)
 
-        intent = classification["intent"]
-        confidence = classification["confidence"]
+            intent = classification["intent"]
+            confidence = classification["confidence"]
 
-    except Exception:
-        logger.exception(
-            "Gagal menjalankan intent classifier."
-        )
+        except Exception:
+            logger.exception(
+                "Gagal menjalankan intent classifier."
+            )
 
-        return ChatResponse(
-            status="error",
-            intent="unknown",
-            confidence=0.0,
-            answer=(
-                "Maaf, sistem klasifikasi pertanyaan "
-                "sedang mengalami kendala."
-            ),
-            data=None,
-            error_code="INTENT_CLASSIFIER_ERROR",
-        )
+            return ChatResponse(
+                status="error",
+                intent="unknown",
+                confidence=0.0,
+                answer=(
+                    "Maaf, sistem klasifikasi pertanyaan "
+                    "sedang mengalami kendala."
+                ),
+                data=None,
+                error_code="INTENT_CLASSIFIER_ERROR",
+            )
 
     # 2. Tangani pertanyaan yang tidak didukung
     if intent == "unsupported":
@@ -142,6 +182,19 @@ async def process_chat(
         elif intent == "procurement_recommendation":
             context = await get_procurement_recommendation(limit=10)
 
+        elif intent == "expiry_monitoring":
+            context = await get_expiring_batches(days=90, limit=10)
+
+        elif intent == "daily_sales":
+            context = await get_daily_sales(limit=10)
+
+        elif intent == "realtime_stock":
+            context = await get_realtime_stock(
+                low_only=True,
+                threshold=20,
+                limit=10,
+            )
+
         else:
             return ChatResponse(
                 status="not_implemented",
@@ -155,8 +208,13 @@ async def process_chat(
             )
 
     except Exception:
+        is_operational = intent in OPERATIONAL_INTENTS
+        source_label = "Backend API" if is_operational else "DS"
+        error_code = "BACKEND_API_ERROR" if is_operational else "DS_API_ERROR"
+
         logger.exception(
-            "Gagal mengambil data DS untuk intent: %s",
+            "Gagal mengambil data %s untuk intent: %s",
+            source_label,
             intent,
         )
 
@@ -169,13 +227,13 @@ async def process_chat(
                 "Silakan coba kembali nanti."
             ),
             data=None,
-            error_code="DS_API_ERROR",
+            error_code=error_code,
         )
 
-    # 5. Validasi respons DS
+    # 5. Validasi respons
     if not isinstance(context, dict):
         logger.error(
-            "Format respons DS tidak valid untuk intent: %s",
+            "Format respons tidak valid untuk intent: %s",
             intent,
         )
 
@@ -207,6 +265,15 @@ async def process_chat(
 
         elif intent == "procurement_recommendation":
             answer = format_procurement_recommendation(context)
+
+        elif intent == "expiry_monitoring":
+            answer = format_expiry_monitoring(context)
+
+        elif intent == "daily_sales":
+            answer = format_daily_sales(context)
+
+        elif intent == "realtime_stock":
+            answer = format_realtime_stock(context)
 
         else:
             return ChatResponse(

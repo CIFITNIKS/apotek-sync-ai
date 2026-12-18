@@ -1,4 +1,3 @@
-
 def format_currency_idr(value: int | float) -> str:
     """Format angka menjadi mata uang Rupiah."""
     amount = int(value)
@@ -569,5 +568,150 @@ def format_procurement_recommendation(context: dict) -> str:
         "Produk berstatus check_data perlu diverifikasi datanya "
         "sebelum keputusan pemesanan dilakukan.",
     ])
+
+    return "\n".join(lines)
+
+
+def format_expiry_monitoring(context: dict) -> str:
+    """
+    Menyusun daftar batch obat mendekati kedaluwarsa secara deterministik
+    berdasarkan data real-time PostgreSQL melalui Backend API.
+    """
+
+    items = context.get("items", [])
+    days = context.get("window_days", 90)
+
+    if not isinstance(items, list):
+        raise ValueError("Format daftar batch kedaluwarsa tidak valid.")
+
+    if not items:
+        return (
+            f"Tidak ada batch obat dengan stok aktif yang kedaluwarsa "
+            f"dalam {format_number(days)} hari ke depan."
+        )
+
+    lines = [
+        f"DAFTAR BATCH OBAT MENDEKATI KEDALUWARSA (RENTANG {format_number(days)} HARI)",
+        "",
+    ]
+
+    for index, item in enumerate(items, start=1):
+        name = item.get("medicine_name", "Nama tidak tersedia")
+        unit = item.get("unit", "unit")
+        batch_number = item.get("batch_number", "-")
+        qty_on_hand = item.get("qty_on_hand", 0)
+        expires_on = item.get("expires_on", "-")
+        days_until_expiry = item.get("days_until_expiry", 0)
+
+        status = (
+            f"sudah lewat {format_number(abs(days_until_expiry))} hari"
+            if days_until_expiry < 0
+            else f"sisa {format_number(days_until_expiry)} hari"
+        )
+
+        lines.extend([
+            f"{index}. {name} (Batch {batch_number})",
+            f"   Stok: {format_number(qty_on_hand)} {unit}",
+            f"   Tanggal kedaluwarsa: {expires_on} ({status})",
+            "",
+        ])
+
+    lines.append(
+        "Catatan: Data batch dan tanggal kedaluwarsa diambil secara real-time dari database apotek."
+    )
+
+    return "\n".join(lines)
+
+
+def format_daily_sales(context: dict) -> str:
+    """
+    Menyusun ringkasan penjualan harian secara deterministik
+    berdasarkan data real-time PostgreSQL melalui Backend API.
+    """
+
+    sales_date = context.get("sales_date", "hari ini")
+    tx_count = context.get("transaction_count", 0)
+    revenue = context.get("total_revenue", 0)
+    units = context.get("total_units_sold", 0)
+    top_items = context.get("top_items", [])
+
+    if not isinstance(top_items, list):
+        raise ValueError("Format daftar item penjualan harian tidak valid.")
+
+    if tx_count == 0:
+        return f"Belum ada transaksi penjualan yang selesai pada tanggal {sales_date}."
+
+    lines = [
+        f"RINGKASAN PENJUALAN HARIAN ({sales_date})",
+        f"- Total transaksi: {format_number(tx_count)}",
+        f"- Total unit terjual: {format_number(units)}",
+        f"- Total omzet: {format_currency_idr(round(revenue))}",
+    ]
+
+    if top_items:
+        lines.extend([
+            "",
+            "OBAT TERLARIS HARI INI",
+        ])
+
+        for index, item in enumerate(top_items[:5], start=1):
+            name = item.get("medicine_name", "Nama tidak tersedia")
+            unit = item.get("unit", "unit")
+            qty_sold = item.get("qty_sold", 0)
+            item_revenue = item.get("revenue", 0)
+
+            lines.append(
+                f"{index}. {name} - {format_number(qty_sold)} {unit} "
+                f"({format_currency_idr(round(item_revenue))})"
+            )
+
+    lines.extend([
+        "",
+        "Catatan: Data penjualan diambil secara real-time dari database apotek.",
+    ])
+
+    return "\n".join(lines)
+
+
+def format_realtime_stock(context: dict) -> str:
+    """
+    Menyusun informasi stok obat real-time secara deterministik
+    berdasarkan data PostgreSQL melalui Backend API.
+    """
+
+    items = context.get("items", [])
+    threshold = context.get("threshold", 20)
+
+    if not isinstance(items, list):
+        raise ValueError("Format daftar stok real-time tidak valid.")
+
+    if not items:
+        return (
+            f"Tidak ada obat dengan stok di bawah atau sama dengan "
+            f"{format_number(threshold)} unit saat ini."
+        )
+
+    lines = [
+        f"DAFTAR STOK OBAT REAL-TIME (AMBANG <= {format_number(threshold)} UNIT)",
+        "",
+    ]
+
+    for index, item in enumerate(items, start=1):
+        name = item.get("medicine_name", "Nama tidak tersedia")
+        category = item.get("category_name", "Tidak tersedia")
+        unit = item.get("unit", "unit")
+        total_stock = item.get("total_stock", 0)
+        nearest_expiry = item.get("nearest_expiry") or "-"
+
+        lines.extend([
+            f"{index}. {name} ({category})",
+            f"   Sisa stok: {format_number(total_stock)} {unit}",
+            f"   Kedaluwarsa terdekat: {nearest_expiry}",
+            "",
+        ])
+
+    lines.append(
+        "Catatan: Data stok diambil secara real-time dari database apotek."
+    )
 
     return "\n".join(lines)

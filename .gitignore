@@ -23,3 +23,6 @@ __pycache__/
 .venv/
 venv/
 ai-service/experiments/intent_classification/artifacts/model_3_sentence_transformer_encoder/model.safetensors
+node_modules
+node_modules
+node_modules
