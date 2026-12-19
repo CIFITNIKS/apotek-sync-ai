@@ -7,11 +7,18 @@ def format_currency_idr(value: int | float) -> str:
 
 
 def format_number(value: int | float) -> str:
-    """Format angka tanpa desimal yang tidak diperlukan."""
-    if isinstance(value, float) and value.is_integer():
-        return str(int(value))
+    """Format angka dengan maksimal dua desimal dan tanpa noise floating-point."""
+    if isinstance(value, bool):
+        return str(value)
 
-    return str(value).replace(".", ",")
+    if isinstance(value, int):
+        return str(value)
+
+    rounded = round(float(value), 2)
+    if rounded.is_integer():
+        return str(int(rounded))
+
+    return f"{rounded:.2f}".rstrip("0").rstrip(".").replace(".", ",")
 
 
 def format_product_catalog(context: dict) -> str:
@@ -19,6 +26,8 @@ def format_product_catalog(context: dict) -> str:
     Membuat jawaban katalog produk secara deterministik
     berdasarkan respons DS.
 
+    Data yang tidak tersedia ditampilkan secara eksplisit,
+    tanpa menggagalkan seluruh respons katalog.
     Tidak mengklaim snapshot stok sebagai stok live.
     """
 
@@ -30,8 +39,8 @@ def format_product_catalog(context: dict) -> str:
     if not products:
         return "Belum ada produk dalam katalog."
 
-    period = context.get("period", "Tidak diketahui")
-    as_of = products[0].get("as_of", "Tidak diketahui")
+    period = context.get("period") or "Tidak diketahui"
+    as_of = products[0].get("as_of") or "Tidak diketahui"
 
     lines = [
         f"Berikut daftar produk dalam katalog periode {period}:",
@@ -39,22 +48,40 @@ def format_product_catalog(context: dict) -> str:
     ]
 
     for index, product in enumerate(products, start=1):
-        name = product.get("name", "Nama tidak tersedia")
-        category = product.get("category", "Tidak tersedia")
-        unit = product.get("unit", "Tidak tersedia")
+        if not isinstance(product, dict):
+            raise ValueError("Format data produk katalog tidak valid.")
+
+        name = product.get("name") or "Nama tidak tersedia"
+        category = product.get("category") or "Tidak tersedia"
+        unit = product.get("unit")
         price = product.get("price")
         total_sold = product.get("total_sold")
 
-        if price is None or total_sold is None:
-            raise ValueError(
-                f"Data harga atau penjualan produk {name} tidak tersedia."
-            )
+        unit_text = str(unit) if unit is not None and str(unit).strip() else "tidak diketahui"
+
+        if price is None:
+            price_text = "Belum tersedia"
+        else:
+            try:
+                price_text = format_currency_idr(price)
+            except (TypeError, ValueError, OverflowError):
+                price_text = "Belum tersedia"
+
+        if total_sold is None:
+            total_sold_text = "Tidak tersedia"
+        else:
+            try:
+                total_sold_text = format_number(total_sold)
+            except (TypeError, ValueError, OverflowError):
+                total_sold_text = "Tidak tersedia"
 
         lines.extend([
             f"{index}. {name}",
             f"   Kategori: {category}",
-            f"   Harga: {format_currency_idr(price)} per {unit}",
-            f"   Total terjual: {format_number(total_sold)} unit",
+            f"   Harga: {price_text}" + (
+                f" per {unit_text}" if price_text != "Belum tersedia" else ""
+            ),
+            f"   Total terjual: {total_sold_text} unit",
             "",
         ])
 
@@ -62,6 +89,7 @@ def format_product_catalog(context: dict) -> str:
         f"Catatan: Data katalog mengacu pada periode {period}.",
         f"Snapshot data terakhir: {as_of}.",
         "Informasi ini bukan konfirmasi ketersediaan stok secara real-time.",
+        "Keterangan 'Belum tersedia' atau 'Tidak tersedia' menunjukkan data tidak tercatat.",
     ])
 
     return "\n".join(lines)
@@ -122,7 +150,7 @@ def format_top_selling_products(context: dict) -> str:
     return "\n".join(lines)
 
 
-def format_sales_trend(context: dict) -> str:
+def format_sales_trend(context: dict, question: str | None = None) -> str:
     """
     Menyusun informasi tren penjualan secara deterministik
     berdasarkan respons Sales Trend dari DS.
@@ -143,6 +171,30 @@ def format_sales_trend(context: dict) -> str:
 
     if not points and not monthly:
         return "Belum ada data tren penjualan."
+
+    normalized_question = (question or "").lower()
+    asks_total_revenue = (
+        "total omzet" in normalized_question
+        or "omzet total" in normalized_question
+        or "berapa omzet" in normalized_question
+    )
+
+    if asks_total_revenue:
+        # Total dihitung dari agregat bulanan yang disediakan DS, bila tersedia.
+        monthly_revenues = [
+            item.get("revenue")
+            for item in monthly
+            if isinstance(item, dict) and item.get("revenue") is not None
+        ]
+        if monthly_revenues:
+            total_revenue = sum(float(value) for value in monthly_revenues)
+            return (
+                f"Total omzet penjualan apotek pada periode "
+                f"{context.get('period', 'data tersedia')} adalah "
+                f"{format_currency_idr(total_revenue)}.\\n"
+                "Perhitungan merupakan penjumlahan omzet pada data bulanan "
+                "yang dikembalikan Data Science API."
+            )
 
     lines = [
         "ANALISIS TREN PENJUALAN APOTEK",
