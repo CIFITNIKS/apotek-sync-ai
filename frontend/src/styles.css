@@ -161,6 +161,7 @@ body {
 .catalog-search-input::-webkit-search-cancel-button {
   display: none;
   -webkit-appearance: none;
+  -moz-appearance: none;
   appearance: none;
 }
 
@@ -389,4 +390,82 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+
+/* Chatbot Markdown Styling */
+.chat-markdown {
+  overflow-wrap: anywhere;
+}
+
+.chat-markdown p {
+  margin-bottom: 0.5rem;
+}
+
+.chat-markdown p:last-child {
+  margin-bottom: 0;
+}
+
+.chat-markdown strong {
+  font-weight: 700;
+}
+
+.chat-markdown ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+  margin: 0.5rem 0;
+}
+
+.chat-markdown ol {
+  list-style: decimal;
+  padding-left: 1.25rem;
+  margin: 0.5rem 0;
+}
+
+.chat-markdown li {
+  margin: 0.2rem 0;
+}
+
+.chat-markdown h1,
+.chat-markdown h2,
+.chat-markdown h3 {
+  font-weight: 700;
+  margin: 0.75rem 0 0.4rem;
+}
+
+.chat-markdown table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  margin: 0.75rem 0;
+}
+
+.chat-markdown th,
+.chat-markdown td {
+  border: 1px solid #d1d5db;
+  padding: 0.4rem 0.6rem;
+  text-align: left;
+}
+
+.chat-markdown th {
+  font-weight: 700;
+}
+
+.chat-markdown code {
+  border-radius: 4px;
+  background: rgb(0 0 0 / 7%);
+  padding: 2px 4px;
+}
+
+.chat-markdown pre {
+  overflow-x: auto;
+  border-radius: 8px;
+  background: rgb(0 0 0 / 7%);
+  padding: 0.75rem;
+}
+
+.chat-markdown pre code {
+  background: transparent;
+  padding: 0;
 }
