@@ -6,6 +6,7 @@ import { createApp } from "../app.js";
 import { AuthService } from "../auth/service.js";
 import type { AuthRepository, UserRole } from "../auth/types.js";
 import type { InventoryRepository } from "../inventory/types.js";
+import type { ForecastResult, RestockResult, TopSellingResult } from "../insights/types.js";
 import type { SalesRepository } from "../sales/types.js";
 import type { AiServiceConfig } from "./types.js";
 
@@ -63,6 +64,27 @@ const inventoryRepository: InventoryRepository = {
     invoiceNo: input.invoiceNo,
     items: [],
   })),
+  listReceipts: vi.fn(async ({ page, limit }) => ({
+    items: [],
+    page,
+    limit,
+    total: 0,
+  })),
+  findReceiptById: vi.fn(async () => null),
+  createStockAdjustment: vi.fn(async (input) => ({
+    batchId: input.batchId,
+    medicineId: "medicine-id",
+    batchNumber: "batch-number",
+    qtyBefore: 0,
+    qtyAfter: input.qtyPhysical,
+    delta: input.qtyPhysical,
+  })),
+  listStockMovements: vi.fn(async ({ page, limit }) => ({
+    items: [],
+    page,
+    limit,
+    total: 0,
+  })),
   listExpiringBatches: vi.fn(async () => []),
 };
 
@@ -71,9 +93,10 @@ const salesRepository: SalesRepository = {
   createSale: vi.fn(async () => ({
     id: "sale-id",
     invoiceNo: "sale-id",
-    status: "selesai",
+    status: "selesai" as const,
     total: 0,
     isSynthetic: false,
+    createdAt: "2025-01-01T00:00:00.000Z",
     items: [],
   })),
   listSales: vi.fn(async ({ page, limit }) => ({
@@ -140,22 +163,22 @@ async function createAiFixture(
     checkDatabase: async () => undefined,
     frontendOrigin: "http://localhost:5173",
     insightsRepository: {
-      getTopSelling: vi.fn(async () => ({
+      getTopSelling: vi.fn(async (_month: string, _limit: number): Promise<TopSellingResult> => ({
         available: false,
         generatedAt: null,
         items: [],
       })),
-      getForecast: vi.fn(async () => ({
+      getForecast: vi.fn(async (_month: string): Promise<ForecastResult> => ({
         available: false,
         generatedAt: null,
         items: [],
       })),
-      getRestockRecommendations: vi.fn(async () => ({
+      getRestockRecommendations: vi.fn(async (): Promise<RestockResult> => ({
         available: false,
         generatedAt: null,
         items: [],
       })),
-      getPembukuanRows: vi.fn(async () => []),
+      getPembukuanRows: vi.fn(async (_from: string, _to: string) => []),
     },
     inventoryRepository,
     jwtSecret,
@@ -216,7 +239,7 @@ describe("POST /ai/chat", () => {
   });
 
   it("proxies the question to FastAPI with the service token", async () => {
-    const fetchMock = vi.fn(async () => ({
+    const fetchMock = vi.fn(async (_url: string | URL | Request, _init?: RequestInit) => ({
       ok: true,
       status: 200,
       json: async () => ({
@@ -256,7 +279,6 @@ describe("POST /ai/chat", () => {
       "Content-Type": "application/json",
       "X-Service-Token": "secret-token",
     });
-
     expect(JSON.parse(init?.body as string)).toEqual({
       question: "Stok Paracetamol berapa?",
       userId,
