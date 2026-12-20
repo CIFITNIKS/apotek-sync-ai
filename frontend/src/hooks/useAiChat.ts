@@ -10,9 +10,9 @@ export type ChatMessage = {
 };
 
 const quickPrompts = [
-  "Ringkas penjualan hari ini",
+  "Ringkas tren penjualan bulanan",
+  "Produk apa yang paling laris?",
   "Obat apa yang perlu dipesan?",
-  "Batch mana yang hampir kedaluwarsa?",
 ];
 
 function friendly(
@@ -102,7 +102,7 @@ export function useAiChat(token: string) {
     {
       id: "welcome",
       role: "assistant",
-      text: "Halo! Saya asisten operasional ApotekSync. Tanyakan stok, penjualan, atau saran obat — saya jawab berdasarkan data sistem.",
+      text: "Halo! Saya asisten analitik ApotekSync. Tanyakan tren penjualan, produk terlaris, atau rekomendasi pengadaan berdasarkan data historis.",
       tone: "normal",
     },
   ]);

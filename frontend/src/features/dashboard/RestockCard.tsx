@@ -73,7 +73,7 @@ export function RestockCard({ token }: { token: string }) {
           Stok aman. Tidak ada obat yang perlu direstock saat ini.
         </p>
       ) : null}
-      {!loading && items.length > 0 ? (
+      {!loading && !error && items.length > 0 ? (
         <div className="overflow-x-auto">
           <table className="data-table min-w-[28rem]">
             <thead>

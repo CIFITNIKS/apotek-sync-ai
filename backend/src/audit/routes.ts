@@ -28,10 +28,10 @@ const recentSchema = Joi.object({
 export function createAuditRouter(authService: AuthService, repository: AuditRepository): Router {
   const router = Router();
   const authed = authenticate(authService);
-  router.use(authed);
 
   router.get(
     "/audit/logs",
+    authed,
     requireRoles("pemilik", "admin"),
     async (request, response, next) => {
       const { error, value } = listSchema.validate(request.query, {
@@ -51,6 +51,7 @@ export function createAuditRouter(authService: AuthService, repository: AuditRep
 
   router.get(
     "/audit/activity",
+    authed,
     requireRoles("pemilik", "admin"),
     async (request, response, next) => {
       const { error, value } = recentSchema.validate(request.query, {

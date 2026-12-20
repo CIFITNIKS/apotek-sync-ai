@@ -3990,17 +3990,17 @@
       "prob_sold_next_4w": 0.217
     },
     {
-      "name": "Mecobalamin 500 mg Injeksi (Infus)",
+      "name": "Metronidazole Infus",
       "category": "Cairan Infus",
-      "current_stock": 10,
+      "current_stock": 3,
       "days_since_last_sale": null,
       "movement_class": "dead",
       "prob_sold_next_4w": 0.215
     },
     {
-      "name": "Metronidazole Infus",
+      "name": "Mecobalamin 500 mg Injeksi (Infus)",
       "category": "Cairan Infus",
-      "current_stock": 3,
+      "current_stock": 10,
       "days_since_last_sale": null,
       "movement_class": "dead",
       "prob_sold_next_4w": 0.215
@@ -4126,17 +4126,17 @@
       "prob_sold_next_4w": 0.205
     },
     {
-      "name": "Nifedipin Tab (Dexa) (isi 100)",
+      "name": "Entrostop Herbal Anak",
       "category": "Tablet/Kapsul",
-      "current_stock": 20,
+      "current_stock": 6,
       "days_since_last_sale": null,
       "movement_class": "dead",
       "prob_sold_next_4w": 0.205
     },
     {
-      "name": "Entrostop Herbal Anak",
+      "name": "Nifedipin Tab (Dexa) (isi 100)",
       "category": "Tablet/Kapsul",
-      "current_stock": 6,
+      "current_stock": 20,
       "days_since_last_sale": null,
       "movement_class": "dead",
       "prob_sold_next_4w": 0.205
@@ -4230,17 +4230,17 @@
       "prob_sold_next_4w": 0.195
     },
     {
-      "name": "Santagesik 500 mg Tablet",
+      "name": "Tetracyline 500 mg Cap (Seles) (isi 100)",
       "category": "Tablet/Kapsul",
-      "current_stock": 20,
+      "current_stock": 10,
       "days_since_last_sale": null,
       "movement_class": "dead",
       "prob_sold_next_4w": 0.193
     },
     {
-      "name": "Tetracyline 500 mg Cap (Seles) (isi 100)",
+      "name": "Santagesik 500 mg Tablet",
       "category": "Tablet/Kapsul",
-      "current_stock": 10,
+      "current_stock": 20,
       "days_since_last_sale": null,
       "movement_class": "dead",
       "prob_sold_next_4w": 0.193
@@ -4422,6 +4422,14 @@
       "prob_sold_next_4w": 0.175
     },
     {
+      "name": "Scabimite CR 10 gr",
+      "category": "Topikal (krim/salep/gel)",
+      "current_stock": 2,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.174
+    },
+    {
       "name": "Vitacid CR 0.1% 20 gr",
       "category": "Topikal (krim/salep/gel)",
       "current_stock": 2,
@@ -4431,14 +4439,6 @@
     },
     {
       "name": "Dettol Antiseptic Liq 245 ml",
-      "category": "Topikal (krim/salep/gel)",
-      "current_stock": 2,
-      "days_since_last_sale": null,
-      "movement_class": "dead",
-      "prob_sold_next_4w": 0.174
-    },
-    {
-      "name": "Scabimite CR 10 gr",
       "category": "Topikal (krim/salep/gel)",
       "current_stock": 2,
       "days_since_last_sale": null,
@@ -4566,17 +4566,17 @@
       "prob_sold_next_4w": 0.159
     },
     {
-      "name": "Acyclovir CR 5% 5 gr",
+      "name": "Balsem Lang 10 gr",
       "category": "Topikal (krim/salep/gel)",
-      "current_stock": 5,
+      "current_stock": 3,
       "days_since_last_sale": null,
       "movement_class": "dead",
       "prob_sold_next_4w": 0.158
     },
     {
-      "name": "Balsem Lang 10 gr",
+      "name": "Acyclovir CR 5% 5 gr",
       "category": "Topikal (krim/salep/gel)",
-      "current_stock": 3,
+      "current_stock": 5,
       "days_since_last_sale": null,
       "movement_class": "dead",
       "prob_sold_next_4w": 0.158
@@ -4646,7 +4646,7 @@
       "prob_sold_next_4w": 0.152
     },
     {
-      "name": "Betahistine 6 mg",
+      "name": "Dexaharsen 0,75 mg",
       "category": "Tablet/Kapsul",
       "current_stock": 20,
       "days_since_last_sale": null,
@@ -4654,17 +4654,9 @@
       "prob_sold_next_4w": 0.152
     },
     {
-      "name": "Metamizole Sodium 50 mg",
+      "name": "Dexa M 0,75 mg",
       "category": "Tablet/Kapsul",
-      "current_stock": 10,
-      "days_since_last_sale": null,
-      "movement_class": "dead",
-      "prob_sold_next_4w": 0.152
-    },
-    {
-      "name": "Methoclopramide 10 mg",
-      "category": "Tablet/Kapsul",
-      "current_stock": 10,
+      "current_stock": 50,
       "days_since_last_sale": null,
       "movement_class": "dead",
       "prob_sold_next_4w": 0.152
@@ -4678,7 +4670,15 @@
       "prob_sold_next_4w": 0.152
     },
     {
-      "name": "Dexaharsen 0,75 mg",
+      "name": "Methoclopramide 10 mg",
+      "category": "Tablet/Kapsul",
+      "current_stock": 10,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.152
+    },
+    {
+      "name": "Betahistine 6 mg",
       "category": "Tablet/Kapsul",
       "current_stock": 20,
       "days_since_last_sale": null,
@@ -4686,9 +4686,9 @@
       "prob_sold_next_4w": 0.152
     },
     {
-      "name": "Dexa M 0,75 mg",
+      "name": "Metamizole Sodium 50 mg",
       "category": "Tablet/Kapsul",
-      "current_stock": 50,
+      "current_stock": 10,
       "days_since_last_sale": null,
       "movement_class": "dead",
       "prob_sold_next_4w": 0.152
@@ -4806,9 +4806,17 @@
       "prob_sold_next_4w": 0.143
     },
     {
-      "name": "Bisoprolol 5 mg",
+      "name": "Allupurinol 300 mg",
       "category": "Tablet/Kapsul",
-      "current_stock": 6,
+      "current_stock": null,
+      "days_since_last_sale": null,
+      "movement_class": "dead",
+      "prob_sold_next_4w": 0.142
+    },
+    {
+      "name": "Digoxine 0,25 mg",
+      "category": "Tablet/Kapsul",
+      "current_stock": 10,
       "days_since_last_sale": null,
       "movement_class": "dead",
       "prob_sold_next_4w": 0.142
@@ -4822,17 +4830,9 @@
       "prob_sold_next_4w": 0.142
     },
     {
-      "name": "Allupurinol 300 mg",
+      "name": "Bisoprolol 5 mg",
       "category": "Tablet/Kapsul",
-      "current_stock": null,
-      "days_since_last_sale": null,
-      "movement_class": "dead",
-      "prob_sold_next_4w": 0.142
-    },
-    {
-      "name": "Digoxine 0,25 mg",
-      "category": "Tablet/Kapsul",
-      "current_stock": 10,
+      "current_stock": 6,
       "days_since_last_sale": null,
       "movement_class": "dead",
       "prob_sold_next_4w": 0.142
@@ -4870,7 +4870,7 @@
       "prob_sold_next_4w": 0.141
     },
     {
-      "name": "Sakatonik ABC Grape",
+      "name": "Sakatonik ABC Orange",
       "category": "Vitamin/Suplemen",
       "current_stock": 2,
       "days_since_last_sale": null,
@@ -4878,7 +4878,7 @@
       "prob_sold_next_4w": 0.141
     },
     {
-      "name": "Sakatonik ABC Orange",
+      "name": "Sakatonik ABC Grape",
       "category": "Vitamin/Suplemen",
       "current_stock": 2,
       "days_since_last_sale": null,
@@ -4942,7 +4942,7 @@
       "prob_sold_next_4w": 0.137
     },
     {
-      "name": "Piracetam 800 mg",
+      "name": "Isosorbite Dinitrate 5 mg",
       "category": "Tablet/Kapsul",
       "current_stock": 10,
       "days_since_last_sale": null,
@@ -4950,7 +4950,7 @@
       "prob_sold_next_4w": 0.137
     },
     {
-      "name": "Isosorbite Dinitrate 5 mg",
+      "name": "Piracetam 800 mg",
       "category": "Tablet/Kapsul",
       "current_stock": 10,
       "days_since_last_sale": null,
@@ -4966,17 +4966,17 @@
       "prob_sold_next_4w": 0.136
     },
     {
-      "name": "Handscoon Steril 6,5 Safeglow",
+      "name": "Fiesta STRW (isi 3)",
       "category": "Alat Kesehatan",
-      "current_stock": 9,
+      "current_stock": 2,
       "days_since_last_sale": null,
       "movement_class": "dead",
       "prob_sold_next_4w": 0.136
     },
     {
-      "name": "Fiesta STRW (isi 3)",
+      "name": "Handscoon Steril 6,5 Safeglow",
       "category": "Alat Kesehatan",
-      "current_stock": 2,
+      "current_stock": 9,
       "days_since_last_sale": null,
       "movement_class": "dead",
       "prob_sold_next_4w": 0.136
@@ -4990,7 +4990,7 @@
       "prob_sold_next_4w": 0.135
     },
     {
-      "name": "Fiesta Max Dotted (isi 3)",
+      "name": "Fiesta Wet N Wild (isi 3)",
       "category": "Alat Kesehatan",
       "current_stock": 2,
       "days_since_last_sale": null,
@@ -4998,7 +4998,7 @@
       "prob_sold_next_4w": 0.135
     },
     {
-      "name": "Fiesta Wet N Wild (isi 3)",
+      "name": "Fiesta Max Dotted (isi 3)",
       "category": "Alat Kesehatan",
       "current_stock": 2,
       "days_since_last_sale": null,
@@ -5158,17 +5158,17 @@
       "prob_sold_next_4w": 0.124
     },
     {
-      "name": "Kealog In Orabase 5 gr",
+      "name": "Counterpain 60 gr",
       "category": "Topikal (krim/salep/gel)",
-      "current_stock": null,
+      "current_stock": 4,
       "days_since_last_sale": null,
       "movement_class": "dead",
       "prob_sold_next_4w": 0.123
     },
     {
-      "name": "Counterpain 60 gr",
+      "name": "Kealog In Orabase 5 gr",
       "category": "Topikal (krim/salep/gel)",
-      "current_stock": 4,
+      "current_stock": null,
       "days_since_last_sale": null,
       "movement_class": "dead",
       "prob_sold_next_4w": 0.123
@@ -5382,17 +5382,17 @@
       "prob_sold_next_4w": 0.105
     },
     {
-      "name": "Bisturi",
+      "name": "Kapas Pembalut One Med25 gr",
       "category": "Alat Kesehatan",
-      "current_stock": 20,
+      "current_stock": null,
       "days_since_last_sale": null,
       "movement_class": "dead",
       "prob_sold_next_4w": 0.104
     },
     {
-      "name": "Kapas Pembalut One Med25 gr",
+      "name": "Bisturi",
       "category": "Alat Kesehatan",
-      "current_stock": null,
+      "current_stock": 20,
       "days_since_last_sale": null,
       "movement_class": "dead",
       "prob_sold_next_4w": 0.104
@@ -5486,17 +5486,17 @@
       "prob_sold_next_4w": 0.097
     },
     {
-      "name": "Catgut Chrom 4/0 + Jarum",
+      "name": "Handscoon Steril PP 6,5 Safeglow",
       "category": "Alat Kesehatan",
-      "current_stock": 10,
+      "current_stock": null,
       "days_since_last_sale": null,
       "movement_class": "dead",
       "prob_sold_next_4w": 0.097
     },
     {
-      "name": "Handscoon Steril PP 6,5 Safeglow",
+      "name": "Catgut Chrom 4/0 + Jarum",
       "category": "Alat Kesehatan",
-      "current_stock": null,
+      "current_stock": 10,
       "days_since_last_sale": null,
       "movement_class": "dead",
       "prob_sold_next_4w": 0.097
@@ -5510,7 +5510,7 @@
       "prob_sold_next_4w": 0.097
     },
     {
-      "name": "Cotrimoxazole Susp 60 ml",
+      "name": "Ambroxol Syr 15 mg/5 ml 60 ml",
       "category": "Sirup/Suspensi",
       "current_stock": 10,
       "days_since_last_sale": null,
@@ -5518,7 +5518,7 @@
       "prob_sold_next_4w": 0.097
     },
     {
-      "name": "Ambroxol Syr 15 mg/5 ml 60 ml",
+      "name": "Cotrimoxazole Susp 60 ml",
       "category": "Sirup/Suspensi",
       "current_stock": 10,
       "days_since_last_sale": null,
@@ -5542,17 +5542,17 @@
       "prob_sold_next_4w": 0.093
     },
     {
-      "name": "Masker Bedah Karetblack 50s Onemed",
+      "name": "Elastis Bandage",
       "category": "Alat Kesehatan",
-      "current_stock": 3,
+      "current_stock": 1,
       "days_since_last_sale": null,
       "movement_class": "dead",
       "prob_sold_next_4w": 0.093
     },
     {
-      "name": "Elastis Bandage",
+      "name": "Masker Bedah Karetblack 50s Onemed",
       "category": "Alat Kesehatan",
-      "current_stock": 1,
+      "current_stock": 3,
       "days_since_last_sale": null,
       "movement_class": "dead",
       "prob_sold_next_4w": 0.093
@@ -5606,7 +5606,7 @@
       "prob_sold_next_4w": 0.092
     },
     {
-      "name": "Andasida Doen Susp 60 ml",
+      "name": "Anakonidin Syr 60 ml",
       "category": "Sirup/Suspensi",
       "current_stock": null,
       "days_since_last_sale": null,
@@ -5614,7 +5614,7 @@
       "prob_sold_next_4w": 0.092
     },
     {
-      "name": "Bodrex FB Berdahak Syr 60 ml",
+      "name": "Bodrex FB PE Tdk Berdahak Syr 60 ml",
       "category": "Sirup/Suspensi",
       "current_stock": 3,
       "days_since_last_sale": null,
@@ -5630,7 +5630,7 @@
       "prob_sold_next_4w": 0.092
     },
     {
-      "name": "Bodrex FB PE Tdk Berdahak Syr 60 ml",
+      "name": "Bodrex FB Berdahak Syr 60 ml",
       "category": "Sirup/Suspensi",
       "current_stock": 3,
       "days_since_last_sale": null,
@@ -5638,7 +5638,7 @@
       "prob_sold_next_4w": 0.092
     },
     {
-      "name": "Anakonidin Syr 60 ml",
+      "name": "Andasida Doen Susp 60 ml",
       "category": "Sirup/Suspensi",
       "current_stock": null,
       "days_since_last_sale": null,

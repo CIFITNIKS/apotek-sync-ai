@@ -96,6 +96,25 @@ Password tidak ditampilkan atau disimpan ke source control. Seed akun demo ditol
 `NODE_ENV=production`, dan tidak akan menimpa akun non-sintetis. Jangan jalankan seed atau migration
 pada database bersama/production tanpa review.
 
+Untuk demo terintegrasi, jalankan layanan Data Science dan AI di dua terminal PowerShell tambahan
+dari root repository:
+
+```powershell
+# Terminal Data Science
+Set-Location data-science
+.\.venv\Scripts\python.exe -m uvicorn api.main:app --host 127.0.0.1 --port 8001
+
+# Terminal AI (terminal terpisah)
+Set-Location ai-service
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+Pastikan `AI_SERVICE_URL` di `.env` menunjuk ke `http://localhost:8000/chat` dan
+`DS_API_BASE_URL` di `ai-service/.env` menunjuk ke `http://127.0.0.1:8001/api/v1/ds`.
+Sebelum demo, pastikan `GET http://localhost:4000/api/v1/health` memberi status `ok` dan
+`GET http://localhost:4000/api/v1/ready` memberi status `ready`. Jangan gunakan pertanyaan AI
+tentang omzet hari ini, stok live, atau kedaluwarsa; fitur AI saat ini menjawab analitik historis.
+
 Untuk menghentikan database lokal: `npm run db:down`.
 
 ## Endpoint backend

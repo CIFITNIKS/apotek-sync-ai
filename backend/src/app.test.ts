@@ -2,6 +2,7 @@ import request from "supertest";
 import { SignJWT } from "jose";
 import { describe, expect, it, vi } from "vitest";
 import { createApp } from "./app.js";
+import { Pool } from "pg";
 import { RealtimeHub } from "./realtime/hub.js";
 import type { AuthRepository } from "./auth/types.js";
 import type { InventoryRepository } from "./inventory/types.js";
@@ -85,7 +86,7 @@ const insightsRepository: InsightsRepository = {
   getPembukuanRows: vi.fn(async () => []),
 };
 
-function createTestApp(checkDatabase: () => Promise<void>) {
+function createTestApp(checkDatabase: () => Promise<void>, pool?: Pool) {
   return createApp({
     aiService: { serviceUrl: "", serviceToken: "", timeoutMs: 1_000 },
     authRepository,
@@ -95,6 +96,7 @@ function createTestApp(checkDatabase: () => Promise<void>) {
     inventoryRepository,
     jwtSecret: "0123456789abcdef0123456789abcdef",
     salesRepository,
+    pool,
   });
 }
 
@@ -122,6 +124,19 @@ describe("system endpoints", () => {
       status: 503,
       body: { status: "not_ready" },
     });
+  });
+
+  it("keeps health and readiness public when audit routes are mounted", async () => {
+    const pool = new Pool();
+    try {
+      const app = createTestApp(async () => undefined, pool);
+
+      expect((await request(app).get("/api/v1/health")).status).toBe(200);
+      expect((await request(app).get("/api/v1/ready")).status).toBe(200);
+      expect((await request(app).get("/api/v1/audit/logs")).status).toBe(401);
+    } finally {
+      await pool.end();
+    }
   });
 
   it("returns a validation error for malformed JSON", async () => {

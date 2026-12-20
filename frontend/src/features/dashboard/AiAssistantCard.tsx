@@ -13,12 +13,11 @@ export function AiAssistantCard({ token }: { token: string }) {
         <div>
           <h3 className="panel-title">Tanya Asisten AI</h3>
           <p className="mt-1 text-sm text-light-on-surface-variant">
-            Tanyakan omzet, stok, atau saran restock. Jawaban berdasarkan data apotek.
+            Tanyakan tren omzet, produk terlaris, atau rekomendasi pengadaan dari data historis.
           </p>
         </div>
-        <span className="ml-auto inline-flex items-center gap-1.5 rounded-full bg-light-secondary-container px-2.5 py-1 text-[11px] font-semibold text-light-primary">
-          <span className="size-1.5 rounded-full bg-success" />
-          Online
+        <span className="ml-auto inline-flex items-center rounded-full bg-light-surface-container-high px-2.5 py-1 text-[11px] font-semibold text-light-on-surface-variant">
+          Snapshot DS
         </span>
       </div>
       <div className="min-h-0 flex-1">

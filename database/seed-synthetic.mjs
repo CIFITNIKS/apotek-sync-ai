@@ -27,16 +27,12 @@ const ids = {
   receiptItemA1: "00000000-0000-4000-8000-000000000411",
   receiptItemA2: "00000000-0000-4000-8000-000000000412",
   receiptItemB: "00000000-0000-4000-8000-000000000413",
-  userOwner: "00000000-0000-4000-8000-000000000414",
-  userAdmin: "00000000-0000-4000-8000-000000000415",
-  userCashier: "00000000-0000-4000-8000-000000000416",
 };
 
 const client = await pool.connect();
 try {
   await client.query("BEGIN");
   const disabledPasswordHash = await bcrypt.hash(randomBytes(32).toString("base64url"), 12);
-  const testingPasswordHash = await bcrypt.hash("12345", 12);
   await client.query(
     `INSERT INTO users (id, name, username, password_hash, role, is_active, is_synthetic)
      VALUES ($1, 'Seed Sistem [SINTETIS]', 'synthetic_seed_system', $2, 'admin', false, true)
@@ -44,18 +40,10 @@ try {
     [ids.systemUser, disabledPasswordHash],
   );
   await client.query(
-    `INSERT INTO users (id, name, username, password_hash, role, is_active, is_synthetic)
-     VALUES
-       ($1, 'Owner Testing [SINTETIS]', 'owner', $4, 'pemilik', true, true),
-       ($2, 'Admin Testing [SINTETIS]', 'admin', $4, 'admin', true, true),
-       ($3, 'Kasir Testing [SINTETIS]', 'kasir', $4, 'kasir', true, true)
-     ON CONFLICT (username) DO UPDATE
-       SET name = EXCLUDED.name,
-           password_hash = EXCLUDED.password_hash,
-           role = EXCLUDED.role,
-           is_active = EXCLUDED.is_active,
-           is_synthetic = EXCLUDED.is_synthetic`,
-    [ids.userOwner, ids.userAdmin, ids.userCashier, testingPasswordHash],
+    `UPDATE users
+     SET is_active = false, password_hash = $1
+     WHERE username = ANY($2::text[]) AND is_synthetic = true AND is_active = true`,
+    [disabledPasswordHash, ["owner", "admin", "kasir"]],
   );
   await client.query(
     `INSERT INTO categories (id, name)
@@ -134,7 +122,7 @@ try {
     [ids.receipt, ids.systemUser, [ids.batchA, ids.batchA2, ids.batchBExpired]],
   );
   await client.query("COMMIT");
-  log("Synthetic local fixtures are ready. No real pharmacy data was added.");
+  log("Synthetic local fixtures are ready. No login accounts or real pharmacy data were added.");
 } catch (error) {
   await client.query("ROLLBACK");
   throw error;

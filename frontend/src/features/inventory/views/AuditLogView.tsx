@@ -23,10 +23,10 @@ export function AuditLogView({ token }: { token: string }) {
   const [error, setError] = useState("");
   const limit = 20;
 
-  async function load(p = page) {
+  async function load(p = page, filters = { action, from, to }) {
     setLoading(true); setError("");
     try {
-      const r = await api.listAuditLogs(token, { page: p, limit, action: action || undefined, from: from || undefined, to: to || undefined });
+      const r = await api.listAuditLogs(token, { page: p, limit, action: filters.action || undefined, from: filters.from || undefined, to: filters.to || undefined });
       setItems(r.items); setTotal(r.total); setPage(r.page);
     } catch (e) { setError(errorMessage(e)); }
     finally { setLoading(false); }
@@ -52,7 +52,7 @@ export function AuditLogView({ token }: { token: string }) {
         <label className="field-label">Dari <input className="field" type="date" value={from} onChange={(e)=>setFrom(e.target.value)} /></label>
         <label className="field-label">Sampai <input className="field" type="date" value={to} onChange={(e)=>setTo(e.target.value)} /></label>
         <button className="button-primary" type="submit">Terapkan</button>
-        <button className="button-secondary" type="button" onClick={()=>{setAction("");setFrom("");setTo("");}}>Reset</button>
+        <button className="button-secondary" type="button" onClick={()=>{setAction("");setFrom("");setTo("");void load(1,{action:"",from:"",to:""});}}>Reset</button>
       </form>
       {error ? <p className="notice-error mt-3" role="alert">{error}</p> : null}
       <div className="mt-4 overflow-x-auto">
