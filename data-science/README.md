@@ -9,7 +9,7 @@ dasbor Streamlit → API + file JSON untuk tim Full-stack dan Gen AI.
 
 | Link | |
 |---|---|
-| Dasbor | `https://<nama-app>.streamlit.app` *(isi setelah deploy, lihat [DEPLOY.md](DEPLOY.md))* |
+| Dasbor | `https://apotek-sync-ai-fbycdnxuj7een5otdybzzd.streamlit.app/` 
 | API (Swagger) | `https://<url-api>/docs` *(isi setelah deploy)* |
 | Notebook | [`notebooks/ApotekSync_DS.ipynb`](notebooks/ApotekSync_DS.ipynb) |
 | Kontrak data | [`DATA_CONTRACT.md`](DATA_CONTRACT.md) |
