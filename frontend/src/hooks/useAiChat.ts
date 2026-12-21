@@ -10,6 +10,7 @@ export type ChatMessage = {
 };
 
 const quickPrompts = [
+  "Halo, apa kabar?",
   "Ringkas penjualan hari ini",
   "Obat apa yang perlu dipesan?",
   "Batch mana yang hampir kedaluwarsa?",

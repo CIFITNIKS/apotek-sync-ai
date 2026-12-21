@@ -24,7 +24,10 @@
     "db:seed": "dotenv -e .env -- node database/seed-synthetic.mjs",
     "db:seed:demo-users": "dotenv -e .env -- node database/seed-demo-users.mjs",
     "db:import-apotek": "dotenv -e .env -- node database/import-apotek.mjs",
-    "data:synthetic:generate": "node data/synthetic/generate-sales-daily.mjs"
+    "data:synthetic:generate": "node data/synthetic/generate-sales-daily.mjs",
+    "stack:up": "docker compose up -d --build",
+    "stack:down": "docker compose down",
+    "stack:logs": "docker compose logs -f"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

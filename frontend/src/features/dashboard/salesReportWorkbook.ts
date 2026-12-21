@@ -1,5 +1,8 @@
+import { jsPDF } from "jspdf";
+import autoTable from "jspdf-autotable";
 import * as XLSX from "xlsx-js-style";
 import type { MonthlySalesSummary, PembukuanRow, SalesSummary } from "../../api";
+import { formatCurrency } from "../../format";
 
 interface StyledCell {
   v: string | number;
@@ -237,5 +240,99 @@ export function downloadSalesReportWorkbook(
 ): string {
   const { fileName, workbook } = createSalesReportWorkbook(summary, months, pembukuanRows);
   XLSX.writeFile(workbook, fileName, { compression: true });
+  return fileName;
+}
+
+function pdfMoney(value: number): string {
+  return formatCurrency(value).replace(/\u00a0/g, " ");
+}
+
+export function downloadSalesReportPdf(
+  summary: SalesSummary,
+  months: MonthlySalesSummary[],
+  pembukuanRows: PembukuanRow[],
+): string {
+  const doc = new jsPDF({ format: "a4", orientation: "landscape", unit: "mm" });
+  const fileName = `laporan-omzet-${summary.from}-${summary.to}.pdf`;
+  const maxDetailRows = 5000;
+  const shownRows = pembukuanRows.slice(0, maxDetailRows);
+
+  doc.setFontSize(16);
+  doc.text("Laporan Omzet Apotek", 14, 15);
+  doc.setFontSize(10);
+  doc.text(`Periode: ${formatDate(summary.from)} - ${formatDate(summary.to)}`, 14, 22);
+  doc.text(`Sumber data: ${getDataSourceLabel(summary.dataSource)}`, 14, 27);
+  doc.text(
+    `Total omzet: ${pdfMoney(summary.revenue)} | Transaksi: ${summary.transactionCount} | Unit: ${summary.unitsSold}`,
+    14,
+    32,
+  );
+
+  autoTable(doc, {
+    startY: 37,
+    head: [["Bulan", "Transaksi", "Unit", "Omzet", "HPP", "Laba kotor"]],
+    body: months.map((month) => [
+      formatMonth(month.month),
+      String(month.transactionCount),
+      String(month.unitsSold),
+      pdfMoney(month.revenue),
+      pdfMoney(month.cogs),
+      pdfMoney(month.grossProfit),
+    ]),
+    foot: [[
+      "TOTAL",
+      String(summary.transactionCount),
+      String(summary.unitsSold),
+      pdfMoney(summary.revenue),
+      pdfMoney(summary.cogs),
+      pdfMoney(summary.grossProfit),
+    ]],
+    theme: "grid",
+    headStyles: { fillColor: [15, 118, 110] },
+    footStyles: { fillColor: [229, 245, 242], textColor: [15, 58, 53] },
+    styles: { fontSize: 9, cellPadding: 2 },
+    columnStyles: {
+      0: { cellWidth: 50 },
+      3: { halign: "right" },
+      4: { halign: "right" },
+      5: { halign: "right" },
+    },
+  });
+
+  const afterSummary = (doc as jsPDF & { lastAutoTable?: { finalY: number } }).lastAutoTable?.finalY ?? 37;
+
+  autoTable(doc, {
+    startY: afterSummary + 8,
+    head: [["Tanggal", "Nama obat", "Terjual", "Sisa stok", "Pemasukan"]],
+    body: shownRows.map((row) => [
+      formatDate(row.tanggal),
+      row.namaObat,
+      String(row.terjual),
+      String(row.sisaStok),
+      pdfMoney(row.pemasukan),
+    ]),
+    theme: "striped",
+    headStyles: { fillColor: [15, 118, 110] },
+    styles: { fontSize: 8, cellPadding: 1.5 },
+    columnStyles: {
+      0: { cellWidth: 30 },
+      1: { cellWidth: 75 },
+      2: { halign: "right", cellWidth: 24 },
+      3: { halign: "right", cellWidth: 24 },
+      4: { halign: "right" },
+    },
+  });
+
+  const afterDetail = (doc as jsPDF & { lastAutoTable?: { finalY: number } }).lastAutoTable?.finalY ?? 60;
+  doc.setFontSize(8);
+  doc.text(
+    pembukuanRows.length > maxDetailRows
+      ? `Menampilkan ${maxDetailRows} baris pertama dari ${pembukuanRows.length} baris pembukuan.`
+      : `Total ${pembukuanRows.length} baris pembukuan.`,
+    14,
+    afterDetail + 6,
+  );
+  doc.text(`Dicetak ${new Date().toLocaleString("id-ID")}`, 14, doc.internal.pageSize.getHeight() - 7);
+  doc.save(fileName);
   return fileName;
 }

@@ -12,6 +12,7 @@ const userId = "c371b03c-01cb-4d18-83ec-3189812e9dd9";
 const categoryId = "00000000-0000-4000-8000-000000000101";
 const supplierId = "00000000-0000-4000-8000-000000000102";
 const medicineId = "00000000-0000-4000-8000-000000000103";
+const batchId = "00000000-0000-4000-8000-000000000105";
 
 async function createInventoryFixture(role: UserRole = "admin") {
   const account = {
@@ -56,6 +57,25 @@ async function createInventoryFixture(role: UserRole = "admin") {
       invoiceNo: input.invoiceNo,
       items: [],
     })),
+    listReceipts: vi.fn(async ({ page, limit }) => ({ items: [], page, limit, total: 0 })),
+    findReceiptById: vi.fn(async () => null),
+    createStockAdjustment: vi.fn(async (input) => ({
+      batchId: input.batchId,
+      medicineId,
+      batchNumber: "BATCH-UJI",
+      qtyBefore: input.qtyPhysical,
+      qtyAfter: input.qtyPhysical,
+      delta: 0,
+    })),
+    updateBatchExpiry: vi.fn(async (id, input) => ({
+      batchId: id,
+      medicineId,
+      batchNumber: "BATCH-UJI",
+      expiresOnBefore: "2027-01-31",
+      expiresOnAfter: input.expiresOn,
+      changed: true,
+    })),
+    listStockMovements: vi.fn(async ({ page, limit }) => ({ items: [], page, limit, total: 0 })),
     listExpiringBatches: vi.fn(async () => []),
   };
   const salesRepository: SalesRepository = {
@@ -337,6 +357,47 @@ describe("inventory endpoints", () => {
 
     expect(response.status).toBe(403);
     expect(inventoryRepository.listExpiringBatches).not.toHaveBeenCalled();
+  });
+
+  it("updates batch expiry with a reason for managers", async () => {
+    const { accessToken, app, inventoryRepository } = await createInventoryFixture("admin");
+
+    const response = await request(app)
+      .patch(`/api/v1/batches/${batchId}/expiry`)
+      .set("Authorization", `Bearer ${accessToken}`)
+      .send({ expiresOn: "2028-01-31", reason: "Koreksi label pabrik" });
+
+    expect(response.status).toBe(200);
+    expect(inventoryRepository.updateBatchExpiry).toHaveBeenCalledWith(
+      batchId,
+      { expiresOn: "2028-01-31", reason: "Koreksi label pabrik" },
+      userId,
+    );
+  });
+
+  it("rejects batch expiry updates without a reason", async () => {
+    const { accessToken, app, inventoryRepository } = await createInventoryFixture("admin");
+
+    const response = await request(app)
+      .patch(`/api/v1/batches/${batchId}/expiry`)
+      .set("Authorization", `Bearer ${accessToken}`)
+      .send({ expiresOn: "2028-01-31" });
+
+    expect(response.status).toBe(400);
+    expect(response.body.error.code).toBe("VALIDATION_ERROR");
+    expect(inventoryRepository.updateBatchExpiry).not.toHaveBeenCalled();
+  });
+
+  it("limits batch expiry updates to owners and admins", async () => {
+    const { accessToken, app, inventoryRepository } = await createInventoryFixture("kasir");
+
+    const response = await request(app)
+      .patch(`/api/v1/batches/${batchId}/expiry`)
+      .set("Authorization", `Bearer ${accessToken}`)
+      .send({ expiresOn: "2028-01-31", reason: "Koreksi label pabrik" });
+
+    expect(response.status).toBe(403);
+    expect(inventoryRepository.updateBatchExpiry).not.toHaveBeenCalled();
   });
 
   it("returns paginated stock per medicine and batch to managers", async () => {

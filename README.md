@@ -6,6 +6,27 @@ penerimaan, menjaga stok per batch, memantau kedaluwarsa, serta menyediakan lapo
 Project Plan yang disetujui menjadi acuan scope, jadwal, dan PIC; PRD v4.0 menjelaskan kebutuhan
 dan kriteria penerimaan.
 
+## Panduan penggunaan (tautan langsung)
+
+Panduan lengkap untuk Pemilik, Admin, dan Kasir tersedia dalam satu dokumen, mulai dari membuka
+aplikasi, mencatat penerimaan, melakukan transaksi, sampai membaca hasil laporan dan jawaban
+asisten AI:
+
+- **[Dokumen guideline: Panduan Penggunaan ApotekSync AI (PDF)](./docs/panduan-penggunaan/Panduan-Penggunaan-ApotekSync-AI.pdf)**
+- **[Versi README dan daftar tangkapan layar](./docs/panduan-penggunaan/README.md)**
+- [Versi HTML untuk cetak ulang](./docs/panduan-penggunaan/panduan.html)
+- Tautan repositori:
+  [panduan](https://github.com/CIFITNIKS/apotek-sync-ai/blob/dev/docs/panduan-penggunaan/README.md)
+  ·
+  [PDF](https://github.com/CIFITNIKS/apotek-sync-ai/raw/dev/docs/panduan-penggunaan/Panduan-Penggunaan-ApotekSync-AI.pdf)
+- Alamat demo publik yang disiapkan: `apotekgenz.web.id`. Untuk pengembangan lokal,
+  `http://localhost:5173`.
+
+Panduan ini memakai bentuk dokumen guideline (bukan video demo). Tangkapan layar di dalamnya
+diambil dari aplikasi yang berjalan dan disimpan di
+[`docs/panduan-penggunaan/gambar/`](./docs/panduan-penggunaan/gambar/), jadi tidak perlu
+dikumpulkan lagi di bab tersendiri.
+
 ## Alur produk
 
 1. Pemilik/Admin mengelola kategori, pemasok, dan master obat.
@@ -40,8 +61,7 @@ per proses backend; deployment dengan beberapa instance memerlukan kanal pub/sub
 
 Skema `analytics` (migration 003), endpoint insight/ekspor, dan `POST /ai/chat` (proxy ke FastAPI)
 tersedia di backend. Insight belum menyajikan hasil saat tabel analytics kosong; pengisian tabel
-oleh job Data Science dan layanan FastAPI eksternal belum tersedia. Karena itu repository belum
-merepresentasikan MVP seluruh tim yang selesai.
+oleh job Data Science dan layanan FastAPI tersedia sebagai service terpisah di repository ini.
 
 Kontrak lintas tim (skema analytics, alur data, `POST /ai/chat`, taxonomy jawaban AI) terdokumentasi
 di [`agent/APOTEKSYNC_ERD_KONTRAK_v1.md`](./agent/APOTEKSYNC_ERD_KONTRAK_v1.md); pemberitahuan
@@ -56,7 +76,8 @@ layanan FastAPI belum berjalan.
 - Ekspor workbook Excel: `xlsx-js-style` (Ringkasan Omzet + sheet Pembukuan gaya apotek); cetak laporan dapat disimpan sebagai PDF dari dialog browser.
 - Backend: Node.js, TypeScript, Express, Joi, PostgreSQL, JWT, bcrypt.
 - Database: PostgreSQL melalui Docker Compose; schema menggunakan migration versioned.
-- Planned, belum tersedia di repository: layanan Data Science Python dan layanan Gen AI REST API.
+- Data Science: FastAPI, pandas, scikit-learn, dan dashboard Streamlit.
+- AI Service: FastAPI, classifier SVM tersimpan, dan formator jawaban deterministik.
 - npm workspaces: frontend dan backend.
 
 ## Menjalankan lokal
@@ -87,14 +108,37 @@ npm run db:seed:demo-users
 npm run dev
 ```
 
-Frontend tersedia di `http://localhost:5173`, backend di `http://localhost:4000`. Seed hanya
-`db:seed` memasukkan data contoh sintetis berlabel `[SINTETIS]` dan tidak membuat akun login. Untuk
-login lokal, isi `LOCAL_DEMO_AIMAR1_PASSWORD`, `LOCAL_DEMO_AIMAR2_PASSWORD`, dan
-`LOCAL_DEMO_AIMAR3_PASSWORD` di `.env` dengan password berbeda minimal 12 karakter, lalu jalankan
-`npm run db:seed:demo-users`. Akun `aimar1` adalah Pemilik, `aimar2` Admin, dan `aimar3` Kasir.
-Password tidak ditampilkan atau disimpan ke source control. Seed akun demo ditolak saat
-`NODE_ENV=production`, dan tidak akan menimpa akun non-sintetis. Jangan jalankan seed atau migration
-pada database bersama/production tanpa review.
+Untuk menjalankan seluruh stack (PostgreSQL, backend, frontend, Data Science API, dashboard, dan AI
+Service) lewat Docker:
+
+```powershell
+npm run stack:up
+npm run db:migrate
+npm run db:seed
+npm run db:import-apotek
+```
+
+Layanan tersedia di:
+
+- Frontend: `http://localhost:5173`
+- Backend: `http://localhost:4100/api/v1`
+- Data Science API: `http://localhost:8101/api/v1/ds/health`
+- Dashboard Data Science: `http://localhost:8501`
+- AI Service: `http://localhost:8100/health`
+
+Port host tersebut sengaja tidak memakai `4000`, `8000`, atau `5432` agar tidak bentrok dengan
+project Docker lain. Endpoint `frontend` memakai `VITE_API_BASE_URL=http://localhost:4100/api/v1`
+pada saat image dibangun. Untuk menghentikan seluruh stack: `npm run stack:down`.
+
+`db:seed` hanya memasukkan fixture sintetis berlabel `[SINTETIS]` dan actor sistem nonaktif. Jika
+masih ada akun sintetis legacy `owner`, `admin`, atau `kasir`, seed menonaktifkannya dan mengganti
+password_hash dengan nilai acak sehingga tidak bisa dipakai login. Untuk login lokal, isi
+`LOCAL_DEMO_AIMAR1_PASSWORD`, `LOCAL_DEMO_AIMAR2_PASSWORD`, dan `LOCAL_DEMO_AIMAR3_PASSWORD` di `.env`
+dengan password berbeda minimal 12 karakter, lalu jalankan `npm run db:seed:demo-users`. Akun
+`aimar1` adalah Pemilik, `aimar2` Admin, dan `aimar3` Kasir. Password tidak ditampilkan atau
+disimpan ke source control. Seed akun demo ditolak saat `NODE_ENV=production`, dan tidak akan
+menimpa akun non-sintetis. Jangan jalankan seed atau migration pada database bersama/production
+tanpa review.
 
 Untuk menghentikan database lokal: `npm run db:down`.
 
@@ -148,6 +192,19 @@ dashboard dan ekspor Owner.
   rekomendasi dosis.
 - Kontrak schema/migration sementara perlu ditinjau tim sebelum integrasi lintas cabang atau
   penggunaan production.
+
+## Deviasi final pasca-audit
+
+Sesuai keputusan pasca-audit 20 Des 2026, item berikut **tidak masuk cakupan final** karena feature
+freeze 13 Des dan dicatat sebagai deviasi yang disetujui, bukan klaim berhasil:
+
+- FR-07 pembatalan penjualan dan alasan pembatalan; opname stok tetap tersedia.
+- Usulan harga dengan approval Pemilik, ambang stok rendah, grouping expiry per tanggal, dan URL demo
+  publik/HTTPS.
+- Integrasi DS yang membaca tabel operasional secara read-only dan menulis skema `analytics`; pipeline
+  tetap memakai Excel → JSON/CSV → REST API.
+- Pemakaian LLM proprietary pada jalur chat; runtime tetap memakai classifier + payload deterministik
+  (`gemini_service.py` hanya artefak eksperimen).
 
 ## Jadwal Asah
 

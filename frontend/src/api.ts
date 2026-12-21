@@ -208,6 +208,14 @@ export interface StockAdjustmentResult {
   qtyAfter: number;
   delta: number;
 }
+export interface BatchExpiryUpdateResult {
+  batchId: string;
+  medicineId: string;
+  batchNumber: string;
+  expiresOnBefore: string;
+  expiresOnAfter: string;
+  changed: boolean;
+}
 
 export interface SalesListResult {
   items: SaleSummary[];
@@ -296,6 +304,28 @@ export interface ReceiptInput {
 
 const apiBaseUrl = import.meta.env.VITE_API_BASE_URL ?? "http://localhost:4000/api/v1";
 
+let onUnauthorized: (() => void) | null = null;
+
+export function setUnauthorizedHandler(handler: (() => void) | null): void {
+  onUnauthorized = handler;
+}
+
+export class ApiRequestError extends Error {
+  status: number;
+  code?: string;
+
+  constructor(message: string, status: number, code?: string) {
+    super(message);
+    this.name = "ApiRequestError";
+    this.status = status;
+    this.code = code;
+  }
+}
+
+export function notifyUnauthorized(): void {
+  onUnauthorized?.();
+}
+
 export function connectRealtimeEvents(token: string, signal: AbortSignal): Promise<Response> {
   return fetch(`${apiBaseUrl}/events`, {
     headers: {
@@ -337,12 +367,17 @@ async function request<T>(
   try {
     payload = responseText ? JSON.parse(responseText) : null;
   } catch {
-    throw new Error(`Backend mengirim respons yang tidak valid (HTTP ${response.status})`);
+    throw new ApiRequestError(`Backend mengirim respons yang tidak valid (HTTP ${response.status})`, response.status);
   }
 
   if (!response.ok) {
-    const errorPayload = payload as { error?: { message?: string } } | null;
-    throw new Error(errorPayload?.error?.message ?? `Permintaan gagal (HTTP ${response.status})`);
+    const errorPayload = payload as { error?: { message?: string; code?: string } } | null;
+    const message = errorPayload?.error?.message ?? `Permintaan gagal (HTTP ${response.status})`;
+    const code = errorPayload?.error?.code;
+    if (response.status === 401 && token) {
+      onUnauthorized?.();
+    }
+    throw new ApiRequestError(message, response.status, code);
   }
   return payload as T;
 }
@@ -403,13 +438,16 @@ export const api = {
     if (!response.ok) {
       const text = await response.text();
       let message = `Permintaan gagal (HTTP ${response.status})`;
+      let code: string | undefined;
       try {
-        const payload = JSON.parse(text) as { error?: { message?: string } };
+        const payload = JSON.parse(text) as { error?: { message?: string; code?: string } };
         message = payload.error?.message ?? message;
+        code = payload.error?.code;
       } catch {
         /* ignore */
       }
-      throw new Error(message);
+      if (response.status === 401) notifyUnauthorized();
+      throw new ApiRequestError(message, response.status, code);
     }
     return response.text();
   },
@@ -464,6 +502,13 @@ export const api = {
   ): Promise<StockAdjustmentResult> {
     return request("/stock-adjustments", token, input);
   },
+  updateBatchExpiry(
+    token: string,
+    batchId: string,
+    input: { expiresOn: string; reason: string },
+  ): Promise<BatchExpiryUpdateResult> {
+    return request(`/batches/${batchId}/expiry`, token, input, "PATCH");
+  },
   listAuditLogs(
     token: string,
     params: Record<string, string | number | undefined> = {},
@@ -513,18 +558,24 @@ export const api = {
     try {
       payload = text ? JSON.parse(text) : null;
     } catch {
-      throw new Error(`Backend mengirim respons yang tidak valid (HTTP ${response.status})`);
+      if (response.status === 401) notifyUnauthorized();
+      throw new ApiRequestError(`Backend mengirim respons yang tidak valid (HTTP ${response.status})`, response.status);
     }
     const obj = payload as {
       status?: string;
       message?: string;
-      error?: { message?: string };
+      error?: { message?: string; code?: string };
     } | null;
     if (response.ok) return payload as AiChatResponse;
+    if (response.status === 401) notifyUnauthorized();
     if (obj && typeof obj.status === "string" && obj.status !== "ok") {
       return obj as AiChatResponse;
     }
-    throw new Error(obj?.error?.message ?? `Permintaan gagal (HTTP ${response.status})`);
+    throw new ApiRequestError(
+      obj?.error?.message ?? `Permintaan gagal (HTTP ${response.status})`,
+      response.status,
+      obj?.error?.code,
+    );
   },
   async listStockMovements(
     token: string,

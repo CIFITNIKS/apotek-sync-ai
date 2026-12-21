@@ -127,7 +127,7 @@ export function ReceiptView({ token, suppliers, medicines, isSubmitting, onSubmi
           </table>
         </div>
         <div className="mt-4 flex items-center justify-between gap-3 text-sm text-light-on-surface-variant">
-          <span>Halaman {page} ? {total} penerimaan</span>
+          <span>Halaman {page} · {total} penerimaan</span>
           <div className="flex gap-2">
             <button className="button-secondary" type="button" disabled={page<=1} onClick={()=>void loadReceipts(page-1)}>Sebelumnya</button>
             <button className="button-secondary" type="button" disabled={page*limit>=total} onClick={()=>void loadReceipts(page+1)}>Berikutnya</button>
@@ -139,7 +139,7 @@ export function ReceiptView({ token, suppliers, medicines, isSubmitting, onSubmi
             <div className="flex items-start justify-between gap-3">
               <div>
                 <h4 className="font-semibold">Detail penerimaan: {selected.invoiceNo}</h4>
-                <p className="text-sm text-light-on-surface-variant">{selected.supplierName} ? {formatDateTime(selected.createdAt)} ? oleh {selected.receivedByName ?? "-"}</p>
+                <p className="text-sm text-light-on-surface-variant">{selected.supplierName} · {formatDateTime(selected.createdAt)} · oleh {selected.receivedByName ?? "-"}</p>
               </div>
               <button className="button-secondary" type="button" onClick={()=>setSelected(null)}>Tutup</button>
             </div>

@@ -300,9 +300,16 @@ body {
   .notice-error {
     @apply rounded-md border border-light-error-container bg-light-error-container px-4 py-3 text-label-lg text-light-on-error-container;
   }
+  .notice-warning {
+    @apply rounded-md border border-amber-200 bg-amber-50 px-4 py-3 text-label-lg text-amber-900;
+  }
   .notice-success {
     @apply rounded-md border border-light-secondary-container bg-light-secondary-container px-4 py-3 text-label-lg text-success;
   }
+  .field-message { @apply text-[11px] leading-4; }
+  .field-hint { @apply text-light-on-surface-variant; }
+  .field-error { @apply text-light-error; }
+  .field[aria-invalid="true"] { @apply border-light-error/50 ring-2 ring-light-error/10; }
   .data-table {
     @apply w-full min-w-[36rem] border-collapse text-left text-sm;
   }

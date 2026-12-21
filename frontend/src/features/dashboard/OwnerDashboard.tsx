@@ -175,6 +175,29 @@ export default function OwnerDashboard({ token = "" }: { token?: string }) {
     }
   }
 
+  async function exportPdf() {
+    if (!summary) return;
+    setError("");
+    setExportMessage("");
+    setIsExporting(true);
+    try {
+      const [workbookModule, pembukuan] = await Promise.all([
+        import("./salesReportWorkbook"),
+        api.getPembukuan(token, summary.from, summary.to),
+      ]);
+      const fileName = workbookModule.downloadSalesReportPdf(
+        summary,
+        getMonthlyBuckets(summary),
+        pembukuan.items,
+      );
+      setExportMessage(`File ${fileName} berhasil disiapkan. Periksa folder unduhan browser.`);
+    } catch (exportError: unknown) {
+      setError(errorMessage(exportError));
+    } finally {
+      setIsExporting(false);
+    }
+  }
+
   async function exportExcel() {
     if (!summary) return;
     setError("");
@@ -320,7 +343,7 @@ export default function OwnerDashboard({ token = "" }: { token?: string }) {
               {isLoading ? "Memuat omzet..." : "Terapkan filter"}
             </button>
           </form>
-          <div className="grid gap-2 sm:grid-cols-2 xl:w-64 xl:shrink-0">
+          <div className="grid gap-2 sm:grid-cols-3 xl:w-96 xl:shrink-0">
             <button
               className="button-secondary"
               disabled={!summary || isLoading || isExporting || hasUnappliedFilters}
@@ -331,19 +354,27 @@ export default function OwnerDashboard({ token = "" }: { token?: string }) {
               {isExporting ? "Menyiapkan..." : "Unduh Excel"}
             </button>
             <button
+              className="button-secondary"
+              disabled={!summary || isLoading || isExporting || hasUnappliedFilters}
+              onClick={() => void exportPdf()}
+              type="button"
+            >
+              <Icon name="download" />
+              {isExporting ? "Menyiapkan..." : "Unduh PDF"}
+            </button>
+            <button
               className="button-primary"
               disabled={!summary || isLoading || hasUnappliedFilters}
               onClick={() => window.print()}
               type="button"
             >
               <Icon name="print" />
-              Cetak / PDF
+              Cetak
             </button>
           </div>
         </div>
         <p className="mt-3 text-xs leading-5 text-light-on-surface-variant">
-          Excel berisi ringkasan omzet + pembukuan harian. Untuk PDF, pilih "Simpan sebagai PDF"
-          pada dialog cetak.
+          Excel dan PDF memuat ringkasan omzet serta pembukuan harian sesuai periode yang diterapkan.
         </p>
         {hasUnappliedFilters ? (
           <p className="mt-2 text-xs font-medium text-warning" role="status">

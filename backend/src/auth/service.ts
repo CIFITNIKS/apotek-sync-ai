@@ -3,19 +3,22 @@ import { SignJWT, jwtVerify } from "jose";
 import { ApiError } from "../errors/api-error.js";
 import type { AuthRepository, AuthUser } from "./types.js";
 
-const accessTokenLifetimeSeconds = 900;
+const defaultAccessTokenLifetimeSeconds = 28800;
 const tokenIssuer = "apotek-sync-ai";
 const tokenAudience = "apotek-sync-ai-api";
 const dummyPasswordHash = "$2b$12$/yXESnhuYHvfTTUODgoY2eEiQzaIUsjbVeY41Mp7wTpR0kcrZH8Nu";
 
 export class AuthService {
   private readonly signingKey: Uint8Array;
+  private readonly accessTokenLifetimeSeconds: number;
 
   constructor(
     private readonly repository: AuthRepository,
     jwtSecret: string,
+    accessTokenLifetimeSeconds = defaultAccessTokenLifetimeSeconds,
   ) {
     this.signingKey = new TextEncoder().encode(jwtSecret);
+    this.accessTokenLifetimeSeconds = accessTokenLifetimeSeconds;
   }
 
   async login(
@@ -41,12 +44,12 @@ export class AuthService {
       .setAudience(tokenAudience)
       .setSubject(account.id)
       .setIssuedAt()
-      .setExpirationTime(`${accessTokenLifetimeSeconds}s`)
+      .setExpirationTime(`${this.accessTokenLifetimeSeconds}s`)
       .sign(this.signingKey);
 
     return {
       accessToken,
-      expiresIn: accessTokenLifetimeSeconds,
+      expiresIn: this.accessTokenLifetimeSeconds,
       user: {
         id: account.id,
         name: account.name,

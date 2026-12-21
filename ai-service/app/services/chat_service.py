@@ -152,25 +152,25 @@ def extract_product_category(question: str) -> str | None:
 
 def extract_procurement_status(question: str) -> str | None:
     """Ekstrak status rekomendasi pengadaan yang diminta pengguna."""
-    normalized = re.sub(r"\\s+", " ", question.lower().strip())
+    normalized = re.sub(r"\s+", " ", question.lower().strip())
 
     status_patterns = {
         "check_data": [
-            r"\\bperlu\\s+(?:diperiksa|pemeriksaan|dicek|validasi)\\b",
-            r"\\b(?:periksa|pemeriksaan|cek|validasi)\\s+(?:data|produknya|produk)\\b",
-            r"\\bcheck[ _-]?data\\b",
-            r"\\bdata(?:nya)?\\s+(?:bermasalah|tidak lengkap|perlu dicek)\\b",
+            r"\bperlu\s+(?:diperiksa|pemeriksaan|dicek|validasi)\b",
+            r"\b(?:periksa|pemeriksaan|cek|validasi)\s+(?:data|produknya|produk)\b",
+            r"\bcheck[ _-]?data\b",
+            r"\bdata(?:nya)?\s+(?:bermasalah|tidak lengkap|perlu dicek)\b",
         ],
         "next_po": [
-            r"\\b(?:pembelian|pemesanan)\\s+berikutnya\\b",
-            r"\\bnext[ _-]?po\\b",
-            r"\\bpesan\\s+(?:nanti|berikutnya)\\b",
+            r"\b(?:pembelian|pemesanan)\s+berikutnya\b",
+            r"\bnext[ _-]?po\b",
+            r"\bpesan\s+(?:nanti|berikutnya)\b",
         ],
         "order_now": [
-            r"\\bsegera\\s+(?:pesan|dipesan|order)\\b",
-            r"\\b(?:harus|perlu)\\s+(?:segera\\s+)?dipesan\\b",
-            r"\\border[ _-]?now\\b",
-            r"\\bpesan\\s+sekarang\\b",
+            r"\bsegera\s+(?:pesan|dipesan|order)\b",
+            r"\b(?:harus|perlu)\s+(?:segera\s+)?dipesan\b",
+            r"\border[ _-]?now\b",
+            r"\bpesan\s+sekarang\b",
         ],
     }
 
@@ -286,6 +286,62 @@ def detect_rule_based_intent(question: str) -> str | None:
     return None
 
 
+def detect_small_talk(question: str) -> str | None:
+    """Respons ramah untuk obrolan ringan tanpa mengarang data operasional."""
+    raw = re.sub(r"\s+", " ", question.lower().strip())
+    q = re.sub(r"[^a-z0-9\s?!.]", "", raw)
+
+    domain_terms = (
+        "produk", "obat", "penjualan", "omzet", "stok", "terlaris", "tren", "trend",
+        "pengadaan", "restock", "restok", "katalog", "harga", "batch", "expired",
+        "kedaluwarsa", "laporan", "rekomendasi", "pesan", "order", "paling laris",
+    )
+    if any(term in raw for term in domain_terms):
+        return None
+
+    greetings = [
+        r"^(halo+|hai+|hi+|hey+|helo+|woy|yo)\b",
+        r"^ass?alamualaikum\b",
+        r"^selamat\s+(pagi|siang|sore|malam)\b",
+    ]
+    if any(re.search(p, q) for p in greetings):
+        return (
+            "Halo! Senang ngobrol denganmu. "
+            "Kalau butuh, aku bisa bantu cek produk terlaris, tren penjualan, "
+            "pergerakan stok, atau rekomendasi pengadaan."
+        )
+
+    if re.search(r"\bapa kabar\b|\bgimana kabarnya\b|\bkabar gimana\b", q):
+        return (
+            "Aku baik, terima kasih sudah tanya. "
+            "Kamu mau cek data apotek apa hari ini?"
+        )
+
+    if re.search(r"\b(terima kasih|makasih|thanks|thank you|thx)\b", q):
+        return "Sama-sama! Kalau ada yang mau dicek lagi, tinggal tanya ya."
+
+    if re.search(r"\b(kamu siapa|siapa kamu|nama kamu|kamu apa)\b", q):
+        return (
+            "Aku asisten ApotekSync. Aku bisa ngobrol santai, "
+            "dan kalau soal operasional aku jawab berdasarkan data apotek."
+        )
+
+    if re.search(r"\b(bisa apa|bisa bantu apa|fitur apa|ngapain aja)\b", q):
+        return (
+            "Aku bisa bantu lihat ringkasan bisnis, katalog produk, produk terlaris, "
+            "tren penjualan, pergerakan stok, dan rekomendasi pengadaan. "
+            "Coba tanya: \"Produk terlaris apa?\""
+        )
+
+    if re.search(r"\b(ngobrol|temenin|temani|capek|hehe|haha|wkwk|mantap|keren)\b", q):
+        return "Boleh banget ngobrol. Aku siap nemenin sambil bantu cek data apotek kalau kamu butuh."
+
+    if re.fullmatch(r"(oke+|ok+|siap+|baik+|sip+|noted+)([!.\s]*)", q):
+        return "Siap. Kalau mau, aku bisa bantu cek data penjualan atau stok."
+
+    return None
+
+
 def is_clearly_out_of_domain(question: str) -> bool:
     """
     Pertanyaan yang tidak memiliki kaitan dengan operasional apotek dan
@@ -303,8 +359,7 @@ def is_clearly_out_of_domain(question: str) -> bool:
     if any(term in normalized for term in domain_terms):
         return False
 
-    # Sapaan/ucapan terima kasih tetap mengikuti hasil classifier.
-    return True
+    return detect_small_talk(question) is None
 
 
 # ============================================================
@@ -339,6 +394,16 @@ async def process_chat(
             data=None,
         )
 
+    small_talk = detect_small_talk(question)
+    if small_talk:
+        return ChatResponse(
+            status="success",
+            intent="small_talk",
+            confidence=1.0,
+            answer=small_talk,
+            data=None,
+        )
+
     # --------------------------------------------------------
     # 1. HANDLE EXPIRY QUESTIONS
     # --------------------------------------------------------
@@ -349,8 +414,10 @@ async def process_chat(
             intent="expiry_monitoring",
             confidence=1.0,
             answer=(
-                "Maaf, data kedaluwarsa belum tersedia "
-                "saat ini."
+                "Data batch mendekati kedaluwarsa tersedia di aplikasi pada menu Stok, "
+                "tab Batch. Buka halaman tersebut untuk melihat tanggal expired dan "
+                "jumlah stok per batch. Asisten ini belum terhubung langsung ke data "
+                "batch real-time, jadi cek menu tersebut untuk informasi terkini."
             ),
             data=None,
         )
@@ -427,9 +494,8 @@ async def process_chat(
             intent="unsupported",
             confidence=confidence,
             answer=(
-                "Maaf, saya belum dapat memahami atau "
-                "menjawab pertanyaan tersebut. "
-                "Silakan tanyakan informasi operasional apotek."
+                "Aku bisa ngobrol santai, tapi untuk data aku fokus ke operasional apotek. "
+                "Coba tanya soal produk terlaris, tren penjualan, stok bergerak, atau rekomendasi pengadaan."
             ),
             data=None,
         )
@@ -444,11 +510,8 @@ async def process_chat(
             intent="ambiguous",
             confidence=confidence,
             answer=(
-                "Pertanyaan Anda belum dapat diklasifikasikan "
-                "dengan cukup yakin. Mohon perjelas informasi "
-                "yang ingin diketahui, misalnya apakah Anda "
-                "ingin melihat produk terlaris atau tren "
-                "penjualan apotek."
+                "Aku belum yakin maksudmu. Coba spesifikkan sedikit, misalnya "
+                "produk terlaris, tren penjualan, stok yang lambat bergerak, atau rekomendasi pengadaan."
             ),
             data=None,
         )

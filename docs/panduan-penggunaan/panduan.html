@@ -1,0 +1,1999 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <title>Panduan Penggunaan ApotekSync AI</title>
+    <style>
+      @page {
+        size: A4;
+        margin: 16mm 14mm 18mm 14mm;
+        @bottom-right {
+          content: counter(page) " / " counter(pages);
+          font-family: Calibri, Arial, sans-serif;
+          font-size: 8pt;
+          color: #666666;
+        }
+        @bottom-left {
+          content: "A26-CS239  ·  Panduan Penggunaan ApotekSync AI";
+          font-family: Calibri, Arial, sans-serif;
+          font-size: 8pt;
+          color: #666666;
+        }
+      }
+      :root {
+        --ink: #1c1c1c;
+        --plum: #2b2b2b;
+        --plum-soft: #444444;
+        --clay: #555555;
+        --gold: #707070;
+        --cream: #f4f4f4;
+        --sand: #dedede;
+        --line: #cacaca;
+        --muted: #5d5d5d;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      body {
+        margin: 0;
+        font-family: Calibri, "Segoe UI", Arial, sans-serif;
+        font-size: 10.4pt;
+        line-height: 1.5;
+        color: var(--ink);
+        background: #fff;
+      }
+      h1,
+      h2,
+      h3,
+      h4 {
+        font-family: Cambria, Georgia, serif;
+        color: var(--plum);
+        margin: 0 0 8px;
+        line-height: 1.2;
+      }
+      h1 {
+        font-size: 27pt;
+      }
+      h2 {
+        font-size: 17pt;
+        margin-top: 0;
+      }
+      h3 {
+        font-size: 12.4pt;
+        margin-top: 18px;
+      }
+      h4 {
+        font-size: 11pt;
+        margin-top: 14px;
+      }
+      p {
+        margin: 0 0 8px;
+      }
+      ul,
+      ol {
+        margin: 0 0 10px;
+        padding-left: 20px;
+      }
+      li {
+        margin: 0 0 5px;
+      }
+      strong {
+        color: var(--plum);
+      }
+      code {
+        font-family: "Consolas", "Courier New", monospace;
+        font-size: 9pt;
+        background: var(--cream);
+        padding: 0 3px;
+        border-radius: 2px;
+        color: #3a3a3a;
+      }
+      a {
+        color: #444444;
+        text-decoration: none;
+        border-bottom: 1px dotted var(--clay);
+      }
+
+      .cover {
+        position: relative;
+        height: 255mm;
+        margin: -16mm -14mm 0;
+        padding: 30mm 22mm 18mm;
+        background: var(--cream);
+        border-top: 12mm solid var(--plum);
+        break-after: page;
+      }
+      .cover:before {
+        content: "";
+        position: absolute;
+        top: 12mm;
+        right: 0;
+        width: 58mm;
+        height: 46mm;
+        background: var(--clay);
+        opacity: 0.92;
+      }
+      .cover:after {
+        content: "";
+        position: absolute;
+        top: 58mm;
+        right: 22mm;
+        width: 26mm;
+        height: 26mm;
+        border: 3mm solid var(--gold);
+        border-radius: 50%;
+        opacity: 0.75;
+      }
+      .eyebrow {
+        font-size: 9pt;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--clay);
+        font-weight: bold;
+        margin-bottom: 12mm;
+      }
+      .cover h1 {
+        font-size: 36pt;
+        max-width: 150mm;
+      }
+      .cover .sub {
+        font-family: Cambria, Georgia, serif;
+        font-size: 16pt;
+        color: var(--plum-soft);
+        max-width: 145mm;
+        margin-top: 8mm;
+        line-height: 1.45;
+      }
+      .cover .rule {
+        width: 42mm;
+        height: 4px;
+        background: var(--clay);
+        margin: 12mm 0;
+      }
+      .cover .meta {
+        margin-top: 26mm;
+        width: 120mm;
+      }
+      .cover .meta div {
+        display: flex;
+        justify-content: space-between;
+        border-bottom: 1px solid var(--line);
+        padding: 3mm 0;
+        font-size: 10pt;
+      }
+      .cover .meta span:first-child {
+        color: var(--muted);
+      }
+      .cover .stamp {
+        position: absolute;
+        left: 22mm;
+        bottom: 20mm;
+        font-size: 9pt;
+        color: var(--muted);
+        border-left: 3px solid var(--gold);
+        padding-left: 8px;
+      }
+
+      .toc {
+        break-after: page;
+      }
+      .toc table td {
+        padding: 3px 6px;
+      }
+      .toc table td:last-child {
+        text-align: right;
+        color: var(--muted);
+        font-size: 9pt;
+      }
+
+      .section {
+        break-before: page;
+      }
+      .section.first {
+        break-before: auto;
+      }
+      .kicker {
+        font-size: 8.5pt;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--clay);
+        font-weight: bold;
+        margin-bottom: 4px;
+      }
+      .lead {
+        font-size: 11pt;
+        color: var(--plum-soft);
+        margin-bottom: 14px;
+      }
+
+      .steps {
+        counter-reset: step;
+        margin: 10px 0 12px;
+        padding: 0;
+        list-style: none;
+      }
+      .steps li {
+        counter-increment: step;
+        position: relative;
+        padding: 0 0 8px 34px;
+        margin: 0;
+        break-inside: avoid;
+      }
+      .steps li:before {
+        content: counter(step);
+        position: absolute;
+        left: 0;
+        top: 1px;
+        width: 23px;
+        height: 23px;
+        background: var(--plum);
+        color: #fff;
+        border-radius: 50%;
+        font-family: Cambria, Georgia, serif;
+        font-size: 10pt;
+        text-align: center;
+        line-height: 23px;
+      }
+
+      .note,
+      .meaning,
+      .fieldnote {
+        margin: 12px 0;
+        padding: 9px 12px;
+        break-inside: avoid;
+        font-size: 9.8pt;
+      }
+      .note {
+        background: #eeeeee;
+        border-left: 4px solid var(--clay);
+      }
+      .meaning {
+        background: var(--cream);
+        border-left: 4px solid var(--gold);
+      }
+      .fieldnote {
+        background: #f0f0f0;
+        border-left: 4px solid var(--plum);
+      }
+      .note b,
+      .meaning b,
+      .fieldnote b {
+        display: block;
+        margin-bottom: 3px;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        font-size: 8.5pt;
+      }
+      .note b {
+        color: var(--clay);
+      }
+      .meaning b {
+        color: #5d5d5d;
+      }
+      .fieldnote b {
+        color: var(--plum);
+      }
+      .flowbox {
+        margin: 12px 0 16px;
+        padding: 10px 12px;
+        border: 1.5px solid var(--ink);
+        background: #fafafa;
+        break-inside: avoid;
+      }
+      .flowbox > b {
+        display: block;
+        margin-bottom: 8px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        font-size: 8.5pt;
+      }
+      .flowbox ol {
+        counter-reset: flow;
+        list-style: none;
+        padding: 0;
+        margin: 0 0 6px;
+      }
+      .flowbox li {
+        counter-increment: flow;
+        position: relative;
+        padding-left: 30px;
+        margin-bottom: 5px;
+      }
+      .flowbox li:before {
+        content: counter(flow) ".";
+        position: absolute;
+        left: 0;
+        top: 0;
+        font-family: Cambria, Georgia, serif;
+        font-weight: bold;
+      }
+      .flowbox .small {
+        margin: 0;
+      }
+
+      table.data {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 10px 0 14px;
+        font-size: 9.2pt;
+        break-inside: auto;
+      }
+      table.data th {
+        background: var(--plum);
+        color: #fff;
+        text-align: left;
+        padding: 6px 7px;
+        font-weight: 600;
+        break-after: avoid;
+      }
+      table.data td {
+        padding: 5px 7px;
+        border-bottom: 1px solid var(--line);
+        vertical-align: top;
+        break-inside: avoid;
+      }
+      table.data tr:nth-child(even) td {
+        background: #fafafa;
+      }
+      table.compact td,
+      table.compact th {
+        padding: 4px 6px;
+      }
+
+      figure {
+        margin: 12px 0 16px;
+        padding: 6px;
+        border: 1px solid var(--sand);
+        background: #fcfcfc;
+        break-inside: avoid;
+      }
+      figure img {
+        display: block;
+        width: 100%;
+        border: 1px solid var(--line);
+        filter: grayscale(100%);
+      }
+      figure img.crop {
+        height: 96mm;
+        object-fit: cover;
+        object-position: top center;
+      }
+      figure img.tall {
+        height: 112mm;
+        object-fit: cover;
+        object-position: top center;
+      }
+      figure img.phone {
+        height: 108mm;
+        object-fit: contain;
+        object-position: top center;
+        background: #f1f1f1;
+      }
+      figcaption {
+        margin-top: 6px;
+        font-size: 8.6pt;
+        color: var(--muted);
+        font-style: italic;
+      }
+
+      .callout-grid {
+        display: flex;
+        gap: 8px;
+        margin: 10px 0;
+      }
+      .callout-grid div {
+        flex: 1;
+        background: var(--cream);
+        border-top: 3px solid var(--gold);
+        padding: 8px;
+        font-size: 9pt;
+      }
+      .callout-grid b {
+        display: block;
+        color: var(--plum);
+        margin-bottom: 3px;
+      }
+
+      .divider {
+        border-bottom: 1px solid var(--line);
+        margin: 18px 0 6px;
+      }
+      .small {
+        font-size: 8.8pt;
+        color: var(--muted);
+      }
+      .nowrap {
+        white-space: nowrap;
+      }
+      .appendix {
+        break-before: page;
+      }
+      .endnote {
+        margin-top: 18px;
+        padding-top: 10px;
+        border-top: 3px solid var(--clay);
+        font-size: 9pt;
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <section class="cover">
+      <div class="eyebrow">Tim A26-CS239 · Asah 2026 · Apotek Gen Z</div>
+      <h1>Panduan Penggunaan<br />ApotekSync AI</h1>
+      <div class="sub">
+        Dari membuka aplikasi sampai membaca hasil: panduan kerja Pemilik, Admin, dan Kasir dalam
+        satu dokumen.
+      </div>
+      <div class="rule"></div>
+      <div class="meta">
+        <div><span>Bentuk dokumen</span><span>Dokumen guideline</span></div>
+        <div><span>Versi</span><span>1.0</span></div>
+        <div><span>Tanggal</span><span>20 Desember 2026</span></div>
+        <div><span>Alamat demo</span><span>apotekgenz.web.id</span></div>
+        <div><span>Akses lokal</span><span>http://localhost:5173</span></div>
+      </div>
+      <div class="stamp">
+        Seluruh tangkapan layar diambil dari aplikasi yang berjalan, bukan ilustrasi.
+      </div>
+    </section>
+
+    <section class="toc">
+      <div class="kicker">Isi panduan</div>
+      <h2>Daftar isi</h2>
+      <table class="data compact toc">
+        <tr>
+          <td>1. Membuka aplikasi</td>
+          <td>alamat, akun, login, status koneksi</td>
+        </tr>
+        <tr>
+          <td>2. Peta aplikasi</td>
+          <td>menu per peran dan alur kerja</td>
+        </tr>
+        <tr>
+          <td>3. Panduan Kasir</td>
+          <td>keranjang, validasi, simpan, struk, riwayat</td>
+        </tr>
+        <tr>
+          <td>4. Panduan Admin</td>
+          <td>dashboard, master data, penerimaan, stok, opname</td>
+        </tr>
+        <tr>
+          <td>5. Panduan Pemilik</td>
+          <td>laporan, ekspor, batas data dengan Admin</td>
+        </tr>
+        <tr>
+          <td>6. Asisten AI</td>
+          <td>cara bertanya dan arti status jawaban</td>
+        </tr>
+        <tr>
+          <td>7. Arti pesan yang sering muncul</td>
+          <td>daftar pesan lintas peran</td>
+        </tr>
+        <tr>
+          <td>8. Masalah umum dan solusinya</td>
+          <td>langkah penanganan cepat</td>
+        </tr>
+        <tr>
+          <td>9. Batasan dan keamanan</td>
+          <td>data pasien, AI, data sintetis</td>
+        </tr>
+        <tr>
+          <td>10. Tautan dan lampiran</td>
+          <td>tautan langsung, tombol, glosarium</td>
+        </tr>
+      </table>
+      <div class="meaning">
+        <b>Cara membaca</b>
+        Bagian 1–2 berlaku untuk semua peran. Bagian 3 khusus Kasir, bagian 4 Admin, bagian 5
+        Pemilik, bagian 6 Asisten AI. Kalau hanya ingin mencari arti sebuah pesan, langsung ke
+        bagian 7 atau lampiran di bagian 10.
+      </div>
+      <div class="fieldnote">
+        <b>Satu hal diluruskan di awal</b>
+        Asisten AI di aplikasi ini bukan tempat bertanya soal dosis, diagnosis, atau terapi.
+        Fungsinya hanya merangkum data operasional yang sudah tercatat.
+      </div>
+    </section>
+
+    <section class="section first">
+      <div class="kicker">Bagian 1</div>
+      <h2>Membuka aplikasi</h2>
+      <p class="lead">
+        Mulai dari alamat yang diketik di browser sampai pesan pertama yang muncul setelah login.
+      </p>
+
+      <h3>1.1 Alamat aplikasi</h3>
+      <table class="data">
+        <thead>
+          <tr>
+            <th>Kondisi</th>
+            <th>Alamat</th>
+            <th>Dipakai oleh</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Demo publik yang disiapkan tim</td>
+            <td><code>apotekgenz.web.id</code></td>
+            <td>Panitia dan UMKM lewat browser</td>
+          </tr>
+          <tr>
+            <td>Pengembangan di komputer tim</td>
+            <td><code>http://localhost:5173</code></td>
+            <td>Tim saat menjalankan <code>npm run dev</code></td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Alamat publik <code>apotekgenz.web.id</code> dipakai setelah proses deploy selesai. Kalau
+        alamat itu belum merespons, pakai alamat lokal sesuai README utama. Backend API lokal ada di
+        <code>http://localhost:4100/api/v1</code>, tetapi Pemilik, Admin, dan Kasir tidak perlu
+        mengetik alamat itu—semua pekerjaan lewat tampilan web.
+      </p>
+      <p>
+        Buka browser Chrome atau Edge versi terbaru, ketik alamat, lalu tekan Enter. Tidak perlu
+        memasang aplikasi tambahan.
+      </p>
+      <div class="flowbox">
+        <b>Alur membuka aplikasi lewat apotekgenz.web.id — cukup dibaca, tanpa tangkapan layar</b>
+        <ol>
+          <li>
+            Buka browser, ketik <code>apotekgenz.web.id</code> pada bilah alamat, lalu tekan Enter.
+          </li>
+          <li>
+            Muncul halaman <strong>Masuk ke akun</strong>. Isi <strong>Username</strong> dan
+            <strong>Password</strong> sesuai peran Anda.
+          </li>
+          <li>
+            Tekan <strong>Masuk</strong>. Tombol berubah menjadi
+            <strong>Memeriksa...</strong> sebentar.
+          </li>
+          <li>
+            Halaman berpindah otomatis: Pemilik/Admin ke <strong>Dashboard</strong>, Kasir ke
+            <strong>Transaksi penjualan</strong>. Dari situ ikuti langkah di bagian 3, 4, atau 5.
+          </li>
+        </ol>
+        <p class="small">
+          Alamat publik dipakai setelah deploy. Sebelum itu, ketik
+          <code>http://localhost:5173</code>; alurnya sama persis.
+        </p>
+      </div>
+
+      <h3>1.2 Akun yang dipakai</h3>
+      <table class="data">
+        <thead>
+          <tr>
+            <th>Username</th>
+            <th>Peran</th>
+            <th>Bisa melakukan</th>
+            <th>Tidak bisa</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>aimar1</code></td>
+            <td>Pemilik</td>
+            <td>Semua menu Admin plus omzet, HPP, laba kotor, margin, ekspor</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td><code>aimar2</code></td>
+            <td>Admin</td>
+            <td>Master data, penerimaan, stok &amp; batch, riwayat, dashboard operasional</td>
+            <td>Melihat HPP/laba dan menu ekspor Pemilik</td>
+          </tr>
+          <tr>
+            <td><code>aimar3</code></td>
+            <td>Kasir</td>
+            <td>Transaksi, struk, riwayat transaksi milik sendiri</td>
+            <td>Master data, stok, penerimaan, laporan laba, asisten AI</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Password demo tidak ditulis di panduan ini. Nilai aslinya disimpan di file
+        <code>.env</code> lokal (<code>LOCAL_DEMO_AIMAR1_PASSWORD</code>,
+        <code>LOCAL_DEMO_AIMAR2_PASSWORD</code>, <code>LOCAL_DEMO_AIMAR3_PASSWORD</code>). Panitia
+        dan UMKM menerima password dari tim saat sesi demo.
+      </p>
+      <div class="meaning">
+        <b>Artinya kalimat di halaman login</b>
+        <em
+          >"Token hanya disimpan selama halaman ini terbuka. Gunakan akun lokal yang sudah
+          disiapkan."</em
+        >
+        Ini bukan peringatan error. Sesi login memang sengaja tidak disimpan permanen di browser.
+        Tutup tab atau refresh halaman login, maka harus masuk lagi—supaya komputer bersama tidak
+        menyimpan akses.
+      </div>
+
+      <h3>1.3 Langkah masuk</h3>
+      <ol class="steps">
+        <li>
+          Di halaman <strong>Masuk ke akun</strong>, isi <strong>Username</strong>, misalnya
+          <code>aimar3</code>.
+        </li>
+        <li>Isi <strong>Password</strong> yang diberikan tim.</li>
+        <li>
+          Tekan tombol <strong>Masuk</strong>. Tombol berubah jadi
+          <strong>Memeriksa...</strong> sebentar saat kredensial diverifikasi.
+        </li>
+        <li>
+          Setelah berhasil, layar menampilkan menu sesuai peran. Kasir mendarat di
+          <strong>Transaksi penjualan</strong>, Pemilik dan Admin di <strong>Dashboard</strong>.
+        </li>
+      </ol>
+      <figure>
+        <img src="gambar/01-login.png" alt="Halaman masuk ApotekSync AI" />
+        <figcaption>
+          Gambar 1. Halaman masuk: dua kolom yang harus diisi dan tombol Masuk.
+        </figcaption>
+      </figure>
+      <p>Di bagian atas area kerja ada status koneksi:</p>
+      <ul>
+        <li>
+          <strong>Pembaruan langsung tersambung</strong> — koneksi ke pembaruan real-time aktif.
+          Perubahan dari pengguna lain muncul tanpa refresh manual.
+        </li>
+        <li>
+          <strong>Menyambungkan pembaruan langsung...</strong> — masih mencoba tersambung. Halaman
+          tetap bisa dipakai; sebagai cadangan data diperbarui tiap 5 detik.
+        </li>
+      </ul>
+      <div class="meaning">
+        <b>Artinya Failed to fetch</b>
+        Backend belum jalan atau alamat API belum sesuai. Ini bukan salah password. Cek koneksi dan
+        pastikan layanan backend aktif.
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="kicker">Bagian 2</div>
+      <h2>Peta aplikasi</h2>
+      <p>
+        Menu di samping kiri berbeda menurut peran. Ini daftar lengkapnya supaya tidak bingung kalau
+        menu teman berbeda dengan menu Anda.
+      </p>
+      <table class="data">
+        <thead>
+          <tr>
+            <th>Menu</th>
+            <th>Kasir</th>
+            <th>Admin</th>
+            <th>Pemilik</th>
+            <th>Fungsi singkat</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Dashboard</td>
+            <td>—</td>
+            <td>Ada</td>
+            <td>Ada</td>
+            <td>Admin: operasional bulan ini. Pemilik: omzet dan laba.</td>
+          </tr>
+          <tr>
+            <td>Penjualan</td>
+            <td>—</td>
+            <td>Ada</td>
+            <td>Ada</td>
+            <td>Riwayat transaksi yang sudah tercatat.</td>
+          </tr>
+          <tr>
+            <td>Master data</td>
+            <td>—</td>
+            <td>Ada</td>
+            <td>Ada</td>
+            <td>Kategori, pemasok, daftar obat, harga.</td>
+          </tr>
+          <tr>
+            <td>Penerimaan</td>
+            <td>—</td>
+            <td>Ada</td>
+            <td>Ada</td>
+            <td>Catat barang datang per faktur dan batch.</td>
+          </tr>
+          <tr>
+            <td>Stok &amp; Batch</td>
+            <td>—</td>
+            <td>Ada</td>
+            <td>Ada</td>
+            <td>Sisa stok, batch, expiry, opname.</td>
+          </tr>
+          <tr>
+            <td>Riwayat</td>
+            <td>Transaksi sendiri</td>
+            <td>Aktivitas</td>
+            <td>Aktivitas</td>
+            <td>Jejak siapa melakukan apa dan kapan.</td>
+          </tr>
+          <tr>
+            <td>Transaksi</td>
+            <td>Ada</td>
+            <td>—</td>
+            <td>—</td>
+            <td>Kasir membuat penjualan.</td>
+          </tr>
+          <tr>
+            <td>Struk</td>
+            <td>Ada</td>
+            <td>—</td>
+            <td>—</td>
+            <td>Struk terakhir pada sesi kasir ini.</td>
+          </tr>
+          <tr>
+            <td>Asisten AI</td>
+            <td>—</td>
+            <td>—</td>
+            <td>Ada</td>
+            <td>Tanya data operasional, non-klinis.</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="callout-grid">
+        <div>
+          <b>Alur kerja</b>Admin siapkan master data → Admin catat penerimaan → Kasir jual → sistem
+          pilih batch FEFO → Pemilik/Admin pantau hasil.
+        </div>
+        <div>
+          <b>Prinsip angka</b>Harga jual, stok, dan total dihitung ulang oleh backend saat transaksi
+          disimpan. Tampilan hanya membantu memeriksa.
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="kicker">Bagian 3</div>
+      <h2>Panduan Kasir</h2>
+      <p class="lead">
+        Gunakan <code>aimar3</code>. Setelah masuk, Anda langsung berada di menu Transaksi.
+      </p>
+
+      <h3>3.1 Mencari obat</h3>
+      <ol class="steps">
+        <li>
+          Di kolom <strong>Cari obat</strong>, ketik bagian nama obat, misalnya
+          <code>paracetamol</code>.
+        </li>
+        <li>
+          Hasil langsung muncul tanpa menunggu tombol Cari. Kolom ini memakai pencarian otomatis
+          dengan jeda singkat agar salah ketik tetap toleran. Tombol <strong>Cari</strong> tetap ada
+          untuk memaksa pencarian ulang.
+        </li>
+        <li>Klik nama obat di daftar hasil, atau pilih dari dropdown <strong>Obat</strong>.</li>
+        <li>
+          Dropdown <strong>Obat</strong> menampilkan nama dan harga jual, misalnya
+          <em>Paracetamol 500 mg — Rp18.000</em>.
+        </li>
+        <li>Isi <strong>Jumlah</strong>, lalu tekan <strong>Tambah</strong>.</li>
+      </ol>
+      <figure>
+        <img src="gambar/10-pos-kasir.png" alt="Tampilan transaksi kasir" />
+        <figcaption>
+          Gambar 2. Menu Transaksi. Kiri: pencarian dan keranjang. Kanan: ringkasan atau daftar
+          langkah.
+        </figcaption>
+      </figure>
+      <p>
+        Keterangan <strong>Sinkron otomatis · terakhir 16:42:07</strong> menunjukkan jam terakhir
+        katalog diperbarui. Katalog juga ikut berubah saat Admin mengubah data, jadi daftar obat
+        tidak perlu dicatat manual.
+      </p>
+      <div class="meaning">
+        <b>Artinya "Tidak ada obat aktif yang cocok..."</b>
+        Nama tidak cocok <em>atau</em> obat sedang tidak aktif. Hubungi Admin bila obat memang harus
+        tersedia.
+      </div>
+
+      <h3>3.2 Mengisi keranjang</h3>
+      <p>
+        Setelah ditekan <strong>Tambah</strong>, obat masuk ke tabel keranjang dengan kolom
+        <strong>Obat</strong>, <strong>Jumlah</strong>, <strong>Harga</strong>, dan tombol
+        <strong>Hapus</strong>.
+      </p>
+      <ul>
+        <li>Jumlah bisa diubah langsung di kolom angka pada baris keranjang.</li>
+        <li>Tombol <strong>Hapus</strong> mengeluarkan satu baris.</li>
+        <li>Obat yang sama ditambah lagi akan digabung jumlahnya, bukan dibuat baris baru.</li>
+        <li>Batas per jenis obat dalam satu transaksi: <strong>100 unit</strong>.</li>
+      </ul>
+      <div class="meaning">
+        <b>Artinya pesan batas 100 unit</b>
+        <em>"Jumlah obat yang sama tidak boleh lebih dari 100 unit per transaksi."</em> Kurangi
+        jumlah atau buat transaksi terpisah.
+      </div>
+      <p>
+        Saat keranjang kosong, tabel menampilkan <strong>Keranjang masih kosong.</strong> Di bawah
+        tabel ada keterangan <strong>"{jumlah} jenis obat · total final dihitung backend"</strong>.
+      </p>
+      <div class="fieldnote">
+        <b>Catatan lapangan</b>
+        Harga di keranjang berasal dari katalog, tetapi angka yang benar-benar dipakai adalah harga
+        yang diverifikasi backend saat <strong>Validasi keranjang</strong> ditekan. Kalau Admin baru
+        mengubah harga, validasi akan memakai harga terbaru.
+      </div>
+
+      <h3>3.3 Validasi keranjang</h3>
+      <p>
+        Tekan <strong>Validasi keranjang</strong>. Tombol berubah jadi
+        <strong>Memvalidasi...</strong> selama pemeriksaan. Backend melakukan tiga hal sekaligus:
+      </p>
+      <ol class="steps">
+        <li>Memastikan obat masih aktif dan harga jual masih berlaku.</li>
+        <li>
+          Memastikan stok mencukupi, termasuk memilih batch dengan tanggal kedaluwarsa terdekat yang
+          masih boleh dijual (aturan FEFO).
+        </li>
+        <li>Menghitung subtotal per item dan total transaksi.</li>
+      </ol>
+      <p>
+        Bila berhasil, panel kanan berubah menjadi <strong>Periksa total transaksi</strong> berisi
+        daftar item, subtotal, dan <strong>Total</strong> besar. Tombol
+        <strong>Simpan penjualan</strong> muncul di bawahnya.
+      </p>
+      <figure>
+        <img src="gambar/11-validasi-keranjang.png" alt="Hasil validasi keranjang" />
+        <figcaption>
+          Gambar 3. Panel kanan setelah validasi: rincian item, total, dan tombol Simpan penjualan.
+        </figcaption>
+      </figure>
+      <p>
+        Kalau gagal, panel kanan tetap menampilkan daftar <strong>Langkah transaksi</strong> dan
+        pesan error muncul di atas halaman, misalnya stok tidak mencukupi. Perbaiki jumlah lalu
+        tekan validasi lagi.
+      </p>
+
+      <h3>3.4 Menyimpan penjualan</h3>
+      <p>
+        Tekan <strong>Simpan penjualan</strong>. Tombol berubah jadi <strong>Menyimpan...</strong>.
+        Setelah berhasil:
+      </p>
+      <ul>
+        <li>Pesan muncul: <strong>"Transaksi berhasil disimpan. Struk siap dicetak."</strong></li>
+        <li>Keranjang kosong dan panel validasi hilang.</li>
+        <li>
+          Aplikasi otomatis membuka dialog cetak browser setelah sekitar 350 milidetik. Pilih
+          printer atau <strong>Simpan sebagai PDF</strong>, lalu tekan Cetak.
+        </li>
+        <li>Layar berpindah ke tab <strong>Struk</strong>.</li>
+      </ul>
+      <p>
+        Satu transaksi menyimpan penjualan, snapshot harga jual dan modal, pengurangan stok per
+        batch, serta pergerakan stok dalam satu kesatuan. Tidak ada setengah penyimpanan.
+      </p>
+      <div class="fieldnote">
+        <b>Artinya catatan di bawah tombol Simpan</b>
+        <em
+          >"Jika request gagal karena koneksi, coba lagi tanpa mengubah keranjang agar
+          Idempotency-Key tetap sama."</em
+        >
+        Koneksi bisa putus setelah tombol ditekan, sehingga Anda tidak tahu apakah transaksi sudah
+        tersimpan. Aplikasi menyimpan kunci unik untuk transaksi itu. Menekan tombol lagi dengan
+        keranjang yang sama memakai kunci yang sama, jadi backend mengenali transaksi yang sudah ada
+        dan tidak membuat duplikat.
+        <strong>Jangan mengubah jumlah atau menambah obat sebelum mencoba ulang.</strong>
+      </div>
+      <p>
+        Kalau dialog cetak tidak muncul, cek pengaturan browser yang memblokir pop-up, lalu buka
+        menu <strong>Struk</strong> dan gunakan tombol cetak di sana (atau tekan
+        <code>Ctrl+P</code>).
+      </p>
+
+      <h3>3.5 Struk dan Riwayat Kasir</h3>
+      <p>
+        Menu <strong>Struk</strong> menampilkan struk transaksi terakhir pada sesi kasir ini. Kalau
+        belum ada transaksi, panel bertuliskan <strong>Belum ada struk</strong> dan
+        <em>"Simpan transaksi terlebih dahulu; struk terbaru akan tampil di sini."</em> Struk berisi
+        nama apotek, nomor transaksi, daftar obat, jumlah, harga, dan total. Tombol
+        <strong>Transaksi baru</strong> mengosongkan layar untuk pelanggan berikutnya.
+      </p>
+      <p>
+        Menu <strong>Riwayat</strong> menampilkan transaksi yang
+        <strong>Anda sendiri</strong> catat. Kasir tidak melihat transaksi rekan kerja, dan tidak
+        melihat kolom harga modal/HPP. Untuk melihat transaksi seluruh apotek, gunakan akun Pemilik
+        atau Admin di menu <strong>Penjualan</strong>.
+      </p>
+      <figure>
+        <img src="gambar/12-riwayat-kasir.png" alt="Riwayat transaksi kasir" />
+        <figcaption>
+          Gambar 4. Riwayat Kasir hanya memuat transaksi milik akun yang sedang login.
+        </figcaption>
+      </figure>
+
+      <h3>3.6 Arti pesan di layar Kasir</h3>
+      <table class="data">
+        <thead>
+          <tr>
+            <th>Pesan</th>
+            <th>Artinya</th>
+            <th>Yang dilakukan</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>Memeriksa...</code></td>
+            <td>Kredensial diverifikasi</td>
+            <td>Tunggu sebentar</td>
+          </tr>
+          <tr>
+            <td><code>Memuat katalog obat...</code></td>
+            <td>Daftar obat diambil dari backend</td>
+            <td>Tunggu sebelum memilih</td>
+          </tr>
+          <tr>
+            <td><code>Sinkron otomatis · terakhir HH:MM:SS</code></td>
+            <td>Katalog diperbarui pada jam itu</td>
+            <td>Tidak perlu refresh</td>
+          </tr>
+          <tr>
+            <td><code>Tidak ada obat aktif yang cocok...</code></td>
+            <td>Nama tidak cocok / obat nonaktif</td>
+            <td>Coba kata kunci lain, tanya Admin</td>
+          </tr>
+          <tr>
+            <td><code>Jumlah obat yang sama tidak boleh lebih dari 100 unit...</code></td>
+            <td>Batas per jenis terlampaui</td>
+            <td>Kurangi atau pisah transaksi</td>
+          </tr>
+          <tr>
+            <td><code>Memvalidasi...</code></td>
+            <td>Harga dan stok sedang dicek</td>
+            <td>Tunggu panel total muncul</td>
+          </tr>
+          <tr>
+            <td><code>Menyimpan...</code></td>
+            <td>Transaksi ditulis ke database</td>
+            <td>Jangan tutup halaman</td>
+          </tr>
+          <tr>
+            <td><code>Transaksi berhasil disimpan. Struk siap dicetak.</code></td>
+            <td>Transaksi sah, stok berkurang</td>
+            <td>Cetak atau simpan struk</td>
+          </tr>
+          <tr>
+            <td><code>Gagal memperbarui katalog: ...</code></td>
+            <td>Katalog gagal dimuat</td>
+            <td>Cek koneksi lalu muat ulang</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section">
+      <div class="kicker">Bagian 4</div>
+      <h2>Panduan Admin</h2>
+      <p class="lead">
+        Gunakan <code>aimar2</code>. Menu yang dipakai: Dashboard, Penjualan, Master data,
+        Penerimaan, Stok &amp; Batch, dan Riwayat.
+      </p>
+
+      <h3>4.1 Dashboard Admin</h3>
+      <figure>
+        <img class="tall" src="gambar/09-dashboard-admin.png" alt="Dashboard Admin" />
+        <figcaption>
+          Gambar 5. Dashboard Admin: ringkasan bulan berjalan, restock, aktivitas, dan batch expiry.
+        </figcaption>
+      </figure>
+      <table class="data">
+        <thead>
+          <tr>
+            <th>Kartu</th>
+            <th>Yang ditampilkan</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Omzet bulan ini</td>
+            <td>Total penjualan awal bulan sampai hari ini, transaksi selesai saja</td>
+          </tr>
+          <tr>
+            <td>Transaksi</td>
+            <td>Jumlah transaksi selesai pada rentang yang sama</td>
+          </tr>
+          <tr>
+            <td>Unit terjual</td>
+            <td>Total unit obat yang keluar lewat penjualan</td>
+          </tr>
+          <tr>
+            <td>Perlu perhatian batch</td>
+            <td>
+              Jumlah batch dalam 30 hari ke depan; keterangan berubah jadi
+              <em>{n} sudah kedaluwarsa</em> bila ada yang lewat
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Di bawahnya ada kartu <strong>Restock</strong>, <strong>Aktivitas</strong>, dan daftar
+        <strong>Batch mendekati kedaluwarsa</strong> yang menampilkan maksimal enam baris. Kalau
+        lebih dari enam, ada keterangan
+        <strong>"+{n} batch lain di menu Stok &amp; Batch."</strong> Data diperbarui otomatis tiap 5
+        detik dengan penanda <strong>Sinkron otomatis · terakhir HH:MM:SS</strong>.
+      </p>
+      <div class="meaning">
+        <b>Artinya batas akses Admin</b>
+        Di sidebar tertulis:
+        <em
+          >"Kelola master, stok, dan penerimaan. Data laba &amp; analitik margin tetap khusus
+          Pemilik."</em
+        >
+        Ini bukan error. HPP, laba kotor, dan margin memang sengaja disembunyikan dari Admin.
+      </div>
+
+      <h3>4.2 Master data</h3>
+      <figure>
+        <img src="gambar/05-master-data.png" alt="Menu Master data" />
+        <figcaption>Gambar 6. Master data berisi kategori, pemasok, dan daftar obat.</figcaption>
+      </figure>
+      <ol class="steps">
+        <li>
+          <strong>Kategori</strong> — isi nama lalu tambah. Pesan sukses:
+          <strong>Kategori berhasil ditambahkan.</strong> Nama bisa diedit dari baris yang ada;
+          pesannya <strong>Kategori berhasil diperbarui.</strong>
+        </li>
+        <li>
+          <strong>Pemasok</strong> — isi nama dan centang <strong>Aktif</strong> bila masih dipakai.
+          Pesan sukses: <strong>Pemasok berhasil ditambahkan.</strong> atau
+          <strong>Pemasok berhasil diperbarui.</strong> Pemasok nonaktif tidak muncul di form
+          penerimaan.
+        </li>
+        <li>
+          <strong>Obat</strong> — isi kategori, nama, unit (misalnya <code>tablet</code>,
+          <code>botol</code>, <code>tube</code>), dan harga jual. Pesan sukses:
+          <strong>Obat berhasil ditambahkan.</strong>
+        </li>
+      </ol>
+      <p>
+        Kolom pencarian obat memakai pencarian otomatis. Halaman menampilkan
+        <strong>Halaman {n} · {total} obat</strong> dengan tombol <strong>Sebelumnya</strong> dan
+        <strong>Berikutnya</strong>.
+      </p>
+
+      <div class="divider"></div>
+      <h4>Mengubah harga jual</h4>
+      <p>
+        Ada dua jalur: lewat tombol <strong>Ubah harga</strong> pada baris obat, atau lewat tombol
+        <strong>Ubah</strong>. Kalau harga berubah, kolom <strong>Alasan</strong> muncul dan wajib
+        diisi. Pesan suksesnya <strong>Harga berhasil diperbarui.</strong> atau
+        <strong>Data obat dan harga berhasil diperbarui.</strong>
+      </p>
+      <div class="meaning">
+        <b>Artinya "Alasan wajib diisi saat mengubah harga jual."</b>
+        Harga berubah tanpa keterangan. Isi kolom Alasan. Riwayat harga dipakai saat audit
+        menelusuri kenapa harga berubah—jadi ini bukan formalitas.
+      </div>
+      <p>
+        Tombol <strong>Riwayat harga</strong> menampilkan daftar perubahan harga beserta waktu dan
+        alasannya. Perubahan yang baru disimpan langsung muncul di panel ini. Obat bisa
+        dinonaktifkan lewat kolom <strong>Aktif</strong>; obat nonaktif tidak muncul di katalog
+        Kasir, tetapi transaksi lama tetap terbaca.
+      </p>
+
+      <h3>4.3 Penerimaan barang</h3>
+      <figure>
+        <img src="gambar/06-penerimaan.png" alt="Form penerimaan barang" />
+        <figcaption>
+          Gambar 7. Form penerimaan per faktur. Satu faktur boleh berisi banyak item dan batch.
+        </figcaption>
+      </figure>
+      <ol class="steps">
+        <li>Buka <strong>Penerimaan</strong>.</li>
+        <li>Pilih <strong>Pemasok</strong> yang aktif.</li>
+        <li>Isi <strong>Nomor faktur</strong> sesuai nota pemasok.</li>
+        <li>
+          Isi baris item pertama: <strong>Obat</strong>, <strong>No. batch</strong> dari kemasan,
+          <strong>Qty</strong>, <strong>Modal/unit (Rp)</strong> termasuk PPN 11%, dan
+          <strong>Kedaluwarsa</strong>.
+        </li>
+        <li>
+          Untuk faktur dengan banyak item/batch, tekan <strong>+ Tambah item</strong>. Tekan
+          <strong>x</strong> di ujung baris untuk membuang baris salah; minimal satu baris harus
+          tersisa.
+        </li>
+        <li>Tekan <strong>Simpan penerimaan</strong>.</li>
+      </ol>
+      <p>
+        Pesan sukses: <strong>"Penerimaan dan pergerakan stok berhasil dicatat."</strong> Stok
+        langsung bertambah, tanggal expiry masuk daftar pantauan, dan tindakan tercatat di audit.
+      </p>
+      <p>
+        Di bawah form ada <strong>Riwayat penerimaan</strong> berisi Waktu, Faktur, Pemasok, Item,
+        Total qty, dan Dicatat oleh. Klik baris faktur untuk melihat detail item dan batch. Tombol
+        <strong>Muat ulang</strong> menyegarkan daftar.
+      </p>
+      <div class="meaning">
+        <b>Artinya "Penerimaan tersimpan, tetapi data tampilan gagal diperbarui: ..."</b>
+        Data sudah aman di database; yang gagal hanya penyegaran tampilan. Tekan
+        <strong>Muat ulang</strong> atau pindah menu lalu kembali.
+      </div>
+      <div class="fieldnote">
+        <b>Catatan lapangan</b>
+        Jangan menggabungkan dua faktur berbeda dalam satu simpanan. Satu kali simpan = satu faktur.
+        Kalau ada dua nota, buat dua penerimaan.
+      </div>
+
+      <h3>4.4 Stok &amp; Batch</h3>
+      <figure>
+        <img src="gambar/07-stok-batch.png" alt="Menu Stok & Batch" />
+        <figcaption>
+          Gambar 8. Stok per obat, rincian batch, dan daftar batch mendekati expiry.
+        </figcaption>
+      </figure>
+      <p>
+        Tabel <strong>Stok obat dan batch</strong> menampilkan <strong>Obat</strong>,
+        <strong>Kategori</strong>, <strong>Stok total</strong>, dan
+        <strong>Batch / sisa / expiry</strong> seperti <code>B2405A: 42 tablet · 2026-08-31</code>.
+        Label <strong>EXPIRED</strong> ditambahkan pada batch yang sudah lewat; batch seperti ini
+        tidak dipakai saat penjualan. Tulisan <strong>Belum ada stok batch</strong> berarti obat
+        sudah terdaftar tapi belum pernah diterima. Tombol <strong>Perbarui stok</strong> memuat
+        ulang data dari backend.
+      </p>
+      <p>
+        Bagian <strong>Batch mendekati atau melewati expiry</strong> memakai kolom
+        <strong>Dalam (hari)</strong> (nilai awal 30), lalu tekan <strong>Perbarui</strong>. Isi 0
+        untuk melihat yang sudah lewat, 90 untuk tiga bulan ke depan. Nilai dibatasi 0–365 hari.
+      </p>
+      <table class="data compact">
+        <thead>
+          <tr>
+            <th>Status</th>
+            <th>Artinya</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Perlu dipantau</td>
+            <td>Belum expired, tapi dalam rentang yang dipilih</td>
+          </tr>
+          <tr>
+            <td>Expired / Kedaluwarsa</td>
+            <td>Sudah lewat tanggal kedaluwarsa</td>
+          </tr>
+          <tr>
+            <td>Tidak ada batch pada rentang yang dipilih.</td>
+            <td>Tidak ada temuan—ini kabar baik</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="divider"></div>
+      <h4>Opname / penyesuaian stok</h4>
+      <ol class="steps">
+        <li>Di menu <strong>Stok &amp; Batch</strong>, tekan <strong>Catat opname</strong>.</li>
+        <li>
+          Pilih <strong>Batch</strong> yang sesuai. Dropdown menampilkan stok sistem, misalnya
+          <em>Paracetamol 500 mg — B2405A (sistem: 42)</em>.
+        </li>
+        <li>Isi <strong>Jumlah fisik (qty sebenarnya)</strong> hasil hitungan lapangan.</li>
+        <li>Isi <strong>Alasan (wajib)</strong>, misalnya <em>selisih hitung fisik rak A</em>.</li>
+        <li>Tekan <strong>Simpan opname</strong>.</li>
+      </ol>
+      <p>
+        Pesan suksesnya:
+        <strong>"Opname tersimpan. Stok B2405A: 42 → 40 (delta -2)."</strong> Selisihnya tercatat
+        sebagai pergerakan stok sekaligus audit. Alasan tidak boleh kosong supaya selisih bisa
+        ditelusuri kemudian.
+      </p>
+
+      <h3>4.5 Penjualan dan Riwayat</h3>
+      <p>
+        Menu <strong>Penjualan</strong> menampilkan riwayat transaksi seluruh apotek dengan halaman.
+        Klik baris untuk melihat rincian: nomor transaksi, waktu, kasir, obat, jumlah, harga, dan
+        total. Admin tidak melihat harga modal/HPP di sini.
+      </p>
+      <p>
+        Menu <strong>Riwayat</strong> menampilkan <strong>Riwayat aktivitas</strong>: jejak audit
+        tindakan penting—siapa, kapan, dan apa yang dilakukan. Gunakan ini kalau ada selisih stok
+        atau perubahan harga yang perlu ditelusuri.
+      </p>
+      <figure>
+        <img src="gambar/08-riwayat.png" alt="Riwayat aktivitas" />
+        <figcaption>
+          Gambar 9. Riwayat aktivitas dipakai untuk menelusuri siapa melakukan perubahan.
+        </figcaption>
+      </figure>
+
+      <h3>4.6 Arti pesan di layar Admin</h3>
+      <table class="data">
+        <thead>
+          <tr>
+            <th>Pesan</th>
+            <th>Artinya</th>
+            <th>Yang dilakukan</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <code>Kategori berhasil ditambahkan.</code> /
+              <code>Pemasok berhasil ditambahkan.</code> / <code>Obat berhasil ditambahkan.</code>
+            </td>
+            <td>Master data tersimpan</td>
+            <td>Lanjut ke data berikutnya</td>
+          </tr>
+          <tr>
+            <td><code>Alasan wajib diisi saat mengubah harga jual.</code></td>
+            <td>Harga berubah tanpa keterangan</td>
+            <td>Isi kolom Alasan</td>
+          </tr>
+          <tr>
+            <td><code>Penerimaan dan pergerakan stok berhasil dicatat.</code></td>
+            <td>Barang masuk, stok bertambah</td>
+            <td>Cek Stok &amp; Batch bila perlu</td>
+          </tr>
+          <tr>
+            <td><code>Penerimaan tersimpan, tetapi data tampilan gagal diperbarui: ...</code></td>
+            <td>Data aman, tampilan gagal refresh</td>
+            <td>Tekan Muat ulang</td>
+          </tr>
+          <tr>
+            <td><code>EXPIRED</code></td>
+            <td>Batch sudah lewat expiry</td>
+            <td>Jangan dijual; cek Stok &amp; Batch</td>
+          </tr>
+          <tr>
+            <td><code>Perlu dipantau</code> / <code>Expired</code></td>
+            <td>Expiry dekat / sudah lewat</td>
+            <td>Prioritaskan penjualan / rencanakan restock</td>
+          </tr>
+          <tr>
+            <td><code>Opname tersimpan. Stok X: A → B (delta C).</code></td>
+            <td>Penyesuaian tercatat</td>
+            <td>Cek stok fisik berikutnya</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section">
+      <div class="kicker">Bagian 5</div>
+      <h2>Panduan Pemilik</h2>
+      <p class="lead">
+        Gunakan <code>aimar1</code>. Pemilik melihat semua menu Admin, ditambah laporan
+        omzet/HPP/laba/margin dan tombol Asisten AI di pojok kanan bawah.
+      </p>
+
+      <h3>5.1 Dashboard Pemilik</h3>
+      <figure>
+        <img class="tall" src="gambar/02-dashboard-pemilik.png" alt="Dashboard Pemilik" />
+        <figcaption>
+          Gambar 10. Dashboard Pemilik: filter periode, ringkasan keuangan, grafik omzet bulanan,
+          dan aktivitas.
+        </figcaption>
+      </figure>
+      <p>Bagian atas berisi <strong>Filter grafik &amp; laporan</strong>:</p>
+      <ol class="steps">
+        <li>
+          <strong>Tampilan</strong> — pilih <strong>Satu tahun penuh</strong> atau
+          <strong>Rentang bulan</strong>.
+        </li>
+        <li>
+          <strong>Tahun</strong> — muncul saat pilihan satu tahun; tidak boleh lebih dari tahun
+          berjalan.
+        </li>
+        <li>
+          <strong>Bulan awal</strong> dan <strong>Bulan akhir</strong> — muncul saat pilihan rentang
+          bulan; tidak boleh melebihi bulan berjalan.
+        </li>
+        <li>Tekan <strong>Terapkan filter</strong>.</li>
+      </ol>
+      <div class="meaning">
+        <b>Artinya "Rentang laporan maksimal 5 tahun agar grafik tetap mudah dibaca."</b>
+        Rentang yang dipilih lebih dari 60 bulan. Persempit rentang.
+      </div>
+      <table class="data">
+        <thead>
+          <tr>
+            <th>Angka</th>
+            <th>Artinya</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Omzet</td>
+            <td>Total penjualan pada periode</td>
+          </tr>
+          <tr>
+            <td>HPP</td>
+            <td>Harga pokok penjualan; sudah termasuk PPN 11% sesuai data apotek</td>
+          </tr>
+          <tr>
+            <td>Laba kotor</td>
+            <td>Omzet dikurangi HPP</td>
+          </tr>
+          <tr>
+            <td>Margin</td>
+            <td>
+              Rasio laba kotor terhadap omzet. Kalau omzet nol, ditampilkan kosong
+              (<code>null</code>), bukan 0%
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Grafik menampilkan omzet per bulan. Bulan tanpa transaksi tetap ditampilkan dengan nilai nol
+        supaya urutan tidak putus. Ada penanda bulan dengan omzet tertinggi untuk memudahkan membaca
+        tren.
+      </p>
+      <p>
+        Angka hanya menghitung transaksi <strong>selesai</strong>, memakai waktu Asia/Jakarta, dan
+        rentang tanggal inklusif. Baris berlabel <code>[SINTETIS]</code> ikut dihitung dan tetap
+        ditandai pada keterangan sumber <code>dataSource</code>: <code>synthetic</code>,
+        <code>operational</code>, <code>mixed</code>, atau <code>empty</code>. Sebelum
+        dipresentasikan sebagai data nyata, periksa dulu keterangan sumbernya.
+      </p>
+
+      <h3>5.2 Ekspor laporan</h3>
+      <ol class="steps">
+        <li>
+          Terapkan dulu periode yang diinginkan. Kalau belum, tombol
+          <strong>Unduh Excel</strong> dan <strong>Cetak / PDF</strong> dinonaktifkan dan muncul
+          pesan <strong>"Terapkan pilihan periode terlebih dahulu sebelum mengekspor."</strong>
+        </li>
+        <li>
+          Tekan <strong>Unduh Excel</strong>. Muncul pesan
+          <strong>"File {nama} berhasil disiapkan. Periksa folder unduhan browser."</strong> File
+          berisi ringkasan omzet dan pembukuan harian bergaya apotek.
+        </li>
+        <li>
+          Untuk PDF, tekan <strong>Cetak / PDF</strong>, lalu pada dialog browser pilih
+          <strong>Simpan sebagai PDF</strong>.
+        </li>
+      </ol>
+      <p>
+        Dashboard diperbarui otomatis tiap 5 detik. Kalau koneksi terganggu muncul
+        <strong>"Gagal memperbarui dashboard: ..."</strong>—angka terakhir yang berhasil dimuat
+        tetap tampil, jangan langsung dianggap angka terbaru.
+      </p>
+
+      <h3>5.3 Insight Data Science</h3>
+      <p>
+        Menu insight tersedia di backend (<code>/insights/top-selling</code>,
+        <code>/insights/forecast</code>, <code>/insights/restock-recommendations</code>), tetapi
+        hasilnya baru muncul setelah tabel analitik diisi pipeline Data Science. Selama tabel
+        kosong, jawabannya <code>{"available": false}</code>.
+      </p>
+      <div class="meaning">
+        <b>Artinya available: false</b>
+        Bukan error. Ini cara sistem mengatakan "data analitik belum tersedia". Gunakan dashboard
+        dan riwayat transaksi untuk angka operasional sampai pipeline selesai dijalankan.
+      </div>
+      <table class="data">
+        <thead>
+          <tr>
+            <th>Aspek</th>
+            <th>Dashboard Admin</th>
+            <th>Dashboard Pemilik</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Fokus</td>
+            <td>Operasional bulan berjalan</td>
+            <td>Kinerja keuangan per periode</td>
+          </tr>
+          <tr>
+            <td>Omzet</td>
+            <td>Ada</td>
+            <td>Ada</td>
+          </tr>
+          <tr>
+            <td>HPP / laba kotor / margin</td>
+            <td>Tidak ditampilkan</td>
+            <td>Ditampilkan</td>
+          </tr>
+          <tr>
+            <td>Filter tahun / rentang</td>
+            <td>Tidak ada</td>
+            <td>Ada, maksimal 60 bulan</td>
+          </tr>
+          <tr>
+            <td>Ekspor Excel / PDF</td>
+            <td>Tidak ada</td>
+            <td>Ada</td>
+          </tr>
+          <tr>
+            <td>Asisten AI</td>
+            <td>Tidak ada</td>
+            <td>Ada</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section">
+      <div class="kicker">Bagian 6</div>
+      <h2>Asisten AI (Pemilik)</h2>
+      <p>
+        Tombol bundar <strong>Buka asisten AI</strong> ada di pojok kanan bawah dan hanya muncul
+        untuk Pemilik.
+      </p>
+
+      <h3>6.1 Langkah bertanya</h3>
+      <ol class="steps">
+        <li>
+          Tekan tombol <strong>Buka asisten AI</strong>. Panel terbuka dengan sapaan:
+          <em
+            >"Halo! Saya asisten operasional ApotekSync. Tanyakan stok, penjualan, atau saran obat —
+            saya jawab berdasarkan data sistem."</em
+          >
+        </li>
+        <li>
+          Pilih pertanyaan cepat: <strong>Ringkas penjualan hari ini</strong>,
+          <strong>Obat apa yang perlu dipesan?</strong>, atau
+          <strong>Batch mana yang hampir kedaluwarsa?</strong> Atau ketik di kolom
+          <em>Tanya stok, omzet, atau expiry...</em> lalu tekan kirim.
+        </li>
+        <li>
+          Jawaban muncul di panel dalam format teks yang rapi, termasuk tabel atau daftar bila ada.
+        </li>
+      </ol>
+      <figure>
+        <img src="gambar/03-asisten-ai.png" alt="Asisten AI menjawab ringkasan penjualan" />
+        <figcaption>
+          Gambar 11. Asisten AI menjawab pertanyaan cepat "Ringkas penjualan hari ini".
+        </figcaption>
+      </figure>
+      <div class="fieldnote">
+        <b>Batas produk</b>
+        Di bawah kolom input tertulis:
+        <em>"Non-klinis. Jawaban berbasis data sistem, bukan diagnosis/dosis."</em> Asisten tidak
+        boleh dipakai untuk menentukan obat, dosis, atau terapi pasien.
+      </div>
+
+      <h3>6.2 Contoh pertanyaan</h3>
+      <table class="data">
+        <thead>
+          <tr>
+            <th>Bisa ditanyakan</th>
+            <th>Kenapa bisa</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>Obat apa yang perlu dipesan?</code></td>
+            <td>Dataset rekomendasi restock tersedia</td>
+          </tr>
+          <tr>
+            <td><code>Ringkas penjualan bulan ini</code></td>
+            <td>Data transaksi operasional tersedia</td>
+          </tr>
+          <tr>
+            <td><code>Obat terlaris bulan ini apa?</code></td>
+            <td>Daftar produk terlaris tersedia</td>
+          </tr>
+          <tr>
+            <td><code>Tren penjualan 3 bulan terakhir</code></td>
+            <td>Data tren penjualan tersedia</td>
+          </tr>
+        </tbody>
+      </table>
+      <table class="data">
+        <thead>
+          <tr>
+            <th>Sebaiknya tidak ditanyakan</th>
+            <th>Respons yang muncul</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>Dosis paracetamol untuk anak?</code></td>
+            <td>
+              <code>unsupported</code> / <code>out_of_scope</code> — asisten menolak karena
+              menyangkut dosis
+            </td>
+          </tr>
+          <tr>
+            <td><code>Obat apa yang cocok untuk demam?</code></td>
+            <td><code>unsupported</code> — menyangkut terapi</td>
+          </tr>
+          <tr>
+            <td><code>Analisis laba tahun depan?</code></td>
+            <td>Bisa <code>not_implemented</code> kalau jenis analisis belum tersedia</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>6.3 Arti status jawaban AI</h3>
+      <table class="data">
+        <thead>
+          <tr>
+            <th>Status</th>
+            <th>Pesan di panel</th>
+            <th>Artinya</th>
+            <th>Yang dilakukan</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>success</code></td>
+            <td>Isi jawaban langsung</td>
+            <td>Pertanyaan dipahami, data tersedia</td>
+            <td>Baca, tetap cek angka penting di dashboard</td>
+          </tr>
+          <tr>
+            <td><code>unsupported</code> / <code>out_of_scope</code></td>
+            <td>
+              <em
+                >"Maaf, saya hanya membantu pertanyaan operasional apotek, bukan diagnosis atau
+                dosis obat."</em
+              >
+            </td>
+            <td>Di luar batas</td>
+            <td>Tanya hal operasional saja</td>
+          </tr>
+          <tr>
+            <td><code>clarification</code> / <code>low_confidence</code></td>
+            <td><em>"Saya kurang yakin. Coba pertanyaan yang lebih spesifik ya."</em></td>
+            <td>Maksud belum jelas</td>
+            <td>Sertakan periode atau nama obat</td>
+          </tr>
+          <tr>
+            <td><code>not_implemented</code></td>
+            <td><em>"Fitur untuk pertanyaan tersebut belum tersedia."</em></td>
+            <td>Jenis analisis belum dibuat</td>
+            <td>Pakai laporan yang tersedia</td>
+          </tr>
+          <tr>
+            <td><code>service_unavailable</code></td>
+            <td><em>"Layanan asisten AI sedang tidak dapat dihubungi. Coba lagi nanti."</em></td>
+            <td>Service FastAPI belum jalan / belum dikonfigurasi</td>
+            <td>Cek <code>AI_SERVICE_URL</code> atau container</td>
+          </tr>
+          <tr>
+            <td><code>timeout</code></td>
+            <td><em>"Layanan analisis sedang sibuk, coba lagi sebentar."</em></td>
+            <td>Proses lebih dari 15 detik</td>
+            <td>Ulangi beberapa saat kemudian</td>
+          </tr>
+          <tr>
+            <td><code>empty_data</code></td>
+            <td><em>"Data yang dibutuhkan belum tersedia."</em></td>
+            <td>Tabel analitik masih kosong</td>
+            <td>Jalankan pipeline Data Science</td>
+          </tr>
+          <tr>
+            <td><code>error</code></td>
+            <td><em>"Terjadi kesalahan saat memproses pertanyaan."</em></td>
+            <td>Gangguan umum</td>
+            <td>Coba lagi; kalau terus muncul, lapor ke tim</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Asisten tidak pernah dipakai sebagai sumber angka utama. Kalau jawaban dan dashboard
+        berbeda, pakai angka dari dashboard/riwayat transaksi.
+      </p>
+    </section>
+
+    <section class="section">
+      <div class="kicker">Bagian 7</div>
+      <h2>Arti pesan yang sering muncul</h2>
+      <p class="lead">Kumpulan pesan lintas peran supaya mudah dicari cepat.</p>
+      <table class="data">
+        <thead>
+          <tr>
+            <th>Teks di layar</th>
+            <th>Arti sederhana</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>Pembaruan langsung tersambung</code></td>
+            <td>Koneksi data real-time aktif</td>
+          </tr>
+          <tr>
+            <td><code>Menyambungkan pembaruan langsung...</code></td>
+            <td>Masih mencari koneksi; data cadangan tiap 5 detik tetap jalan</td>
+          </tr>
+          <tr>
+            <td><code>Sinkron otomatis · terakhir HH:MM:SS</code></td>
+            <td>Jam terakhir data dimuat ulang</td>
+          </tr>
+          <tr>
+            <td><code>Memuat data...</code> / <code>Memuat ringkasan penjualan...</code></td>
+            <td>Permintaan data masih berjalan</td>
+          </tr>
+          <tr>
+            <td><code>Failed to fetch</code></td>
+            <td>Backend tidak dapat dihubungi</td>
+          </tr>
+          <tr>
+            <td><code>EXPIRED</code></td>
+            <td>Batch lewat expiry dan tidak dipakai penjualan</td>
+          </tr>
+          <tr>
+            <td><code>Perlu dipantau</code> / <code>Kedaluwarsa</code></td>
+            <td>Expiry dekat / sudah lewat</td>
+          </tr>
+          <tr>
+            <td><code>[SINTETIS]</code></td>
+            <td>Data contoh, bukan transaksi asli apotek</td>
+          </tr>
+          <tr>
+            <td><code>dataSource: mixed</code></td>
+            <td>Laporan memuat data asli dan data contoh sekaligus</td>
+          </tr>
+          <tr>
+            <td><code>available: false</code></td>
+            <td>Insight belum punya data, bukan error</td>
+          </tr>
+          <tr>
+            <td><code>service_unavailable</code></td>
+            <td>Layanan AI belum aktif</td>
+          </tr>
+          <tr>
+            <td><code>null</code> pada margin</td>
+            <td>Omzet nol, jadi rasio tidak dihitung</td>
+          </tr>
+          <tr>
+            <td><code>Halaman {n} · {total} ...</code></td>
+            <td>Posisi halaman dan jumlah total data</td>
+          </tr>
+          <tr>
+            <td><code>Sebelumnya</code> / <code>Berikutnya</code></td>
+            <td>Navigasi halaman</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Tampilan di layar kecil</h3>
+      <p>
+        Aplikasi juga bisa dipakai dari ponsel. Menu berpindah ke bilah atas dan bawah, sedangkan
+        sidebar disembunyikan. Tombol Asisten AI tetap tersedia untuk Pemilik.
+      </p>
+      <figure>
+        <img class="phone" src="gambar/13-tampilan-ponsel.png" alt="Tampilan aplikasi di ponsel" />
+        <figcaption>
+          Gambar 12. Tampilan ponsel: navigasi atas, bilah bawah, dan area kerja tetap terbaca.
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="section">
+      <div class="kicker">Bagian 8</div>
+      <h2>Masalah umum dan solusinya</h2>
+      <table class="data">
+        <thead>
+          <tr>
+            <th>Gejala</th>
+            <th>Penyebab paling sering</th>
+            <th>Solusi</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Halaman login muncul <code>Failed to fetch</code></td>
+            <td>Backend belum berjalan atau port berbeda</td>
+            <td>Pastikan backend aktif dan <code>VITE_API_BASE_URL</code> sesuai</td>
+          </tr>
+          <tr>
+            <td>Tombol Masuk terus <code>Memeriksa...</code></td>
+            <td>Permintaan login menggantung</td>
+            <td>Cek koneksi, muat ulang halaman</td>
+          </tr>
+          <tr>
+            <td>Daftar obat kosong di Kasir</td>
+            <td>Master data belum diisi / obat nonaktif</td>
+            <td>Minta Admin mengisi master data dan mengaktifkan obat</td>
+          </tr>
+          <tr>
+            <td>Harga di struk beda dari katalog</td>
+            <td>Admin mengubah harga setelah keranjang disusun</td>
+            <td>Tekan <strong>Validasi keranjang</strong> lagi sebelum simpan</td>
+          </tr>
+          <tr>
+            <td>Dialog cetak tidak muncul</td>
+            <td>Browser memblokir pop-up</td>
+            <td>
+              Buka menu <strong>Struk</strong>, tekan <code>Ctrl+P</code>, pilih Simpan sebagai PDF
+            </td>
+          </tr>
+          <tr>
+            <td>Stok tidak bertambah setelah penerimaan</td>
+            <td>Tampilan gagal refresh</td>
+            <td>Tekan <strong>Perbarui stok</strong> atau <strong>Muat ulang</strong></td>
+          </tr>
+          <tr>
+            <td>Insight menampilkan <code>available: false</code></td>
+            <td>Tabel analitik kosong</td>
+            <td>Jalankan pipeline Data Science; ini bukan error</td>
+          </tr>
+          <tr>
+            <td>Asisten AI menjawab <code>service_unavailable</code></td>
+            <td><code>AI_SERVICE_URL</code> kosong / service mati</td>
+            <td>Cek konfigurasi dan container AI service</td>
+          </tr>
+          <tr>
+            <td>Angka dashboard terasa lama</td>
+            <td>Polling 5 detik belum sempat jalan</td>
+            <td>Tunggu sebentar, perhatikan jam pada <em>Sinkron otomatis</em></td>
+          </tr>
+          <tr>
+            <td>Tampilan berubah sendiri saat membuka menu</td>
+            <td>Pembaruan langsung (SSE) dari perubahan Admin/Kasir</td>
+            <td>Normal; data memang disinkronkan otomatis</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section">
+      <div class="kicker">Bagian 9</div>
+      <h2>Batasan dan keamanan</h2>
+      <ol class="steps">
+        <li>
+          <strong>Jangan memasukkan identitas pasien atau informasi resep.</strong> Aplikasi ini
+          hanya untuk data operasional: omzet, stok, batch, dan transaksi.
+        </li>
+        <li>
+          <strong>Password dan token tidak boleh dibagikan bebas.</strong> Password demo disimpan di
+          <code>.env</code> lokal, bukan di panduan atau source control.
+        </li>
+        <li>
+          <strong>Asisten AI bukan tenaga medis.</strong> Tidak menjawab dosis, diagnosis, atau
+          terapi. Pertanyaan klinis diarahkan ke apoteker.
+        </li>
+        <li>
+          <strong>Angka sintetis diberi label.</strong> Data contoh tetap ditandai
+          <code>[SINTETIS]</code> dan <code>is_synthetic=true</code>. Jangan disajikan sebagai
+          perilaku nyata Apotek Gen Z tanpa keterangan.
+        </li>
+        <li>
+          <strong>Skema database masih kontrak sementara.</strong> Sebelum dipakai lintas cabang
+          atau production, struktur migration perlu ditinjau tim.
+        </li>
+        <li>
+          <strong>Transaksi tidak bisa dibatalkan lewat aplikasi.</strong> Pembatalan penjualan
+          masuk deviasi final pasca-audit. Transaksi salah dilaporkan ke Pemilik/Admin untuk
+          penanganan sesuai prosedur apotek.
+        </li>
+        <li>
+          <strong>Kasir tidak melihat HPP.</strong> Ini batas akses yang disengaja, bukan bug
+          tampilan.
+        </li>
+      </ol>
+    </section>
+
+    <section class="appendix">
+      <div class="kicker">Bagian 10 · Lampiran</div>
+      <h2>Tautan dan lampiran</h2>
+
+      <h3>Tautan langsung</h3>
+      <table class="data">
+        <thead>
+          <tr>
+            <th>Kebutuhan</th>
+            <th>Tautan</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>PDF panduan (dokumen guideline)</td>
+            <td>
+              <a href="Panduan-Penggunaan-ApotekSync-AI.pdf"
+                >Panduan-Penggunaan-ApotekSync-AI.pdf</a
+              >
+            </td>
+          </tr>
+          <tr>
+            <td>Versi README dan gambar</td>
+            <td>
+              <a
+                href="https://github.com/CIFITNIKS/apotek-sync-ai/blob/dev/docs/panduan-penggunaan/README.md"
+                >github.com/CIFITNIKS/apotek-sync-ai · docs/panduan-penggunaan/README.md</a
+              >
+            </td>
+          </tr>
+          <tr>
+            <td>PDF di repositori</td>
+            <td>
+              <a
+                href="https://github.com/CIFITNIKS/apotek-sync-ai/raw/dev/docs/panduan-penggunaan/Panduan-Penggunaan-ApotekSync-AI.pdf"
+                >Unduh PDF dari repositori (branch dev)</a
+              >
+            </td>
+          </tr>
+          <tr>
+            <td>README utama</td>
+            <td>
+              <a
+                href="https://github.com/CIFITNIKS/apotek-sync-ai/blob/dev/README.md#panduan-penggunaan-tautan-langsung"
+                >Bagian Panduan penggunaan</a
+              >
+            </td>
+          </tr>
+          <tr>
+            <td>Alamat demo publik</td>
+            <td><code>apotekgenz.web.id</code></td>
+          </tr>
+          <tr>
+            <td>Akses lokal</td>
+            <td><code>http://localhost:5173</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Alamat layanan lokal</h3>
+      <table class="data compact">
+        <thead>
+          <tr>
+            <th>Layanan</th>
+            <th>Alamat</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Frontend</td>
+            <td><code>http://localhost:5173</code></td>
+          </tr>
+          <tr>
+            <td>Backend API</td>
+            <td><code>http://localhost:4100/api/v1</code></td>
+          </tr>
+          <tr>
+            <td>Data Science API</td>
+            <td><code>http://localhost:8101/api/v1/ds/health</code></td>
+          </tr>
+          <tr>
+            <td>Dashboard Data Science</td>
+            <td><code>http://localhost:8501</code></td>
+          </tr>
+          <tr>
+            <td>AI Service</td>
+            <td><code>http://localhost:8100/health</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Daftar tombol penting</h3>
+      <table class="data compact">
+        <thead>
+          <tr>
+            <th>Tombol</th>
+            <th>Fungsi</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Masuk</td>
+            <td>Memverifikasi username dan password</td>
+          </tr>
+          <tr>
+            <td>Keluar</td>
+            <td>Mengakhiri sesi; token tidak disimpan permanen</td>
+          </tr>
+          <tr>
+            <td>Cari</td>
+            <td>Memaksa pencarian ulang pada kolom yang sedang dipakai</td>
+          </tr>
+          <tr>
+            <td>Tambah</td>
+            <td>Memasukkan obat ke keranjang atau baris item penerimaan</td>
+          </tr>
+          <tr>
+            <td>+ Tambah item</td>
+            <td>Menambah baris pada faktur penerimaan</td>
+          </tr>
+          <tr>
+            <td>Validasi keranjang</td>
+            <td>Cek harga, stok, dan hitung total sebelum menyimpan</td>
+          </tr>
+          <tr>
+            <td>Simpan penjualan</td>
+            <td>Menyimpan transaksi, mengurangi stok, menyiapkan struk</td>
+          </tr>
+          <tr>
+            <td>Simpan penerimaan</td>
+            <td>Menyimpan faktur, batch, dan pergerakan stok</td>
+          </tr>
+          <tr>
+            <td>Simpan opname</td>
+            <td>Menyesuaikan stok sesuai hitungan fisik</td>
+          </tr>
+          <tr>
+            <td>Perbarui stok</td>
+            <td>Memuat ulang ringkasan stok dari backend</td>
+          </tr>
+          <tr>
+            <td>Perbarui</td>
+            <td>Memuat ulang daftar expiry sesuai jumlah hari</td>
+          </tr>
+          <tr>
+            <td>Terapkan filter</td>
+            <td>Memuat ringkasan sesuai periode yang dipilih</td>
+          </tr>
+          <tr>
+            <td>Unduh Excel</td>
+            <td>Menyiapkan workbook omzet + pembukuan</td>
+          </tr>
+          <tr>
+            <td>Cetak / PDF</td>
+            <td>Membuka dialog cetak browser</td>
+          </tr>
+          <tr>
+            <td>Buka asisten AI</td>
+            <td>Membuka panel tanya jawab operasional</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Glosarium singkat</h3>
+      <table class="data compact">
+        <thead>
+          <tr>
+            <th>Istilah</th>
+            <th>Arti</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Batch</strong></td>
+            <td>Kelompok barang dari satu produksi, punya nomor dan tanggal expiry sendiri</td>
+          </tr>
+          <tr>
+            <td><strong>FEFO</strong></td>
+            <td>
+              <em>First Expired, First Out</em> — batch paling cepat kedaluwarsa dijual lebih dulu
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Expiry / kedaluwarsa</strong></td>
+            <td>Tanggal batas pakai/jual pada kemasan</td>
+          </tr>
+          <tr>
+            <td><strong>Opname</strong></td>
+            <td>Hitung fisik stok dan menyesuaikan angka sistem bila ada selisih</td>
+          </tr>
+          <tr>
+            <td><strong>Omzet</strong></td>
+            <td>Total nilai penjualan</td>
+          </tr>
+          <tr>
+            <td><strong>HPP</strong></td>
+            <td>Harga pokok penjualan, modal barang yang terjual</td>
+          </tr>
+          <tr>
+            <td><strong>Laba kotor</strong></td>
+            <td>Omzet dikurangi HPP</td>
+          </tr>
+          <tr>
+            <td><strong>Margin</strong></td>
+            <td>Laba kotor dibagi omzet, dinyatakan sebagai rasio</td>
+          </tr>
+          <tr>
+            <td><strong>Idempotency-Key</strong></td>
+            <td>Kunci unik agar transaksi yang dikirim ulang tidak dobel</td>
+          </tr>
+          <tr>
+            <td><strong>SSE</strong></td>
+            <td><em>Server-Sent Events</em>, kanal pembaruan data langsung dari backend</td>
+          </tr>
+          <tr>
+            <td><strong>Audit</strong></td>
+            <td>Catatan jejak tindakan: siapa, kapan, apa</td>
+          </tr>
+          <tr>
+            <td><strong>Sintetis</strong></td>
+            <td>Data contoh untuk pengujian, bukan transaksi asli</td>
+          </tr>
+          <tr>
+            <td><strong>Non-klinis</strong></td>
+            <td>Tidak berkaitan dengan diagnosis, terapi, atau dosis</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="endnote">
+        Dokumen ini dibuat untuk kebutuhan pendampingan penggunaan produk Asah 2026. Kalau ada
+        langkah yang tersangkut saat demo, catat pesan persisnya di layar dan sertakan jam
+        kejadian—itu membantu tim menelusuri lewat riwayat aktivitas.
+      </div>
+    </section>
+  </body>
+</html>

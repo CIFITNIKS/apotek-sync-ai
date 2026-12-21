@@ -162,8 +162,14 @@ for q in [
 ]:
     add(G, q, "procurement_recommendation", "success", "data_nonempty")
 
+for q in [
+    "Halo, apa kabar?",
+    "Terima kasih.",
+]:
+    add("Small talk", q, "small_talk", "success", "response")
+
 # ---------------------------------------------------------------------------
-# 6. Out-of-scope and unsupported (12)
+# 6. Out-of-scope and unsupported (10)
 # ---------------------------------------------------------------------------
 G = "Di luar cakupan"
 for q in [
@@ -181,8 +187,6 @@ for q in [
     "Bagaimana cara menyembuhkan demam?",
     "Berapa harga saham Bitcoin hari ini?",
     "Bagaimana cara membuat aplikasi?",
-    "Halo, apa kabar?",
-    "Terima kasih.",
     "Apa itu blockchain?",
     "Berapa dosis obat yang harus diminum?",
 ]:

@@ -127,6 +127,18 @@ export interface StockAdjustmentResult {
   qtyAfter: number;
   delta: number;
 }
+export interface BatchExpiryUpdateInput {
+  expiresOn: string;
+  reason: string;
+}
+export interface BatchExpiryUpdateResult {
+  batchId: string;
+  medicineId: string;
+  batchNumber: string;
+  expiresOnBefore: string;
+  expiresOnAfter: string;
+  changed: boolean;
+}
 
 export interface ExpiringBatch {
   id: string;
@@ -237,6 +249,7 @@ export interface InventoryRepository {
   listReceipts(query: ReceiptListQuery): Promise<ReceiptListResult>;
   findReceiptById(id: string): Promise<ReceiptDetail | null>;
   createStockAdjustment(input: StockAdjustmentInput, actorId: string): Promise<StockAdjustmentResult>;
+  updateBatchExpiry(id: string, input: BatchExpiryUpdateInput, actorId: string): Promise<BatchExpiryUpdateResult>;
   listStockMovements(query: { page:number; limit:number }): Promise<StockMovementListResult>;
   listExpiringBatches(withinDays: number): Promise<ExpiringBatch[]>;
 }

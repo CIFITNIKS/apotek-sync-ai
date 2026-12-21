@@ -4,6 +4,7 @@ import {
   ArrowRight,
   Banknote,
   Boxes,
+  Bot,
   Calculator,
   Calendar,
   ChartColumn,
@@ -37,7 +38,6 @@ import {
   ShieldCheck,
   ShoppingCart,
   SlidersHorizontal,
-  Sparkles,
   Store,
   Tag,
   TrendingDown,
@@ -50,7 +50,7 @@ import {
 
 const iconMap: Record<string, LucideIcon> = {
   alert: TriangleAlert,
-  ai: Sparkles,
+  ai: Bot,
   alertCircle: AlertCircle,
   arrowRight: ArrowRight,
   calendar: Calendar,

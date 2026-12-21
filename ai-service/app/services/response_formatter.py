@@ -191,7 +191,7 @@ def format_sales_trend(context: dict, question: str | None = None) -> str:
             return (
                 f"Total omzet penjualan apotek pada periode "
                 f"{context.get('period', 'data tersedia')} adalah "
-                f"{format_currency_idr(total_revenue)}.\\n"
+                f"{format_currency_idr(total_revenue)}.\n"
                 "Perhitungan merupakan penjumlahan omzet pada data bulanan "
                 "yang dikembalikan Data Science API."
             )

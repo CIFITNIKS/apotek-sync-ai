@@ -126,7 +126,7 @@ export function ChatPanel({
         <input
           id="ai-chat-input"
           className="field min-w-0 flex-1"
-          placeholder="Tanya stok, omzet, atau expiry..."
+          placeholder="Tanya apa saja... stok, omzet, atau sekadar sapa"
           value={input}
           onChange={(e) => setInput(e.target.value)}
           disabled={isSending}
@@ -147,10 +147,8 @@ export function ChatPanel({
       </form>
 
       <p className="mt-2 text-[11px] leading-4 text-light-on-surface-variant">
-        <span className="font-semibold text-light-primary">
-          Non-klinis.
-        </span>{" "}
-        Jawaban berbasis data sistem, bukan diagnosis/dosis.
+        <span className="font-semibold text-light-primary">Catatan:</span>{" "}
+        Bisa ngobrol santai, tapi untuk data aku pakai data apotek. Bukan diagnosis/dosis.
       </p>
     </div>
   );

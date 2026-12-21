@@ -542,13 +542,28 @@ export default function ManagerPanel({
     }
   }
 
+  async function submitExpiryUpdate(batchId: string, expiresOn: string, reason: string) {
+    setError("");
+    setSuccess("");
+    setIsLoading(true);
+    try {
+      const result = await api.updateBatchExpiry(token, batchId, { expiresOn, reason });
+      setSuccess(`Expiry batch ${result.batchNumber} diperbarui menjadi ${result.expiresOnAfter}.`);
+      await Promise.all([loadStock(stockSearch, stockPage), refreshExpiry(withinDays)]);
+    } catch (expiryUpdateError) {
+      setError(errorMessage(expiryUpdateError));
+    } finally {
+      setIsLoading(false);
+    }
+  }
+
   async function submitOpname(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!opnameBatchId || !opnameReason.trim()) { setError("Pilih batch dan isi alasan opname."); return; }
     setError(""); setSuccess(""); setIsSubmitting(true);
     try {
       const r = await api.createStockAdjustment(token, { batchId: opnameBatchId, qtyPhysical: opnameQty, reason: opnameReason.trim() });
-      setSuccess(`Opname tersimpan. Stok ${r.batchNumber}: ${r.qtyBefore} ? ${r.qtyAfter} (delta ${r.delta}).`);
+      setSuccess(`Opname tersimpan. Stok ${r.batchNumber}: ${r.qtyBefore} → ${r.qtyAfter} (delta ${r.delta}).`);
       setShowOpname(false); setOpnameReason(""); setOpnameQty(0); setOpnameBatchId("");
       await loadStock(stockSearch, stockPage);
     } catch (e) { setError(errorMessage(e)); } finally { setIsSubmitting(false); }
@@ -597,7 +612,7 @@ export default function ManagerPanel({
               <label className="field-label">Batch
                 <select className="field" value={opnameBatchId} onChange={(e)=>setOpnameBatchId(e.target.value)} required>
                   <option value="">Pilih batch</option>
-                  {allBatches.map((b)=>(<option key={b.id} value={b.id}>{b.medicineName} ? {b.batchNumber} (sistem: {b.qtyOnHand})</option>))}
+                  {allBatches.map((b)=>(<option key={b.id} value={b.id}>{b.medicineName} · {b.batchNumber} (sistem: {b.qtyOnHand})</option>))}
                 </select>
               </label>
               <label className="field-label">Jumlah fisik (qty sebenarnya)
@@ -618,6 +633,7 @@ export default function ManagerPanel({
           onStockRefresh={() => void loadStock(stockSearch, stockPage)}
           onStockSearchChange={setStockSearch}
           onStockSearchSubmit={() => void loadStock(stockSearch, 1)}
+          onUpdateExpiry={(batchId, expiresOn, reason) => submitExpiryUpdate(batchId, expiresOn, reason)}
           onWithinDaysChange={setWithinDays}
           stockPage={stockPage}
           stockResult={stockResult}

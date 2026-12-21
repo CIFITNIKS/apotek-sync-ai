@@ -1,45 +1,61 @@
-import type { InputHTMLAttributes, SelectHTMLAttributes } from "react";
+import type { InputHTMLAttributes, ReactNode, SelectHTMLAttributes } from "react";
 
 export type TextFieldProps = InputHTMLAttributes<HTMLInputElement> & {
   label?: string;
+  hint?: ReactNode;
+  error?: ReactNode;
 };
 
-export function TextField({ label, className = "", id, ...rest }: TextFieldProps) {
+export function TextField({ label, hint, error, className = "", id, ...rest }: TextFieldProps) {
   const field = (
-    <input {...rest} className={["field", className].filter(Boolean).join(" ")} id={id} />
+    <input
+      {...rest}
+      aria-invalid={error ? true : undefined}
+      className={["field", error ? "field-error" : "", className].filter(Boolean).join(" ")}
+      id={id}
+    />
   );
 
-  if (!label) {
+  if (!label && !hint && !error) {
     return field;
   }
 
   return (
     <label className="field-label" htmlFor={id}>
-      {label}
+      {label ? <span>{label}</span> : null}
       {field}
+      {error ? <span className="field-message field-message-error">{error}</span> : hint ? <span className="field-message">{hint}</span> : null}
     </label>
   );
 }
 
 export type SelectFieldProps = SelectHTMLAttributes<HTMLSelectElement> & {
   label?: string;
+  hint?: ReactNode;
+  error?: ReactNode;
 };
 
-export function SelectField({ label, className = "", id, children, ...rest }: SelectFieldProps) {
+export function SelectField({ label, hint, error, className = "", id, children, ...rest }: SelectFieldProps) {
   const field = (
-    <select {...rest} className={["field", className].filter(Boolean).join(" ")} id={id}>
+    <select
+      {...rest}
+      aria-invalid={error ? true : undefined}
+      className={["field", error ? "field-error" : "", className].filter(Boolean).join(" ")}
+      id={id}
+    >
       {children}
     </select>
   );
 
-  if (!label) {
+  if (!label && !hint && !error) {
     return field;
   }
 
   return (
     <label className="field-label" htmlFor={id}>
-      {label}
+      {label ? <span>{label}</span> : null}
       {field}
+      {error ? <span className="field-message field-message-error">{error}</span> : hint ? <span className="field-message">{hint}</span> : null}
     </label>
   );
 }

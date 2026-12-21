@@ -73,7 +73,7 @@ export function AuditLogView({ token }: { token: string }) {
         </table>
       </div>
       <div className="mt-4 flex items-center justify-between gap-3 text-sm text-light-on-surface-variant">
-        <span>Halaman {page} ? {total} catatan</span>
+        <span>Halaman {page} · {total} catatan</span>
         <div className="flex gap-2">
           <button className="button-secondary" type="button" disabled={page<=1||loading} onClick={()=>void load(page-1)}>Sebelumnya</button>
           <button className="button-secondary" type="button" disabled={page*limit>=total||loading} onClick={()=>void load(page+1)}>Berikutnya</button>
