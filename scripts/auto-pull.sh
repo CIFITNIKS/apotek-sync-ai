@@ -2,7 +2,7 @@
 set -euo pipefail
 
 APP_DIR="${APP_DIR:-/opt/apotek-sync-ai}"
-COMPOSE=(docker compose --env-file "$APP_DIR/.env" -f "$APP_DIR/compose.yaml")
+COMPOSE=(docker compose -p apotek-sync-ai --env-file "$APP_DIR/.env" -f "$APP_DIR/compose.yaml")
 
 cd "$APP_DIR"
 git fetch --prune origin
