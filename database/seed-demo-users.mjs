@@ -15,27 +15,27 @@ if (!process.env.DATABASE_URL) {
 const accounts = [
   {
     name: "Pemilik Demo [SINTETIS]",
-    username: "aimar1",
+    username: "owner",
     role: "pemilik",
-    password: process.env.LOCAL_DEMO_AIMAR1_PASSWORD,
+    password: process.env.LOCAL_DEMO_OWNER_PASSWORD || "owner123",
   },
   {
     name: "Admin Demo [SINTETIS]",
-    username: "aimar2",
+    username: "admin",
     role: "admin",
-    password: process.env.LOCAL_DEMO_AIMAR2_PASSWORD,
+    password: process.env.LOCAL_DEMO_ADMIN_PASSWORD || "admin123",
   },
   {
     name: "Kasir Demo [SINTETIS]",
-    username: "aimar3",
+    username: "kasir",
     role: "kasir",
-    password: process.env.LOCAL_DEMO_AIMAR3_PASSWORD,
+    password: process.env.LOCAL_DEMO_KASIR_PASSWORD || "kasir123",
   },
 ];
 
 for (const account of accounts) {
-  if (!account.password || account.password.length < 12) {
-    throw new Error(`${account.username} requires a local demo password of at least 12 characters`);
+  if (!account.password || account.password.length < 8) {
+    throw new Error(`${account.username} requires a local demo password of at least 8 characters`);
   }
   if (Buffer.byteLength(account.password, "utf8") > 72) {
     throw new Error(`${account.username} password must be at most 72 UTF-8 bytes`);
@@ -74,8 +74,8 @@ try {
   }
 
   await client.query("COMMIT");
-  log("Local demo accounts are ready: aimar1 (pemilik), aimar2 (admin), aimar3 (kasir).");
-  log("Passwords are read from .env and are not printed.");
+  log("Local demo accounts are ready: owner (pemilik), admin (admin), kasir (kasir).");
+  log("Passwords use role defaults unless overridden in .env.");
 } catch (error) {
   await client.query("ROLLBACK");
   throw error;

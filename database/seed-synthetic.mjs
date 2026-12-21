@@ -43,7 +43,7 @@ try {
     `UPDATE users
      SET password_hash = $1, is_active = false, is_synthetic = true, updated_at = now()
      WHERE username = ANY($2::text[]) AND is_synthetic = true`,
-    [disabledPasswordHash, ["owner", "admin", "kasir"]],
+    [disabledPasswordHash, ["aimar1", "aimar2", "aimar3"]],
   );
   await client.query(
     `INSERT INTO categories (id, name)

@@ -131,14 +131,18 @@ project Docker lain. Endpoint `frontend` memakai `VITE_API_BASE_URL=http://local
 pada saat image dibangun. Untuk menghentikan seluruh stack: `npm run stack:down`.
 
 `db:seed` hanya memasukkan fixture sintetis berlabel `[SINTETIS]` dan actor sistem nonaktif. Jika
-masih ada akun sintetis legacy `owner`, `admin`, atau `kasir`, seed menonaktifkannya dan mengganti
-password_hash dengan nilai acak sehingga tidak bisa dipakai login. Untuk login lokal, isi
-`LOCAL_DEMO_AIMAR1_PASSWORD`, `LOCAL_DEMO_AIMAR2_PASSWORD`, dan `LOCAL_DEMO_AIMAR3_PASSWORD` di `.env`
-dengan password berbeda minimal 12 karakter, lalu jalankan `npm run db:seed:demo-users`. Akun
-`aimar1` adalah Pemilik, `aimar2` Admin, dan `aimar3` Kasir. Password tidak ditampilkan atau
-disimpan ke source control. Seed akun demo ditolak saat `NODE_ENV=production`, dan tidak akan
-menimpa akun non-sintetis. Jangan jalankan seed atau migration pada database bersama/production
-tanpa review.
+masih ada akun sintetis legacy `aimar1`, `aimar2`, atau `aimar3`, seed menonaktifkannya dan mengganti
+password_hash dengan nilai acak sehingga tidak bisa dipakai login. Untuk login lokal, password default
+adalah `owner123`, `admin123`, dan `kasir123`; bisa dioverride lewat `LOCAL_DEMO_OWNER_PASSWORD`,
+`LOCAL_DEMO_ADMIN_PASSWORD`, dan `LOCAL_DEMO_KASIR_PASSWORD` di `.env` dengan password berbeda minimal
+8 karakter, lalu jalankan `npm run db:seed:demo-users`. Akun `owner` adalah Pemilik, `admin` Admin, dan
+`kasir` Kasir. Seed akun demo ditolak saat `NODE_ENV=production`, dan tidak akan menimpa akun
+non-sintetis. Jangan jalankan seed atau migration pada database bersama/production tanpa review.
+
+Di STB, timer `apotek-sync-deploy.timer` menjalankan `scripts/auto-pull.sh` setiap menit. Skrip ini
+fetch `origin/main`, reset ke commit terbaru, rebuild `postgres`, `ds-api`, `ai-service`, dan `backend`,
+menjalankan migration, seed fixture sintetis, lalu seed ulang akun demo agar password role tetap sinkron dan akun legacy `aimar*` dinonaktifkan. Frontend tidak
+di-rebuild di STB karena frontend di-deploy terpisah ke Vercel.
 
 Untuk demo terintegrasi, jalankan layanan Data Science dan AI di dua terminal PowerShell tambahan
 dari root repository:

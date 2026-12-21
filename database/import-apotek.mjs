@@ -324,7 +324,7 @@ async function main() {
     const ownerResult = await client.query(
       `SELECT id FROM users
        WHERE is_active = true AND is_synthetic = true AND role = 'pemilik'
-       ORDER BY CASE WHEN username = 'aimar1' THEN 0 ELSE 1 END, created_at
+        ORDER BY CASE WHEN username = 'owner' THEN 0 ELSE 1 END, created_at
        LIMIT 1`,
     );
     if (ownerResult.rows.length === 0) {

@@ -576,19 +576,19 @@
         </thead>
         <tbody>
           <tr>
-            <td><code>aimar1</code></td>
+            <td><code>owner</code></td>
             <td>Pemilik</td>
             <td>Semua menu Admin plus omzet, HPP, laba kotor, margin, ekspor</td>
             <td>—</td>
           </tr>
           <tr>
-            <td><code>aimar2</code></td>
+            <td><code>admin</code></td>
             <td>Admin</td>
             <td>Master data, penerimaan, stok &amp; batch, riwayat, dashboard operasional</td>
             <td>Melihat HPP/laba dan menu ekspor Pemilik</td>
           </tr>
           <tr>
-            <td><code>aimar3</code></td>
+            <td><code>kasir</code></td>
             <td>Kasir</td>
             <td>Transaksi, struk, riwayat transaksi milik sendiri</td>
             <td>Master data, stok, penerimaan, laporan laba, asisten AI</td>
@@ -596,10 +596,10 @@
         </tbody>
       </table>
       <p>
-        Password demo tidak ditulis di panduan ini. Nilai aslinya disimpan di file
-        <code>.env</code> lokal (<code>LOCAL_DEMO_AIMAR1_PASSWORD</code>,
-        <code>LOCAL_DEMO_AIMAR2_PASSWORD</code>, <code>LOCAL_DEMO_AIMAR3_PASSWORD</code>). Panitia
-        dan UMKM menerima password dari tim saat sesi demo.
+        Password demo default mengikuti role: <code>owner123</code>, <code>admin123</code>, dan
+        <code>kasir123</code>. Nilainya bisa dioverride lewat <code>LOCAL_DEMO_OWNER_PASSWORD</code>,
+        <code>LOCAL_DEMO_ADMIN_PASSWORD</code>, dan <code>LOCAL_DEMO_KASIR_PASSWORD</code> di
+        <code>.env</code> lokal.
       </p>
       <div class="meaning">
         <b>Artinya kalimat di halaman login</b>
@@ -616,9 +616,12 @@
       <ol class="steps">
         <li>
           Di halaman <strong>Masuk ke akun</strong>, isi <strong>Username</strong>, misalnya
-          <code>aimar3</code>.
+          <code>kasir</code>.
         </li>
-        <li>Isi <strong>Password</strong> yang diberikan tim.</li>
+        <li>
+          Isi <strong>Password</strong> default sesuai role (<code>owner123</code>,
+          <code>admin123</code>, atau <code>kasir123</code>).
+        </li>
         <li>
           Tekan tombol <strong>Masuk</strong>. Tombol berubah jadi
           <strong>Memeriksa...</strong> sebentar saat kredensial diverifikasi.
@@ -751,7 +754,7 @@
       <div class="kicker">Bagian 3</div>
       <h2>Panduan Kasir</h2>
       <p class="lead">
-        Gunakan <code>aimar3</code>. Setelah masuk, Anda langsung berada di menu Transaksi.
+        Gunakan <code>kasir</code>. Setelah masuk, Anda langsung berada di menu Transaksi.
       </p>
 
       <h3>3.1 Mencari obat</h3>
@@ -968,7 +971,7 @@
       <div class="kicker">Bagian 4</div>
       <h2>Panduan Admin</h2>
       <p class="lead">
-        Gunakan <code>aimar2</code>. Menu yang dipakai: Dashboard, Penjualan, Master data,
+        Gunakan <code>admin</code>. Menu yang dipakai: Dashboard, Penjualan, Master data,
         Penerimaan, Stok &amp; Batch, dan Riwayat.
       </p>
 
@@ -1254,7 +1257,7 @@
       <div class="kicker">Bagian 5</div>
       <h2>Panduan Pemilik</h2>
       <p class="lead">
-        Gunakan <code>aimar1</code>. Pemilik melihat semua menu Admin, ditambah laporan
+        Gunakan <code>owner</code>. Pemilik melihat semua menu Admin, ditambah laporan
         omzet/HPP/laba/margin dan tombol Asisten AI di pojok kanan bawah.
       </p>
 

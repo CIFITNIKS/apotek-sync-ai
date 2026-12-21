@@ -63,18 +63,18 @@ Tiga akun demo disiapkan supaya peran bisa dicoba satu per satu:
 
 | Username | Peran   | Bisa melakukan                                                        | Tidak bisa                                              |
 | -------- | ------- | --------------------------------------------------------------------- | ------------------------------------------------------- |
-| `aimar1` | Pemilik | Semua menu Admin + laporan omzet, HPP, laba kotor, margin, ekspor     | —                                                       |
-| `aimar2` | Admin   | Master data, penerimaan, stok & batch, riwayat, dashboard operasional | Melihat HPP/laba dan menu ekspor Pemilik                |
-| `aimar3` | Kasir   | Transaksi, struk, riwayat transaksi milik sendiri                     | Master data, stok, penerimaan, laporan laba, asisten AI |
+| `owner` | Pemilik | Semua menu Admin + laporan omzet, HPP, laba kotor, margin, ekspor     | —                                                       |
+| `admin` | Admin   | Master data, penerimaan, stok & batch, riwayat, dashboard operasional | Melihat HPP/laba dan menu ekspor Pemilik                |
+| `kasir` | Kasir   | Transaksi, struk, riwayat transaksi milik sendiri                     | Master data, stok, penerimaan, laporan laba, asisten AI |
 
-Password demo tidak ditulis di panduan ini karena nilai aslinya disimpan di file `.env` lokal (`LOCAL_DEMO_AIMAR1_PASSWORD`, `LOCAL_DEMO_AIMAR2_PASSWORD`, `LOCAL_DEMO_AIMAR3_PASSWORD`). Panitia dan UMKM menerima password dari tim saat sesi demo. Kalau Anda bagian tim dan perlu membuat/mengganti akun, ikuti bagian "Menjalankan lokal" di README utama.
+Password demo default mengikuti role: `owner123`, `admin123`, dan `kasir123`. Nilainya bisa dioverride lewat `LOCAL_DEMO_OWNER_PASSWORD`, `LOCAL_DEMO_ADMIN_PASSWORD`, dan `LOCAL_DEMO_KASIR_PASSWORD` di `.env` lokal. Kalau Anda bagian tim dan perlu membuat/mengganti akun, ikuti bagian "Menjalankan lokal" di README utama.
 
 > **Artinya:** kalimat di halaman login, _"Token hanya disimpan selama halaman ini terbuka. Gunakan akun lokal yang sudah disiapkan"_, bukan peringatan error. Sesi login memang sengaja tidak disimpan permanen di browser. Tutup tab atau refresh halaman login, maka perlu masuk lagi. Ini disengaja supaya komputer bersama tidak menyimpan akses.
 
 ### 1.3 Langkah masuk
 
-1. Di halaman **Masuk ke akun**, isi **Username**, misalnya `aimar3`.
-2. Isi **Password** yang diberikan tim.
+1. Di halaman **Masuk ke akun**, isi **Username**, misalnya `kasir`.
+2. Isi **Password** default sesuai role (`owner123`, `admin123`, atau `kasir123`).
 3. Tekan tombol **Masuk**. Tombol berubah jadi **Memeriksa...** sebentar saat kredensial diverifikasi.
 4. Setelah berhasil, layar langsung menampilkan menu sesuai peran. Kasir mendarat di **Transaksi penjualan**, Pemilik dan Admin di **Dashboard**.
 
@@ -116,7 +116,7 @@ Satu prinsip yang dipakai di seluruh aplikasi: angka jual, harga, dan stok dihit
 
 ## 3. Panduan Kasir
 
-Gunakan `aimar3`. Setelah masuk, Anda langsung berada di menu **Transaksi**.
+Gunakan `kasir`. Setelah masuk, Anda langsung berada di menu **Transaksi**.
 
 ### 3.1 Mencari obat
 
@@ -206,7 +206,7 @@ Menu **Riwayat** menampilkan daftar transaksi yang **Anda sendiri** catat. Kasir
 
 ## 4. Panduan Admin
 
-Gunakan `aimar2`. Menu yang dipakai: **Dashboard**, **Penjualan**, **Master data**, **Penerimaan**, **Stok & Batch**, dan **Riwayat**.
+Gunakan `admin`. Menu yang dipakai: **Dashboard**, **Penjualan**, **Master data**, **Penerimaan**, **Stok & Batch**, dan **Riwayat**.
 
 ### 4.1 Dashboard Admin
 
@@ -339,7 +339,7 @@ _Gambar 8. Riwayat aktivitas dipakai untuk menelusuri siapa melakukan perubahan.
 
 ## 5. Panduan Pemilik
 
-Gunakan `aimar1`. Pemilik melihat semua menu Admin, ditambah laporan omzet/HPP/laba/margin dan tombol Asisten AI di pojok kanan bawah.
+Gunakan `owner`. Pemilik melihat semua menu Admin, ditambah laporan omzet/HPP/laba/margin dan tombol Asisten AI di pojok kanan bawah.
 
 ### 5.1 Dashboard Pemilik
 
