@@ -1,6 +1,7 @@
 import cors from "cors";
 import express, { type Express } from "express";
 import helmet from "helmet";
+import type { Pool } from "pg";
 import { createAiRouter } from "./ai/routes.js";
 import { createAuditRouter } from "./audit/routes.js";
 import { createPgAuditRepository } from "./audit/repository.js";
@@ -27,10 +28,11 @@ export interface AppDependencies {
   frontendOrigin: string;
   insightsRepository: InsightsRepository;
   inventoryRepository: InventoryRepository;
+  jwtAccessTtlSeconds?: number;
   jwtSecret: string;
   salesRepository: SalesRepository;
   realtimeHub?: RealtimeHub;
-  pool?: import("pg").Pool;
+  pool?: Pool;
 }
 
 export function createApp({
@@ -40,18 +42,36 @@ export function createApp({
   frontendOrigin,
   insightsRepository,
   inventoryRepository,
+  jwtAccessTtlSeconds,
   jwtSecret,
   salesRepository,
   realtimeHub = new RealtimeHub(),
   pool,
 }: AppDependencies): Express {
   const app = express();
-  const authService = new AuthService(authRepository, jwtSecret);
+  const authService = new AuthService(authRepository, jwtSecret, jwtAccessTtlSeconds);
 
   app.disable("x-powered-by");
   app.use(helmet());
   app.use(cors({ origin: frontendOrigin }));
   app.use(express.json({ limit: "100kb" }));
+
+  app.get(`${apiPrefix}/health`, (_request, response) => {
+    response.status(200).json({ status: "ok" });
+  });
+
+  app.get(`${apiPrefix}/ready`, async (_request, response) => {
+    try {
+      await checkDatabase();
+      response.status(200).json({ status: "ready" });
+    } catch (error) {
+      console.error(
+        "Database readiness check failed",
+        error instanceof Error ? error.name : "UnknownError",
+      );
+      response.status(503).json({ status: "not_ready" });
+    }
+  });
 
   app.get(`${apiPrefix}/events`, authenticate(authService), (_request, response) =>
     realtimeHub.connect(response),
@@ -91,23 +111,6 @@ export function createApp({
   if (pool) {
     app.use(apiPrefix, createAuditRouter(authService, createPgAuditRepository(pool)));
   }
-
-  app.get(`${apiPrefix}/health`, (_request, response) => {
-    response.status(200).json({ status: "ok" });
-  });
-
-  app.get(`${apiPrefix}/ready`, async (_request, response) => {
-    try {
-      await checkDatabase();
-      response.status(200).json({ status: "ready" });
-    } catch (error) {
-      console.error(
-        "Database readiness check failed",
-        error instanceof Error ? error.name : "UnknownError",
-      );
-      response.status(503).json({ status: "not_ready" });
-    }
-  });
 
   app.use((_request, response) => {
     response.status(404).json({

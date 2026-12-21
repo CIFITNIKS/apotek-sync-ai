@@ -4,6 +4,8 @@ import type { Pool, PoolClient } from "pg";
 import { ApiError } from "../errors/api-error.js";
 import { minorUnitsToNumber, parseMoneyToMinorUnits } from "../sales/money.js";
 import type {
+  BatchExpiryUpdateInput,
+  BatchExpiryUpdateResult,
   Category,
   CreateGoodsReceiptInput,
   CreateMedicineInput,
@@ -896,7 +898,42 @@ export function createPgInventoryRepository(pool: Pool): InventoryRepository {
       }
     },
 
-  
+  async updateBatchExpiry(id: string, input: BatchExpiryUpdateInput, actorId: string): Promise<BatchExpiryUpdateResult> {
+      const client = await pool.connect();
+      try {
+        await client.query("BEGIN");
+        const batchRes = await client.query<{
+          id: string; medicineId: string; batchNumber: string; expiresOn: string;
+        }>(
+          `SELECT id::text, medicine_id::text AS "medicineId", batch_number AS "batchNumber", expires_on::text AS "expiresOn"
+           FROM batches WHERE id = $1 FOR UPDATE`,
+          [id],
+        );
+        const batch = batchRes.rows[0];
+        if (!batch) throw new ApiError(404, "NOT_FOUND", "Batch tidak ditemukan");
+        const expiresOnBefore = batch.expiresOn;
+        const changed = expiresOnBefore !== input.expiresOn;
+        if (changed) {
+          await client.query(`UPDATE batches SET expires_on = $1, updated_at = now() WHERE id = $2`, [input.expiresOn, batch.id]);
+        }
+        await writeAudit(client, {
+          actorId,
+          action: "BATCH_EXPIRY_UPDATED",
+          entityType: "batch",
+          entityId: batch.id,
+          reason: input.reason,
+          metadata: { expiresOnBefore, expiresOnAfter: input.expiresOn, changed, batchNumber: batch.batchNumber },
+        });
+        await client.query("COMMIT");
+        return { batchId: batch.id, medicineId: batch.medicineId, batchNumber: batch.batchNumber, expiresOnBefore, expiresOnAfter: input.expiresOn, changed };
+      } catch (error) {
+        await rollback(client);
+        throw error;
+      } finally {
+        client.release();
+      }
+    },
+
   async listStockMovements(query: { page: number; limit: number }) {
       const offset = (query.page - 1) * query.limit;
       const [rows, count] = await Promise.all([

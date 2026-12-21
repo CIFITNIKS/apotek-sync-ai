@@ -11,9 +11,9 @@ export function AiAssistantCard({ token }: { token: string }) {
           <Icon name="ai" />
         </span>
         <div>
-          <h3 className="panel-title">Tanya Asisten AI</h3>
+          <h3 className="panel-title">Asisten AI</h3>
           <p className="mt-1 text-sm text-light-on-surface-variant">
-            Tanyakan tren omzet, produk terlaris, atau rekomendasi pengadaan dari data historis.
+            Tanya santai juga boleh. Untuk angka operasional, jawabannya pakai data apotek.
           </p>
         </div>
         <span className="ml-auto inline-flex items-center rounded-full bg-light-surface-container-high px-2.5 py-1 text-[11px] font-semibold text-light-on-surface-variant">

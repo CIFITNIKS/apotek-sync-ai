@@ -119,6 +119,14 @@ const stockAdjustmentSchema = Joi.object<{ batchId: string; qtyPhysical: number;
   reason: Joi.string().trim().min(3).max(500).required(),
 }).unknown(false);
 
+const batchExpiryUpdateSchema = Joi.object<{ expiresOn: string; reason: string }>({
+  expiresOn: Joi.string().custom((value: string, helpers) => {
+    if (!isIsoDate(value)) return helpers.error("string.pattern.base");
+    return value;
+  }).required(),
+  reason: Joi.string().trim().min(3).max(500).required(),
+}).unknown(false);
+
 const expiryQuerySchema = Joi.object<{ withinDays: number }>({
   withinDays: Joi.number().integer().min(0).max(365).default(30),
 }).unknown(false);
@@ -340,6 +348,23 @@ export function createInventoryRouter(
     if (!actor) throw new ApiError(401, "UNAUTHENTICATED", "Autentikasi diperlukan");
     const result = await repository.createStockAdjustment(value, actor.id);
     response.status(201).json(result);
+  });
+
+  router.patch("/batches/:id/expiry", authenticated, managers, async (request, response) => {
+    const id = request.params.id;
+    if (typeof id !== "string" || uuidSchema.validate(id).error) {
+      throw new ApiError(400, "VALIDATION_ERROR", "ID batch tidak valid");
+    }
+    const { error, value } = batchExpiryUpdateSchema.validate(request.body, {
+      abortEarly: false,
+      convert: true,
+    });
+    if (error) {
+      throwValidation(error, "Input pembaruan kedaluwarsa tidak valid");
+    }
+    const actor = request.authUser;
+    if (!actor) throw new ApiError(401, "UNAUTHENTICATED", "Autentikasi diperlukan");
+    response.status(200).json(await repository.updateBatchExpiry(id, value, actor.id));
   });
 
   router.get("/expiry", authenticated, managers, async (request, response) => {

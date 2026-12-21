@@ -48,7 +48,7 @@ export function SalesHistoryView({ token, salesResult, salesPage, isLoading, onL
       </div>
       {salesResult ? (
         <div className="mt-4 flex items-center justify-between gap-3 text-sm text-light-on-surface-variant">
-          <span>Halaman {salesResult.page} ? {salesResult.total} transaksi</span>
+          <span>Halaman {salesResult.page} · {salesResult.total} transaksi</span>
           <div className="flex gap-2">
             <button className="button-secondary" disabled={salesResult.page <= 1 || isLoading} onClick={() => onLoadPage(salesPage - 1)} type="button">Sebelumnya</button>
             <button className="button-secondary" disabled={salesResult.page * salesResult.limit >= salesResult.total || isLoading} onClick={() => onLoadPage(salesPage + 1)} type="button">Berikutnya</button>
@@ -61,7 +61,7 @@ export function SalesHistoryView({ token, salesResult, salesPage, isLoading, onL
           <div className="flex items-start justify-between gap-3">
             <div>
               <h4 className="font-semibold">Detail transaksi: {detail.invoiceNo}</h4>
-              <p className="text-sm text-light-on-surface-variant">{formatDateTime(detail.createdAt)} ? {detail.status} ? Total {formatCurrency(detail.total)}</p>
+              <p className="text-sm text-light-on-surface-variant">{formatDateTime(detail.createdAt)} · {detail.status} · Total {formatCurrency(detail.total)}</p>
             </div>
             <button className="button-secondary" type="button" onClick={() => setDetail(null)}>Tutup</button>
           </div>

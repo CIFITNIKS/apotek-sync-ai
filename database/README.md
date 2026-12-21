@@ -21,9 +21,10 @@ npm run db:seed
 
 `db:seed` memasukkan katalog, faktur, batch, dan stock movement **sintetis** untuk demo lokal.
 Nama produk/pemasok berlabel `[SINTETIS]`; akun seed sistem nonaktif hanya menjadi actor pencatatan
-fixture dan tidak dapat digunakan untuk login. Seed bersifat idempotent dan menolak berjalan saat
-`NODE_ENV=production`. Jangan jalankan seed/migration pada database bersama atau production tanpa
-review.
+fixture dan tidak dapat digunakan untuk login. Akun sintetis legacy `owner`, `admin`, dan `kasir`
+dinonaktifkan dan password_hash-nya diganti dengan nilai acak. Seed bersifat idempotent dan menolak
+berjalan saat `NODE_ENV=production`. Jangan jalankan seed/migration pada database bersama atau
+production tanpa review.
 
 Periksa PostgreSQL dan hentikan container lokal dengan:
 
@@ -41,13 +42,16 @@ npm run db:down
 - Migration `002` adalah **kontrak sementara untuk development**. Tim perlu meninjau nama field,
   relasi, aturan invoice, kategori, expiry, dan penerimaan sebelum schema digunakan
   bersama/production.
+- Migration `003` menambahkan skema `analytics` untuk kontrak DS/backend.
+- Migration `004` menambahkan unique `(medicine_id, batch_number)` pada `batches`.
 - Perubahan setelah migration ini diterapkan harus berupa migration berikutnya, bukan edit file
-  `002`.
+  sebelumnya.
 - Repository transaksi menggunakan harga master obat dan batch dengan stok, modal, tanggal expiry,
   serta label sintetis.
 - Penjualan memakai transaksi PostgreSQL, FEFO, snapshot harga jual/modal, stock movement, dan
   idempotency key.
 - Perubahan harga menyimpan alasan, actor, waktu, harga lama, dan harga baru ke `price_history`.
 
-Akun login tidak dibuat oleh migration atau seed sintetis. Provisioning akun harus menggunakan
-mekanisme yang disetujui tim. Contoh data lokal bukan data aktual Apotek Gen Z.
+Akun login tidak dibuat oleh migration atau seed sintetis. Untuk demo lokal, akun dibuat terpisah
+lewat `npm run db:seed:demo-users` dengan password dari `.env`. Provisioning akun production harus
+menggunakan mekanisme yang disetujui tim. Contoh data lokal bukan data aktual Apotek Gen Z.

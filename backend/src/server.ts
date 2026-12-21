@@ -30,6 +30,7 @@ const app = createApp({
   frontendOrigin: config.frontendOrigin,
   insightsRepository: createPgInsightsRepository(pool),
   inventoryRepository: createPgInventoryRepository(pool),
+  jwtAccessTtlSeconds: config.jwtAccessTtlSeconds,
   jwtSecret: config.jwtSecret,
   salesRepository: createPgSalesRepository(pool),
   realtimeHub,

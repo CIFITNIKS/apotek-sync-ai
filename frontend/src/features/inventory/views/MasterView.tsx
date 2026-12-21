@@ -278,8 +278,8 @@ export function MasterView({
               />
               {search ? (
                 <button aria-label="Hapus pencarian" className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full px-2 py-1 text-xs text-light-on-surface-variant hover:bg-light-surface-container-high" onClick={() => onSearchChange("")} type="button">
-                ?
-              </button>
+                  ?
+                </button>
               ) : null}
             </div>
             <button className="button-secondary shrink-0" type="submit">Cari</button>

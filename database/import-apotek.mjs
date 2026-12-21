@@ -322,10 +322,15 @@ async function main() {
     }
 
     const ownerResult = await client.query(
-      "SELECT id FROM users WHERE username = 'owner' AND is_active = true LIMIT 1",
+      `SELECT id FROM users
+       WHERE is_active = true AND is_synthetic = true AND role = 'pemilik'
+       ORDER BY CASE WHEN username = 'aimar1' THEN 0 ELSE 1 END, created_at
+       LIMIT 1`,
     );
     if (ownerResult.rows.length === 0) {
-      fatal("Akun 'owner' tidak ditemukan - jalankan 'npm run db:seed' terlebih dahulu");
+      fatal(
+        "Akun pemilik sintetis tidak ditemukan - jalankan 'npm run db:seed:demo-users' terlebih dahulu",
+      );
     }
     const ownerId = ownerResult.rows[0].id;
 

@@ -110,7 +110,7 @@ describe("authentication", () => {
       .send({ username: "kasir_uji", password: "correct-password" });
 
     expect(login.status).toBe(200);
-    expect(login.body.expiresIn).toBe(900);
+    expect(login.body.expiresIn).toBe(28800);
     expect(login.body.user).toEqual({
       id: "c371b03c-01cb-4d18-83ec-3189812e9dd9",
       name: "Kasir Uji",

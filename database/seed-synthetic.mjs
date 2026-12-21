@@ -41,8 +41,8 @@ try {
   );
   await client.query(
     `UPDATE users
-     SET is_active = false, password_hash = $1
-     WHERE username = ANY($2::text[]) AND is_synthetic = true AND is_active = true`,
+     SET password_hash = $1, is_active = false, is_synthetic = true, updated_at = now()
+     WHERE username = ANY($2::text[]) AND is_synthetic = true`,
     [disabledPasswordHash, ["owner", "admin", "kasir"]],
   );
   await client.query(

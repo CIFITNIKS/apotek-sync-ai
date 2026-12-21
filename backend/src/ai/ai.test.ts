@@ -1,4 +1,3 @@
-
 import bcrypt from "bcryptjs";
 import request from "supertest";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -127,10 +126,7 @@ const salesRepository: SalesRepository = {
   })),
 };
 
-async function createAiFixture(
-  role: UserRole = "kasir",
-  aiService: AiServiceConfig = offlineAi,
-) {
+async function createAiFixture(role: UserRole = "kasir", aiService: AiServiceConfig = offlineAi) {
   const account = {
     id: userId,
     name: "Pengguna Uji",
@@ -150,9 +146,7 @@ async function createAiFixture(
           }
         : null,
     ),
-    findByUsername: vi.fn(async (username) =>
-      username === account.username ? account : null,
-    ),
+    findByUsername: vi.fn(async (username) => (username === account.username ? account : null)),
     recordFailedLogin: vi.fn(async () => undefined),
     recordLoginSuccess: vi.fn(async () => undefined),
   };
@@ -163,12 +157,12 @@ async function createAiFixture(
     checkDatabase: async () => undefined,
     frontendOrigin: "http://localhost:5173",
     insightsRepository: {
-      getTopSelling: vi.fn(async (_month: string, _limit: number): Promise<TopSellingResult> => ({
+      getTopSelling: vi.fn(async (): Promise<TopSellingResult> => ({
         available: false,
         generatedAt: null,
         items: [],
       })),
-      getForecast: vi.fn(async (_month: string): Promise<ForecastResult> => ({
+      getForecast: vi.fn(async (): Promise<ForecastResult> => ({
         available: false,
         generatedAt: null,
         items: [],
@@ -178,7 +172,7 @@ async function createAiFixture(
         generatedAt: null,
         items: [],
       })),
-      getPembukuanRows: vi.fn(async (_from: string, _to: string) => []),
+      getPembukuanRows: vi.fn(async () => []),
     },
     inventoryRepository,
     jwtSecret,
@@ -186,10 +180,7 @@ async function createAiFixture(
   });
 
   const accessToken = (
-    await new AuthService(authRepository, jwtSecret).login(
-      account.username,
-      "correct-password",
-    )
+    await new AuthService(authRepository, jwtSecret).login(account.username, "correct-password")
   ).accessToken;
 
   return { accessToken, app };
@@ -203,9 +194,7 @@ describe("POST /ai/chat", () => {
   it("requires authentication", async () => {
     const { app } = await createAiFixture();
 
-    const response = await request(app)
-      .post("/api/v1/ai/chat")
-      .send({ question: "Stok berapa?" });
+    const response = await request(app).post("/api/v1/ai/chat").send({ question: "Stok berapa?" });
 
     expect(response.status).toBe(401);
     expect(response.body.error.code).toBe("UNAUTHENTICATED");
@@ -239,7 +228,7 @@ describe("POST /ai/chat", () => {
   });
 
   it("proxies the question to FastAPI with the service token", async () => {
-    const fetchMock = vi.fn(async (_url: string | URL | Request, _init?: RequestInit) => ({
+    const fetchMock = vi.fn(async () => ({
       ok: true,
       status: 200,
       json: async () => ({
@@ -266,9 +255,7 @@ describe("POST /ai/chat", () => {
 
     expect(response.status).toBe(200);
     expect(response.body.status).toBe("ok");
-    expect(response.body.answer).toBe(
-      "Stok Paracetamol 500mg saat ini 30 papan.",
-    );
+    expect(response.body.answer).toBe("Stok Paracetamol 500mg saat ini 30 papan.");
 
     expect(fetchMock).toHaveBeenCalledTimes(1);
 
@@ -309,8 +296,7 @@ describe("POST /ai/chat", () => {
     expect(response.status).toBe(503);
     expect(response.body).toEqual({
       status: "service_unavailable",
-      message:
-        "Layanan asisten AI sedang tidak dapat dihubungi, coba lagi nanti.",
+      message: "Layanan asisten AI sedang tidak dapat dihubungi, coba lagi nanti.",
     });
   });
 
@@ -318,10 +304,7 @@ describe("POST /ai/chat", () => {
     vi.stubGlobal(
       "fetch",
       vi.fn(async () => {
-        throw new DOMException(
-          "The operation was aborted.",
-          "TimeoutError",
-        );
+        throw new DOMException("The operation was aborted.", "TimeoutError");
       }),
     );
 
@@ -367,8 +350,7 @@ describe("POST /ai/chat", () => {
     expect(response.status).toBe(503);
     expect(response.body).toEqual({
       status: "service_unavailable",
-      message:
-        "Layanan asisten AI sedang tidak dapat dihubungi, coba lagi nanti.",
+      message: "Layanan asisten AI sedang tidak dapat dihubungi, coba lagi nanti.",
     });
   });
 });

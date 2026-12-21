@@ -291,6 +291,50 @@ describe("POST /api/v1/sales", () => {
     });
   });
 
+  it("returns the same in-flight sale for concurrent idempotent requests", async () => {
+    const { accessToken, app, salesRepository } = await createSalesFixture();
+    const inFlight = new Map<string, ReturnType<SalesRepository["createSale"]>>();
+    let worked = 0;
+    vi.mocked(salesRepository.createSale).mockImplementation(({ idempotencyKey }) => {
+      const existing = inFlight.get(idempotencyKey);
+      if (existing) return existing;
+      const pending = (async () => {
+        worked += 1;
+        await new Promise((resolve) => setTimeout(resolve, 10));
+        return {
+          id: "00000000-0000-4000-8000-000000000301",
+          invoiceNo: "00000000-0000-4000-8000-000000000301",
+          createdAt: "2026-12-06T10:00:00.000Z",
+          status: "selesai" as const,
+          total: 100,
+          isSynthetic: false,
+          items: [],
+        };
+      })();
+      inFlight.set(idempotencyKey, pending);
+      return pending;
+    });
+
+    const [first, second] = await Promise.all([
+      request(app)
+        .post("/api/v1/sales")
+        .set("Authorization", `Bearer ${accessToken}`)
+        .set("Idempotency-Key", "synthetic-sale-concurrent")
+        .send({ items: [{ medicineId: firstMedicineId, qty: 1 }] }),
+      request(app)
+        .post("/api/v1/sales")
+        .set("Authorization", `Bearer ${accessToken}`)
+        .set("Idempotency-Key", "synthetic-sale-concurrent")
+        .send({ items: [{ medicineId: firstMedicineId, qty: 1 }] }),
+    ]);
+
+    expect(first.status).toBe(201);
+    expect(second.status).toBe(201);
+    expect(first.body).toEqual(second.body);
+    expect(worked).toBe(1);
+    expect(salesRepository.createSale).toHaveBeenCalledTimes(2);
+  });
+
   it("requires an idempotency key and rejects other roles", async () => {
     const cashier = await createSalesFixture();
     const missingKeyResponse = await request(cashier.app)

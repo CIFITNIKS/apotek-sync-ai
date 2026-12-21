@@ -1,4 +1,7 @@
-﻿import { useEffect, useRef } from "react";
+﻿
+import { useEffect, useRef } from "react";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 import { Icon } from "../atoms/Icon";
 import type { ChatMessage } from "../../hooks/useAiChat";
 
@@ -22,8 +25,12 @@ export function ChatPanel({
   compact,
 }: Props) {
   const endRef = useRef<HTMLDivElement | null>(null);
+
   useEffect(() => {
-    endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
+    endRef.current?.scrollIntoView({
+      behavior: "smooth",
+      block: "end",
+    });
   }, [messages, isSending]);
 
   return (
@@ -36,10 +43,14 @@ export function ChatPanel({
       >
         {messages.map((m) => {
           const isUser = m.role === "user";
+
           return (
             <div
               key={m.id}
-              className={["flex", isUser ? "justify-end" : "justify-start"].join(" ")}
+              className={[
+                "flex",
+                isUser ? "justify-end" : "justify-start",
+              ].join(" ")}
             >
               <div
                 className={[
@@ -53,11 +64,22 @@ export function ChatPanel({
                         : "rounded-bl-md bg-light-surface-container-low text-light-on-surface",
                 ].join(" ")}
               >
-                {m.text}
+                {isUser ? (
+                  <div className="whitespace-pre-wrap">
+                    {m.text}
+                  </div>
+                ) : (
+                  <div className="chat-markdown">
+                    <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                      {m.text}
+                    </ReactMarkdown>
+                  </div>
+                )}
               </div>
             </div>
           );
         })}
+
         {isSending ? (
           <div className="flex justify-start">
             <div className="flex items-center gap-1 rounded-2xl rounded-bl-md bg-light-surface-container-low px-4 py-3">
@@ -65,12 +87,15 @@ export function ChatPanel({
                 <span
                   key={i}
                   className="inline-block size-1.5 rounded-full bg-light-primary/60"
-                  style={{ animation: `typing-bounce 1s ${i * 0.15}s infinite` }}
+                  style={{
+                    animation: `typing-bounce 1s ${i * 0.15}s infinite`,
+                  }}
                 />
               ))}
             </div>
           </div>
         ) : null}
+
         <div ref={endRef} />
       </div>
 
@@ -97,14 +122,16 @@ export function ChatPanel({
         <label className="sr-only" htmlFor="ai-chat-input">
           Pertanyaan
         </label>
+
         <input
           id="ai-chat-input"
           className="field min-w-0 flex-1"
-          placeholder="Tanya stok, omzet, atau expiry..."
+          placeholder="Tanya apa saja... stok, omzet, atau sekadar sapa"
           value={input}
           onChange={(e) => setInput(e.target.value)}
           disabled={isSending}
         />
+
         <button
           type="submit"
           disabled={isSending || !input.trim()}
@@ -118,9 +145,10 @@ export function ChatPanel({
           )}
         </button>
       </form>
+
       <p className="mt-2 text-[11px] leading-4 text-light-on-surface-variant">
-        <span className="font-semibold text-light-primary">Non-klinis.</span> Jawaban berbasis data
-        sistem, bukan diagnosis/dosis.
+        <span className="font-semibold text-light-primary">Catatan:</span>{" "}
+        Bisa ngobrol santai, tapi untuk data aku pakai data apotek. Bukan diagnosis/dosis.
       </p>
     </div>
   );

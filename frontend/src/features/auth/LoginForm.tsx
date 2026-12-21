@@ -8,7 +8,13 @@ import { Notice } from "../../components/molecules/Notice";
 import { AuthLayout } from "../../components/layouts/AuthLayout";
 import { AuthCard } from "../../components/organisms/AuthCard";
 
-export function LoginForm({ onLogin }: { onLogin: (session: Session) => void }) {
+export function LoginForm({
+  onLogin,
+  notice,
+}: {
+  onLogin: (session: Session) => void;
+  notice?: string;
+}) {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -37,15 +43,16 @@ export function LoginForm({ onLogin }: { onLogin: (session: Session) => void }) 
         className="w-full px-4 flex justify-center"
       >
         <AuthCard
-          subtitle="Masuk untuk mengelola transaksi dan persediaan apotek."
-          title="Masuk ke akun"
+          subtitle="Kelola penjualan, stok, dan laporan apotek dalam satu tempat."
+          title="Masuk"
         >
-          <p className="eyebrow mb-4">A26-CS239 · Apotek Gen Z</p>
           <form className="space-y-5" onSubmit={submit}>
+            {notice ? <Notice tone="warning">{notice}</Notice> : null}
             <TextField
               autoComplete="username"
               label="Username"
               onChange={(event) => setUsername(event.target.value)}
+              placeholder="Masukkan username"
               required
               value={username}
             />
@@ -53,6 +60,7 @@ export function LoginForm({ onLogin }: { onLogin: (session: Session) => void }) 
               autoComplete="current-password"
               label="Password"
               onChange={(event) => setPassword(event.target.value)}
+              placeholder="Masukkan password"
               required
               type="password"
               value={password}
@@ -62,10 +70,6 @@ export function LoginForm({ onLogin }: { onLogin: (session: Session) => void }) 
               {isSubmitting ? "Memeriksa..." : "Masuk"}
             </Button>
           </form>
-          <p className="mt-6 text-xs leading-5 text-light-on-surface-variant">
-            Token hanya disimpan selama halaman ini terbuka. Gunakan akun lokal yang sudah
-            disiapkan.
-          </p>
         </AuthCard>
       </motion.div>
     </AuthLayout>

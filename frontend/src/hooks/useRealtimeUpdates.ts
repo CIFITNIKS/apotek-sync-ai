@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { connectRealtimeEvents } from "../api";
+import { connectRealtimeEvents, notifyUnauthorized } from "../api";
 
 export const DATA_UPDATED_EVENT = "apotek-sync:data-updated";
 
@@ -21,6 +21,10 @@ export function useRealtimeUpdates(token: string): ConnectionStatus {
         controller = new AbortController();
         try {
           const response = await connectRealtimeEvents(token, controller.signal);
+          if (response.status === 401) {
+            notifyUnauthorized();
+            return;
+          }
           if (!response.ok || !response.body) {
             throw new Error(`Realtime connection failed (HTTP ${response.status})`);
           }

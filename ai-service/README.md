@@ -4,12 +4,12 @@ Layanan percakapan berbasis AI untuk analitik operasional apotek, wawasan penjua
 
 ## Menjalankan Seluruh Aplikasi Secara Lokal
 
-Untuk menjalankan ApotekSync AI secara lokal, buka empat terminal PowerShell secara terpisah.
+Untuk menjalankan seluruh aplikasi secara lokal, buka empat terminal PowerShell pada direktori root repository `apotek-sync-ai`. Jalankan setiap layanan pada terminal masing-masing sesuai urutan berikut.
 
 ### 1. Terminal 1 — Data Science API
 
 ```powershell
-cd "C:\Users\ROG STRIX\Desktop\apotek-sync-ai\data-science"
+cd .\data-science
 .\.venv\Scripts\Activate.ps1
 python -m uvicorn api.main:app --reload --port 8001
 ```
@@ -17,7 +17,7 @@ python -m uvicorn api.main:app --reload --port 8001
 ### 2. Terminal 2 — AI Service
 
 ```powershell
-cd "C:\Users\ROG STRIX\Desktop\apotek-sync-ai\ai-service"
+cd .\ai-service
 .\.venv\Scripts\Activate.ps1
 python -m uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 ```
@@ -25,14 +25,14 @@ python -m uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 ### 3. Terminal 3 — Express Backend
 
 ```powershell
-cd "C:\Users\ROG STRIX\Desktop\apotek-sync-ai\backend"
+cd .\backend
 npm run dev
 ```
 
 ### 4. Terminal 4 — Frontend
 
 ```powershell
-cd "C:\Users\ROG STRIX\Desktop\apotek-sync-ai\frontend"
+cd .\frontend
 npm run dev
 ```
 
@@ -60,13 +60,6 @@ npm run dev
 **Primary Language:** Python  
 **API Framework:** FastAPI  
 **Classifier Intent:** TF-IDF + Calibrated Linear SVM
-
-## Kontributor
-
-- **Arvin Farrel Pramuditya**
-- **Muhammad Abid Huzaifi**
-
----
 
 # 1. Gambaran Umum
 
@@ -435,7 +428,7 @@ AI Service menggunakan hasil model tersebut dan tidak melatih model operasional 
 
 | Tugas | Model / Konfigurasi | Metrik yang Dilaporkan |
 |---|---|---|
-| Peramalan permintaan | Moving Average, 12 weeks | WAPE approximately 78.11% |
+| Peramalan permintaan | Moving Average, 12 weeks | WAPE sekitar 78,11% |
 | Klasifikasi penjualan produk | Logistic Regression | F1-score approximately 0.653 |
 | Pengelompokan pergerakan persediaan | KMeans, k=4 | Silhouette Score dan Inertia didokumentasikan oleh tim Data Science |
 
@@ -714,7 +707,7 @@ experiments/
 | `evaluation_metadata.json` | Menyimpan protokol evaluasi komparatif dan sidik jari dataset. |
 | `test_predictions.csv` | Menyimpan label aktual dan hasil prediksi dari keempat pendekatan. |
 | `*_confusion_matrix.csv` | Confusion matrix for each approach. |
-| `*_classification_report.json` | Per-class classification metrics. |
+| `*_classification_report.json` | Metrik klasifikasi untuk setiap kelas. |
 
 Skrip evaluasi komparatif memuat artefak model yang telah disimpan. Skrip ini tidak melatih ulang atau melakukan tuning model.
 
@@ -883,11 +876,16 @@ ai-service/
 │       └── train_compare_models.py
 │
 ├── tests/
-│   └── test_gemini.py
+│   └── (pengujian tambahan)
 │
 ├── .env
 ├── .env.example
 ├── .gitignore
+├── ai_service_test_report.csv
+├── debug_intent.py
+├── test_ai_service.py
+├── test_intent_classifier.py
+├── test_movement_extraction.py
 ├── README.md
 └── requirements.txt
 ```
@@ -1104,8 +1102,8 @@ Keluaran penting:
 | `comparison_results.csv` | Metrik evaluasi komparatif. |
 | `test_predictions.csv` | Label aktual dan hasil prediksi dari setiap pendekatan. |
 | `evaluation_metadata.json` | Sidik jari dataset dan protokol evaluasi. |
-| `*_confusion_matrix.csv` | Confusion matrices for all approaches. |
-| `*_classification_report.json` | Per-class classification metrics. |
+| `*_confusion_matrix.csv` | Confusion matrix untuk seluruh pendekatan. |
+| `*_classification_report.json` | Metrik klasifikasi untuk setiap kelas. |
 
 ## 18.6 Memeriksa Prediksi SVM yang Salah
 
@@ -1146,7 +1144,35 @@ Jangan mengubah nilai threshold selama evaluasi dengan konfigurasi tetap.
 
 # 19. Pengujian
 
-## 19.1 Pemeriksaan Status API
+## 19.1 Pengujian Otomatis AI Service
+
+Jalankan dari direktori `ai-service` dengan virtual environment aktif:
+
+```powershell
+python test_ai_service.py
+```
+
+Hasil pengujian terakhir yang didokumentasikan:
+
+| Metrik | Hasil |
+|---|---:|
+| Total test case | 78 |
+| PASS | 78 |
+| FAIL | 0 |
+| ERROR | 0 |
+
+Laporan pengujian disimpan pada `ai_service_test_report.csv`.
+
+**Catatan:** hasil `78/78 PASS` menunjukkan seluruh assertion pada test case tersebut terpenuhi. Hasil ini tidak otomatis menjamin seluruh variasi bahasa alami, ketepatan isi data sumber, atau seluruh filter analitik sudah benar. Pengujian manual dan validasi data tetap diperlukan.
+
+Pengujian tambahan yang tersedia:
+
+```powershell
+python test_intent_classifier.py
+python test_movement_extraction.py
+```
+
+## 19.2 Pemeriksaan Status API
 
 Saat AI Service sedang berjalan:
 
@@ -1154,7 +1180,7 @@ Saat AI Service sedang berjalan:
 Invoke-RestMethod -Uri "http://localhost:8000/health"
 ```
 
-## 19.2 Pengujian melalui Swagger
+## 19.3 Pengujian melalui Swagger
 
 Buka:
 
@@ -1175,7 +1201,7 @@ Contoh permintaan:
 
 Data Science API juga harus tersedia agar respons analitik operasional dapat dihasilkan dengan sukses.
 
-## 19.3 Pengujian melalui Express Backend
+## 19.4 Pengujian melalui Express Backend
 
 Endpoint aplikasi yang telah terintegrasi adalah:
 
@@ -1202,11 +1228,11 @@ Invoke-RestMethod `
 
 Jangan pernah menyertakan access token atau kata sandi dalam sistem kontrol versi maupun dokumentasi.
 
-## 19.4 Pengujian Classifier yang Telah Dilakukan
+## 19.5 Pengujian Classifier yang Telah Dilakukan
 
 Enam skenario intent operasional berikut telah berhasil diuji menggunakan classifier SVM yang terintegrasi:
 
-| Intent | Example Pertanyaan | Hasil |
+| Intent | Contoh Pertanyaan | Hasil |
 |---|---|---|
 | `top_selling_products` | Produk terlaris di apotek apa saja? | Berhasil |
 | `sales_trend` | Bagaimana tren penjualan apotek? | Berhasil |
@@ -1228,9 +1254,9 @@ Classifier dan integrasi aplikasi telah diuji melalui:
 - FastAPI Swagger.
 - Express Backend integration.
 
-## 19.5 Pengujian Penanganan Kesalahan Tambahan
+## 19.6 Pengujian Penanganan Kesalahan Tambahan
 
-Previously exercised scenarios include:
+Skenario tambahan yang telah diuji meliputi:
 
 - Unsupported questions.
 - Ambiguous questions.
@@ -1246,14 +1272,16 @@ Pengujian ini menunjukkan perilaku penanganan kesalahan yang telah diimplementas
 1. **Analitik historis:** Hasil bergantung pada periode dan snapshot data yang disediakan oleh Data Science API.
 2. **Snapshot stok:** Nilai stok hasil analitik belum tentu mencerminkan ketersediaan persediaan secara real-time.
 3. **Ketidakpastian peramalan:** Nilai WAPE peramalan permintaan yang dilaporkan sekitar 78,11%. Rekomendasi pengadaan memerlukan verifikasi oleh manusia.
-4. **Ambiguitas intent:** Semantically similar questions may still be misclassified.
+4. **Ambiguitas intent:** Pertanyaan dengan makna yang mirip masih dapat salah diklasifikasikan.
 5. **Ambang batas confidence:** Nilai confidence bukan jaminan bahwa prediksi yang dihasilkan benar.
 6. **Dataset eksperimen:** Dataset berisi 300 pertanyaan yang disusun secara manual dan bukan pengganti data pertanyaan pengguna sebenarnya.
 7. **Cakupan intent terbatas:** Tolok ukur hanya mencakup enam kelas intent operasional yang didukung.
 8. **Validasi eksternal:** Evaluasi independen menggunakan pertanyaan pengguna tambahan masih diperlukan.
 9. **Penggunaan Gemini:** Modul integrasi Gemini tersedia, tetapi respons operasional terutama menggunakan klasifikasi, pengambilan data dari DS API, dan pemformatan deterministik.
-10. **Autentikasi layanan:** Validasi token layanan yang dikirim Express pada sisi AI Service harus diimplementasikan dan diuji sebelum penerapan ke lingkungan produksi.
-11. **Keputusan operasional:** Rekomendasi persediaan dan pengadaan harus diverifikasi oleh petugas apotek yang berwenang.
+10. **Variasi bahasa alami:** Seluruh test case otomatis dapat lulus, tetapi variasi frasa di luar dataset pengujian tetap dapat menghasilkan intent atau parameter filter yang tidak sesuai. Validasi manual tetap diperlukan.
+11. **Kualitas data sumber:** Nilai stok negatif, satuan produk yang tidak konsisten, atau data operasional yang belum lengkap dapat memengaruhi hasil analitik. Validasi harus dilakukan pada sumber data dan pipeline Data Science.
+12. **Autentikasi layanan:** Validasi token layanan yang dikirim Express pada sisi AI Service harus diimplementasikan dan diuji sebelum penerapan ke lingkungan produksi.
+13. **Keputusan operasional:** Rekomendasi persediaan dan pengadaan harus diverifikasi oleh petugas apotek yang berwenang.
 
 # 21. Pengembangan Selanjutnya
 
@@ -1281,7 +1309,7 @@ Bagian ini mendokumentasikan library perangkat lunak utama, sumber daya model pr
 | Uvicorn | Server ASGI untuk menjalankan FastAPI. | [Uvicorn Documentation](https://www.uvicorn.org/) |
 | Pydantic | Validasi skema permintaan dan respons. | [Pydantic Documentation](https://docs.pydantic.dev/) |
 | HTTPX | Komunikasi HTTP dengan Data Science API. | [HTTPX Documentation](https://www.python-httpx.org/) |
-| python-dotenv | Loading local variabel lingkungans from `.env`. | [python-dotenv](https://github.com/theskumar/python-dotenv) |
+| python-dotenv | Memuat variabel lingkungan lokal dari `.env`. | [python-dotenv](https://github.com/theskumar/python-dotenv) |
 | Google Gen AI SDK | Integrasi dengan Gemini API. | [Google Gen AI SDK Documentation](https://googleapis.github.io/python-genai/) |
 | NumPy | Operasi numerik yang digunakan dalam eksperimen. | [NumPy Documentation](https://numpy.org/doc/) |
 | pandas | Pemuatan dan pemeriksaan dataset serta pemrosesan hasil evaluasi. | [pandas Documentation](https://pandas.pydata.org/docs/) |

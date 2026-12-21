@@ -1,19 +1,16 @@
 import type { ReactNode } from "react";
 
 export type NoticeProps = {
-  tone: "error" | "success";
+  tone: "error" | "success" | "warning";
   children: ReactNode;
   className?: string;
 };
 
 export function Notice({ tone, children, className = "" }: NoticeProps) {
+  const toneClass =
+    tone === "error" ? "notice-error" : tone === "warning" ? "notice-warning" : "notice-success";
   return (
-    <p
-      className={[tone === "error" ? "notice-error" : "notice-success", className]
-        .filter(Boolean)
-        .join(" ")}
-      role={tone === "error" ? "alert" : "status"}
-    >
+    <p className={[toneClass, className].filter(Boolean).join(" ")} role={tone === "success" ? "status" : "alert"}>
       {children}
     </p>
   );
