@@ -142,7 +142,7 @@ non-sintetis. Jangan jalankan seed atau migration pada database bersama/producti
 Di STB, timer `apotek-sync-deploy.timer` menjalankan `scripts/auto-pull.sh` setiap menit. Skrip ini
 fetch `origin/main`, reset ke commit terbaru, rebuild `postgres`, `ds-api`, `ai-service`, dan `backend`,
 menjalankan migration, seed fixture sintetis, lalu seed ulang akun demo agar password role tetap sinkron dan akun legacy `aimar*` dinonaktifkan. Frontend tidak
-di-rebuild di STB karena frontend di-deploy terpisah ke Vercel.
+di-rebuild di STB karena frontend di-deploy terpisah ke Vercel. Untuk memaksa rebuild tanpa commit baru, jalankan `FORCE_DEPLOY=1 scripts/auto-pull.sh`.
 
 Untuk demo terintegrasi, jalankan layanan Data Science dan AI di dua terminal PowerShell tambahan
 dari root repository:

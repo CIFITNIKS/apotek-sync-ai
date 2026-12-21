@@ -9,7 +9,7 @@ git fetch --prune origin
 
 local_rev="$(git rev-parse HEAD)"
 remote_rev="$(git rev-parse origin/main)"
-if [[ "$local_rev" == "$remote_rev" ]]; then
+if [[ "$local_rev" == "$remote_rev" && "${FORCE_DEPLOY:-0}" != "1" ]]; then
   exit 0
 fi
 
