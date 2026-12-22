@@ -26,6 +26,78 @@ function formatMonth(value: string): string {
   );
 }
 
+const countFormatter = new Intl.NumberFormat("id-ID");
+
+function formatCount(value: number): string {
+  return countFormatter.format(value);
+}
+
+type SummaryMetricsProps = {
+  transactionCount: number;
+  unitsSold: number;
+  revenue: number;
+  cogs: number;
+  grossProfit: number;
+};
+
+function SummaryMetrics({
+  transactionCount,
+  unitsSold,
+  revenue,
+  cogs,
+  grossProfit,
+}: SummaryMetricsProps) {
+  return (
+    <>
+      <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-3 text-sm">
+        <div>
+          <dt className="text-[11px] font-semibold uppercase tracking-[0.08em] text-light-outline">
+            Transaksi
+          </dt>
+          <dd className="mt-1 font-semibold tabular-nums text-light-on-surface">
+            {formatCount(transactionCount)}
+          </dd>
+        </div>
+        <div>
+          <dt className="text-[11px] font-semibold uppercase tracking-[0.08em] text-light-outline">
+            Unit
+          </dt>
+          <dd className="mt-1 font-semibold tabular-nums text-light-on-surface">
+            {formatCount(unitsSold)}
+          </dd>
+        </div>
+        <div>
+          <dt className="text-[11px] font-semibold uppercase tracking-[0.08em] text-light-outline">
+            Omzet
+          </dt>
+          <dd className="mt-1 font-semibold tabular-nums text-light-on-surface">
+            {formatCurrency(revenue)}
+          </dd>
+        </div>
+        <div>
+          <dt className="text-[11px] font-semibold uppercase tracking-[0.08em] text-light-outline">
+            HPP
+          </dt>
+          <dd className="mt-1 font-semibold tabular-nums text-light-on-surface">
+            {formatCurrency(cogs)}
+          </dd>
+        </div>
+      </dl>
+      <div className="mt-3 flex items-center justify-between gap-3 border-t border-light-outline-variant/40 pt-3">
+        <span className="text-xs font-semibold text-light-on-surface-variant">Laba kotor</span>
+        <span
+          className={[
+            "font-semibold tabular-nums",
+            grossProfit < 0 ? "text-red-600" : "text-light-on-surface",
+          ].join(" ")}
+        >
+          {formatCurrency(grossProfit)}
+        </span>
+      </div>
+    </>
+  );
+}
+
 function getDataSourceLabel(dataSource: SalesSummary["dataSource"]): string {
   switch (dataSource) {
     case "operational":
@@ -198,7 +270,48 @@ export function LaporanView({ summary, months, peakMonth, token }: LaporanViewPr
               </p>
             </div>
           </div>
-          <div className="overflow-x-auto">
+          <div className="space-y-3 md:hidden print:hidden">
+            {months.map((month) => (
+              <article
+                className="rounded-2xl border border-light-outline-variant/60 bg-light-surface-container-low p-4 shadow-[0_12px_28px_-22px_rgba(13,80,70,0.45)]"
+                key={month.month}
+              >
+                <div className="flex items-center justify-between gap-3">
+                  <h4 className="font-display text-base font-bold text-light-on-surface">
+                    {formatMonth(month.month)}
+                  </h4>
+                  <span className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-light-surface-container-lowest text-light-primary shadow-sm">
+                    <Icon className="size-4" name="calendar" />
+                  </span>
+                </div>
+                <SummaryMetrics
+                  cogs={month.cogs}
+                  grossProfit={month.grossProfit}
+                  revenue={month.revenue}
+                  transactionCount={month.transactionCount}
+                  unitsSold={month.unitsSold}
+                />
+              </article>
+            ))}
+            <article className="rounded-2xl border border-light-primary/25 bg-light-secondary-container/70 p-4 shadow-[0_12px_28px_-22px_rgba(13,80,70,0.45)]">
+              <div className="flex items-center justify-between gap-3">
+                <h4 className="font-display text-base font-bold text-light-primary">
+                  Total periode
+                </h4>
+                <span className="rounded-full bg-light-primary px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.08em] text-light-on-primary">
+                  Ringkasan
+                </span>
+              </div>
+              <SummaryMetrics
+                cogs={summary.cogs}
+                grossProfit={summary.grossProfit}
+                revenue={summary.revenue}
+                transactionCount={summary.transactionCount}
+                unitsSold={summary.unitsSold}
+              />
+            </article>
+          </div>
+          <div className="hidden overflow-x-auto md:block print:block">
             <table className="data-table min-w-[40rem]">
               <thead>
                 <tr>
@@ -214,8 +327,8 @@ export function LaporanView({ summary, months, peakMonth, token }: LaporanViewPr
                 {months.map((month) => (
                   <tr key={month.month}>
                     <td className="font-semibold">{formatMonth(month.month)}</td>
-                    <td>{new Intl.NumberFormat("id-ID").format(month.transactionCount)}</td>
-                    <td>{new Intl.NumberFormat("id-ID").format(month.unitsSold)}</td>
+                    <td>{formatCount(month.transactionCount)}</td>
+                    <td>{formatCount(month.unitsSold)}</td>
                     <td>{formatCurrency(month.revenue)}</td>
                     <td>{formatCurrency(month.cogs)}</td>
                     <td className={month.grossProfit < 0 ? "text-red-600" : ""}>
@@ -227,8 +340,8 @@ export function LaporanView({ summary, months, peakMonth, token }: LaporanViewPr
               <tfoot>
                 <tr>
                   <th scope="row">Total periode</th>
-                  <td>{new Intl.NumberFormat("id-ID").format(summary.transactionCount)}</td>
-                  <td>{new Intl.NumberFormat("id-ID").format(summary.unitsSold)}</td>
+                  <td>{formatCount(summary.transactionCount)}</td>
+                  <td>{formatCount(summary.unitsSold)}</td>
                   <td>{formatCurrency(summary.revenue)}</td>
                   <td>{formatCurrency(summary.cogs)}</td>
                   <td>{formatCurrency(summary.grossProfit)}</td>

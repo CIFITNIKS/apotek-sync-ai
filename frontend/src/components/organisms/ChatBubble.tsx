@@ -10,7 +10,7 @@ export function ChatBubble({ token }: { token: string }) {
   const chat = useAiChat(token);
 
   return (
-    <div className="chat-float no-print fixed bottom-20 right-4 z-50 md:bottom-6 md:right-6">
+    <div className="chat-float no-print fixed bottom-[calc(7rem_+_env(safe-area-inset-bottom))] right-4 z-50 md:bottom-6 md:right-6">
       <AnimatePresence>
         {open ? (
           <motion.div
@@ -19,7 +19,7 @@ export function ChatBubble({ token }: { token: string }) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={reduce ? { opacity: 0 } : { opacity: 0, y: 16, scale: 0.96 }}
             transition={{ type: "spring", stiffness: 380, damping: 30 }}
-            className="mb-3 flex h-[min(34rem,calc(100vh-8rem))] w-[min(22rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border border-light-outline-variant/60 bg-light-surface-container-lowest shadow-[0_20px_50px_rgba(0,73,65,0.18)]"
+            className="mb-3 flex h-[min(34rem,calc(100dvh_-_13rem))] w-[min(22rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border border-light-outline-variant/60 bg-light-surface-container-lowest shadow-[0_20px_50px_rgba(0,73,65,0.18)]"
           >
             <div className="flex items-center gap-3 border-b border-light-outline-variant/50 bg-light-surface-container-low px-4 py-3">
               <span className="flex size-9 items-center justify-center rounded-xl bg-light-primary text-light-on-primary">
