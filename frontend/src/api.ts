@@ -90,6 +90,8 @@ export interface ValidatedCart {
   total: number;
 }
 
+export type PaymentMethod = "tunai" | "qris" | "debit" | "transfer";
+
 export interface SaleReceipt {
   id: string;
   invoiceNo: string;
@@ -97,6 +99,7 @@ export interface SaleReceipt {
   status: "selesai";
   total: number;
   isSynthetic: boolean;
+  paymentMethod?: PaymentMethod;
   items: Array<{
     medicineId: string;
     medicineName: string;
@@ -139,6 +142,7 @@ export interface SaleSummary {
   isSynthetic: boolean;
   createdAt: string;
   cashierName?: string | null;
+  paymentMethod?: PaymentMethod;
 }
 
 export interface SaleDetail extends SaleSummary {
@@ -367,7 +371,10 @@ async function request<T>(
   try {
     payload = responseText ? JSON.parse(responseText) : null;
   } catch {
-    throw new ApiRequestError(`Backend mengirim respons yang tidak valid (HTTP ${response.status})`, response.status);
+    throw new ApiRequestError(
+      `Backend mengirim respons yang tidak valid (HTTP ${response.status})`,
+      response.status,
+    );
   }
 
   if (!response.ok) {
@@ -559,7 +566,10 @@ export const api = {
       payload = text ? JSON.parse(text) : null;
     } catch {
       if (response.status === 401) notifyUnauthorized();
-      throw new ApiRequestError(`Backend mengirim respons yang tidak valid (HTTP ${response.status})`, response.status);
+      throw new ApiRequestError(
+        `Backend mengirim respons yang tidak valid (HTTP ${response.status})`,
+        response.status,
+      );
     }
     const obj = payload as {
       status?: string;
@@ -603,8 +613,15 @@ export const api = {
   validateSale(token: string, items: SaleCartItem[]): Promise<ValidatedCart> {
     return request("/sales/validate", token, { items });
   },
-  createSale(token: string, idempotencyKey: string, items: SaleCartItem[]): Promise<SaleReceipt> {
-    return request("/sales", token, { items }, "POST", { "Idempotency-Key": idempotencyKey });
+  createSale(
+    token: string,
+    idempotencyKey: string,
+    items: SaleCartItem[],
+    paymentMethod: PaymentMethod = "tunai",
+  ): Promise<SaleReceipt> {
+    return request("/sales", token, { items, paymentMethod }, "POST", {
+      "Idempotency-Key": idempotencyKey,
+    });
   },
   listSales(token: string, page = 1): Promise<SalesListResult> {
     const params = new URLSearchParams({ page: String(page), limit: "20" });

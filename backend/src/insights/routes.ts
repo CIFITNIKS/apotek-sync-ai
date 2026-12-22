@@ -61,7 +61,8 @@ function throwValidation(error: Joi.ValidationError, message: string): never {
 }
 
 function csvEscape(value: string): string {
-  return /[",\r\n]/.test(value) ? `"${value.replace(/"/g, '""')}"` : value;
+  const neutralized = /^[=+\-@\t\r]/.test(value) ? `'${value}` : value;
+  return /[",\r\n]/.test(neutralized) ? `"${neutralized.replace(/"/g, '""')}"` : neutralized;
 }
 
 export function buildPembukuanCsv(rows: PembukuanRow[]): string {
@@ -130,7 +131,13 @@ export function createInsightsRouter(
     }
     const rows = await repository.getPembukuanRows(value.from, value.to);
     if (pool) {
-      await writeAudit(pool, { actorId: request.authUser?.id ?? null, action: "REPORT_EXPORTED", entityType: "report", reason: `pembukuan json ${value.from}..${value.to}`, metadata: { from: value.from, to: value.to, format: "json", rowCount: rows.length } });
+      await writeAudit(pool, {
+        actorId: request.authUser?.id ?? null,
+        action: "REPORT_EXPORTED",
+        entityType: "report",
+        reason: `pembukuan json ${value.from}..${value.to}`,
+        metadata: { from: value.from, to: value.to, format: "json", rowCount: rows.length },
+      });
     }
     response.status(200).json({ from: value.from, to: value.to, items: rows });
   });
@@ -145,7 +152,13 @@ export function createInsightsRouter(
     }
     const rows = await repository.getPembukuanRows(value.from, value.to);
     if (pool) {
-      await writeAudit(pool, { actorId: request.authUser?.id ?? null, action: "REPORT_EXPORTED", entityType: "report", reason: `pembukuan csv ${value.from}..${value.to}`, metadata: { from: value.from, to: value.to, format: "csv", rowCount: rows.length } });
+      await writeAudit(pool, {
+        actorId: request.authUser?.id ?? null,
+        action: "REPORT_EXPORTED",
+        entityType: "report",
+        reason: `pembukuan csv ${value.from}..${value.to}`,
+        metadata: { from: value.from, to: value.to, format: "csv", rowCount: rows.length },
+      });
     }
     response.status(200);
     response.setHeader("Content-Type", "text/csv; charset=utf-8");

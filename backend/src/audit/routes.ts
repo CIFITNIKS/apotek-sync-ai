@@ -5,6 +5,18 @@ import type { AuthService } from "../auth/service.js";
 import { ApiError } from "../errors/api-error.js";
 import type { AuditRepository } from "./types.js";
 
+function isIsoDate(value: string): boolean {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+    return false;
+  }
+  const date = new Date(`${value}T00:00:00.000Z`);
+  return !Number.isNaN(date.valueOf()) && date.toISOString().slice(0, 10) === value;
+}
+
+const isoDateSchema = Joi.string().custom((value: string, helpers) =>
+  isIsoDate(value) ? value : helpers.error("string.pattern.base"),
+);
+
 const listSchema = Joi.object({
   page: Joi.number().integer().min(1).default(1),
   limit: Joi.number().integer().min(1).max(100).default(20),
@@ -12,8 +24,8 @@ const listSchema = Joi.object({
   entityType: Joi.string().trim().max(64).optional(),
   entityId: Joi.string().uuid().optional(),
   actorId: Joi.string().uuid().optional(),
-  from: Joi.string().pattern(/^\d{4}-\d{2}-\d{2}$/).optional(),
-  to: Joi.string().pattern(/^\d{4}-\d{2}-\d{2}$/).optional(),
+  from: isoDateSchema.optional(),
+  to: isoDateSchema.optional(),
 })
   .unknown(false)
   .custom((v, helpers) => {

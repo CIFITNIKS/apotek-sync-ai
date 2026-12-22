@@ -41,21 +41,21 @@ export function AppShellLayout({
           onNavigate={onNavigate}
           user={user}
         />
-        <main className="mx-auto w-full max-w-[1280px] flex-1 px-4 py-5 pb-24 sm:px-6 md:pb-8 lg:px-8 lg:py-8">
+        <main className="mx-auto w-full max-w-[1380px] flex-1 px-4 py-6 pb-28 sm:px-6 md:pb-10 lg:px-10 lg:py-9">
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={activeKey}
               animate={reduce ? { opacity: 1 } : { opacity: 1, y: 0 }}
-              exit={reduce ? { opacity: 0 } : { opacity: 0, y: -6 }}
-              initial={reduce ? { opacity: 1 } : { opacity: 0, y: 10 }}
-              transition={{ duration: 0.22, ease: [0.2, 0.8, 0.2, 1] }}
+              exit={reduce ? { opacity: 0 } : { opacity: 0, y: -4 }}
+              initial={reduce ? { opacity: 1 } : { opacity: 0, y: 8 }}
+              transition={{ duration: 0.2, ease: [0.2, 0.8, 0.2, 1] }}
             >
               {children}
             </motion.div>
           </AnimatePresence>
         </main>
-        <footer className="no-print mx-auto w-full max-w-[1280px] px-4 pb-28 text-xs leading-5 text-light-on-surface-variant sm:px-6 md:pb-8 lg:px-8">
-          Asisten AI hanya membantu analisis operasional (non-klinis) dan bukan sumber angka utama.
+        <footer className="no-print mx-auto w-full max-w-[1380px] px-4 pb-28 text-[11px] leading-5 text-light-on-surface-variant sm:px-6 md:pb-8 lg:px-10">
+          Asisten AI membantu analisis operasional non-klinis dan bukan sumber angka utama.
         </footer>
         <BottomNav activeKey={activeKey} items={items} onNavigate={onNavigate} />
       </div>

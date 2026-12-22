@@ -44,9 +44,10 @@ export function RestockCard({ token }: { token: string }) {
           <Icon name="package" />
         </span>
         <div>
-          <h3 className="panel-title">Saran restock</h3>
+          <h3 className="panel-title">Saran restock bulan depan</h3>
           <p className="mt-1 text-sm text-light-on-surface-variant">
-            Berdasarkan rata-rata penjualan 30 hari dan stok tersedia.
+            Perkiraan kebutuhan bulan depan berdasarkan rata-rata penjualan 30 hari dan stok
+            tersedia.
           </p>
         </div>
       </div>
@@ -80,8 +81,8 @@ export function RestockCard({ token }: { token: string }) {
               <tr>
                 <th>Obat</th>
                 <th>Stok</th>
-                <th>Hari cover</th>
-                <th>Saran qty</th>
+                <th>Cukup untuk</th>
+                <th>Saran restock</th>
               </tr>
             </thead>
             <tbody>

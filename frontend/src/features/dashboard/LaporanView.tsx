@@ -5,7 +5,6 @@ import { StatCard } from "../../components/molecules/StatCard";
 import { TiltCard } from "../../components/organisms/TiltCard";
 import MonthlyRevenueChart from "./MonthlyRevenueChart";
 import { RestockCard } from "./RestockCard";
-import { AiAssistantCard } from "./AiAssistantCard";
 import { motion } from "motion/react";
 
 export type LaporanViewProps = {
@@ -180,7 +179,7 @@ export function LaporanView({ summary, months, peakMonth, token }: LaporanViewPr
         </div>
       </motion.section>
 
-      <div className="grid gap-5 xl:grid-cols-[1.1fr_0.9fr]">
+      <div className="grid gap-5">
         <motion.section
           animate="show"
           className="panel"
@@ -241,19 +240,9 @@ export function LaporanView({ summary, months, peakMonth, token }: LaporanViewPr
             Laba kotor = omzet - HPP; belum termasuk biaya operasional, pajak, atau retur.
           </p>
         </motion.section>
-
-        <motion.div
-          animate="show"
-          className="no-print min-h-0"
-          custom={4}
-          initial="hidden"
-          variants={fadeUp}
-        >
-          <AiAssistantCard token={token} />
-        </motion.div>
       </div>
 
-      <motion.div animate="show" className="no-print" custom={5} initial="hidden" variants={fadeUp}>
+      <motion.div animate="show" className="no-print" custom={4} initial="hidden" variants={fadeUp}>
         <RestockCard token={token} />
       </motion.div>
     </div>

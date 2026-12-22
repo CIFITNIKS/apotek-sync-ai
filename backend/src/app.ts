@@ -82,7 +82,6 @@ export function createApp({
     const isDataChange =
       (request.method === "POST" &&
         [
-          "/auth/login",
           "/sales",
           "/categories",
           "/suppliers",
@@ -90,8 +89,9 @@ export function createApp({
           "/receipts",
           "/stock-adjustments",
         ].includes(path)) ||
-      (request.method === "PATCH" && /^\/(categories|suppliers|medicines)\/[^/]+$/.test(path)) ||
-      (request.method === "GET" && ["/export/pembukuan", "/export/pembukuan.csv"].includes(path));
+      (request.method === "PATCH" &&
+        (/^\/(categories|suppliers|medicines)\/[^/]+$/.test(path) ||
+          /^\/batches\/[^/]+\/expiry$/.test(path)));
 
     if (isDataChange) {
       response.once("finish", () => {

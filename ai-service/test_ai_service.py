@@ -168,6 +168,24 @@ for q in [
 ]:
     add("Small talk", q, "small_talk", "success", "response")
 
+G = "Typo & obrolan santai"
+for q, intent, validation in [
+    ("prduk terlariss apa?", "top_selling_products", "data_nonempty"),
+    ("stok yg lmbt laku apa aja", "stock_movement", "movement_class:slow"),
+    ("cari paretamol", "product_catalog", "catalog_name:paracetamol"),
+    ("brp omzet bln ini?", "sales_trend", "data_nonempty"),
+    ("rekomendasi restok bln depan", "procurement_recommendation", "data_nonempty"),
+    ("tampilkan smua obat", "product_catalog", "catalog_nonempty"),
+    ("lagi apa?", "small_talk", "response"),
+    ("kamu bot?", "small_talk", "response"),
+    ("pagi", "small_talk", "response"),
+    ("cerita dong, aku lagi gabut", "small_talk", "response"),
+    ("udah makan belum?", "small_talk", "response"),
+    ("kamu bisa apa aja?", "small_talk", "response"),
+    ("makasih ya", "small_talk", "response"),
+]:
+    add(G, q, intent, "success", validation)
+
 # ---------------------------------------------------------------------------
 # 6. Out-of-scope and unsupported (10)
 # ---------------------------------------------------------------------------

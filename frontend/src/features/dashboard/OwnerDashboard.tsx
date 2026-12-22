@@ -5,7 +5,6 @@ import { errorMessage } from "../../format";
 import { Icon } from "../../components/atoms/Icon";
 import { AUTO_REFRESH_INTERVAL_MS, useAutoRefresh } from "../../hooks/useAutoRefresh";
 import { LaporanView } from "./LaporanView";
-import ActivityFeedCard from "./ActivityFeedCard";
 
 function getLocalDateString(date = new Date()): string {
   const year = date.getFullYear();
@@ -374,7 +373,8 @@ export default function OwnerDashboard({ token = "" }: { token?: string }) {
           </div>
         </div>
         <p className="mt-3 text-xs leading-5 text-light-on-surface-variant">
-          Excel dan PDF memuat ringkasan omzet serta pembukuan harian sesuai periode yang diterapkan.
+          Excel dan PDF memuat ringkasan omzet serta pembukuan harian sesuai periode yang
+          diterapkan.
         </p>
         {hasUnappliedFilters ? (
           <p className="mt-2 text-xs font-medium text-warning" role="status">
@@ -413,10 +413,7 @@ export default function OwnerDashboard({ token = "" }: { token?: string }) {
       ) : null}
 
       {summary ? (
-        <>
-          <LaporanView months={months} peakMonth={peakMonth} summary={summary} token={token} />
-          <ActivityFeedCard token={token} />
-        </>
+        <LaporanView months={months} peakMonth={peakMonth} summary={summary} token={token} />
       ) : null}
     </motion.section>
   );

@@ -22,12 +22,16 @@ const emptyInsights = {
     generatedAt: null,
     items: [],
   })),
-  getForecast: vi.fn(
-    async (): Promise<ForecastResult> => ({ available: false, generatedAt: null, items: [] }),
-  ),
-  getRestockRecommendations: vi.fn(
-    async (): Promise<RestockResult> => ({ available: false, generatedAt: null, items: [] }),
-  ),
+  getForecast: vi.fn(async (): Promise<ForecastResult> => ({
+    available: false,
+    generatedAt: null,
+    items: [],
+  })),
+  getRestockRecommendations: vi.fn(async (): Promise<RestockResult> => ({
+    available: false,
+    generatedAt: null,
+    items: [],
+  })),
   getPembukuanRows: vi.fn(async () => []),
 };
 
@@ -300,6 +304,28 @@ describe("pembukuan export", () => {
       "tanggal,nama_obat,terjual,sisa_stok,pemasukan\r\n" +
         "2026-12-01,Paracetamol 500mg,3,10,15000\r\n" +
         '2026-12-01,"Obat ""A"", sirup",1,5,12000\r\n',
+    );
+  });
+
+  it("neutralizes CSV formula injection in medicine names", async () => {
+    const { accessToken, app, insightsRepository } = await createInsightsFixture();
+    vi.mocked(insightsRepository.getPembukuanRows).mockResolvedValueOnce([
+      {
+        tanggal: "2026-12-01",
+        namaObat: '=HYPERLINK("http://contoh","Obat")',
+        terjual: 1,
+        sisaStok: 5,
+        pemasukan: 12000,
+      },
+    ]);
+
+    const response = await request(app)
+      .get("/api/v1/export/pembukuan.csv?from=2026-12-01&to=2026-12-31")
+      .set("Authorization", `Bearer ${accessToken}`);
+
+    expect(response.status).toBe(200);
+    expect(response.text).toContain(
+      `2026-12-01,"'=HYPERLINK(""http://contoh"",""Obat"")",1,5,12000`,
     );
   });
 

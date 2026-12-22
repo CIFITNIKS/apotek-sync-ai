@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import {
   api,
   type Medicine,
+  type PaymentMethod,
   type SaleCartItem,
   type SaleReceipt,
   type ValidatedCart,
@@ -31,9 +32,8 @@ export default function CashierPanel({
   const [catalogPage, setCatalogPage] = useState(1);
   const [catalogLimit, setCatalogLimit] = useState(100);
   const [catalogTotal, setCatalogTotal] = useState(0);
-  const [medicineId, setMedicineId] = useState("");
-  const [qty, setQty] = useState(1);
   const [cart, setCart] = useState<SaleCartItem[]>([]);
+  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>("tunai");
   const [preview, setPreview] = useState<ValidatedCart | null>(null);
   const [receipt, setReceipt] = useState<SaleReceipt | null>(null);
   const [error, setError] = useState("");
@@ -75,9 +75,6 @@ export default function CashierPanel({
         setCatalogLimit(result.limit);
         setCatalogTotal(result.total);
         setCatalogError("");
-        setMedicineId((current) =>
-          result.items.some((medicine) => medicine.id === current) ? current : "",
-        );
         setCatalogUpdatedAt(new Date());
       } catch (loadError: unknown) {
         if (isCurrent) {
@@ -113,7 +110,6 @@ export default function CashierPanel({
   }, [catalogPage, catalogSearch, token]);
 
   useEffect(() => {
-    setMedicineId("");
     setCatalogPage(1);
     setCatalogSearch(debouncedCatalogSearch.trim());
   }, [debouncedCatalogSearch]);
@@ -127,41 +123,30 @@ export default function CashierPanel({
 
   function submitCatalogSearch(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setMedicineId("");
     setCatalogPage(1);
     setCatalogSearch(catalogSearchInput.trim());
   }
 
-  function changeCatalogSearchInput(value: string) {
-    setCatalogSearchInput(value);
-    setMedicineId("");
-  }
-
   function changeCatalogPage(page: number) {
-    setMedicineId("");
     setCatalogPage(page);
   }
 
-  function addToCart(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
+  function addMedicineToCart(medicineId: string) {
     setError("");
-    const currentQty = cart.find((item) => item.medicineId === medicineId)?.qty ?? 0;
-    if (currentQty + qty > 100) {
-      setError("Jumlah obat yang sama tidak boleh lebih dari 100 unit per transaksi.");
-      return;
-    }
-
     setCart((current) => {
       const existing = current.find((item) => item.medicineId === medicineId);
       if (existing) {
+        if (existing.qty >= 100) {
+          setError("Jumlah obat yang sama tidak boleh lebih dari 100 unit per transaksi.");
+          return current;
+        }
         return current.map((item) =>
-          item.medicineId === medicineId ? { ...item, qty: item.qty + qty } : item,
+          item.medicineId === medicineId ? { ...item, qty: item.qty + 1 } : item,
         );
       }
-      return [...current, { medicineId, qty }];
+      return [...current, { medicineId, qty: 1 }];
     });
     invalidatePreview();
-    setQty(1);
   }
 
   function updateQty(id: string, nextQty: number) {
@@ -203,8 +188,16 @@ export default function CashierPanel({
     setIsSubmitting(true);
     idempotencyKeyRef.current ??= crypto.randomUUID();
     try {
-      const createdReceipt = await api.createSale(token, idempotencyKeyRef.current, cart);
-      setReceipt(createdReceipt);
+      const createdReceipt = await api.createSale(
+        token,
+        idempotencyKeyRef.current,
+        cart,
+        paymentMethod,
+      );
+      setReceipt({
+        ...createdReceipt,
+        paymentMethod: createdReceipt.paymentMethod ?? paymentMethod,
+      });
       setCart([]);
       setPreview(null);
       idempotencyKeyRef.current = null;
@@ -222,10 +215,12 @@ export default function CashierPanel({
     setCart([]);
     setPreview(null);
     setReceipt(null);
+    setPaymentMethod("tunai");
     setError("");
     setSuccess("");
-    setMedicineId("");
-    setQty(1);
+    setCatalogPage(1);
+    setCatalogSearchInput("");
+    setCatalogSearch("");
     idempotencyKeyRef.current = null;
     onNewSale?.();
   }
@@ -247,9 +242,6 @@ export default function CashierPanel({
           {success}
         </p>
       ) : null}
-      {isLoading ? (
-        <p className="mb-4 text-sm text-light-on-surface-variant">Memuat katalog obat...</p>
-      ) : null}
 
       {view === "struk" ? (
         <StrukView onNewSale={startNewSale} receipt={receipt} />
@@ -265,20 +257,18 @@ export default function CashierPanel({
           isSubmitting={isSubmitting}
           isLoading={isLoading}
           knownMedicines={knownMedicines}
-          medicineId={medicineId}
           medicines={medicines}
-          onAddToCart={addToCart}
+          onAddMedicine={addMedicineToCart}
           onCatalogPageChange={changeCatalogPage}
-          onCatalogSearchInputChange={changeCatalogSearchInput}
+          onCatalogSearchInputChange={setCatalogSearchInput}
           onCatalogSearchSubmit={submitCatalogSearch}
-          onMedicineChange={setMedicineId}
-          onQtyChange={setQty}
+          onPaymentMethodChange={setPaymentMethod}
           onRemoveFromCart={removeFromCart}
           onUpdateQty={updateQty}
           onValidate={validateCart}
           onSubmitSale={() => void submitSale()}
+          paymentMethod={paymentMethod}
           preview={preview}
-          qty={qty}
         />
       )}
     </section>

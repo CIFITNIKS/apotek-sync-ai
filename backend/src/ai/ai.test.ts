@@ -200,8 +200,20 @@ describe("POST /ai/chat", () => {
     expect(response.body.error.code).toBe("UNAUTHENTICATED");
   });
 
+  it("rejects cashier access to operational AI answers", async () => {
+    const { accessToken, app } = await createAiFixture("kasir");
+
+    const response = await request(app)
+      .post("/api/v1/ai/chat")
+      .set("Authorization", `Bearer ${accessToken}`)
+      .send({ question: "Berapa omzet bulan ini?" });
+
+    expect(response.status).toBe(403);
+    expect(response.body.error.code).toBe("FORBIDDEN");
+  });
+
   it("rejects an empty question", async () => {
-    const { accessToken, app } = await createAiFixture();
+    const { accessToken, app } = await createAiFixture("pemilik");
 
     const response = await request(app)
       .post("/api/v1/ai/chat")
@@ -213,7 +225,7 @@ describe("POST /ai/chat", () => {
   });
 
   it("answers service_unavailable while FastAPI is not configured", async () => {
-    const { accessToken, app } = await createAiFixture("kasir");
+    const { accessToken, app } = await createAiFixture("pemilik");
 
     const response = await request(app)
       .post("/api/v1/ai/chat")

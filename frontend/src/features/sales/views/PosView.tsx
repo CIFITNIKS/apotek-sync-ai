@@ -1,5 +1,5 @@
 import type { FormEvent } from "react";
-import type { Medicine, SaleCartItem, ValidatedCart } from "../../../api";
+import type { Medicine, PaymentMethod, SaleCartItem, ValidatedCart } from "../../../api";
 import { CartPanel } from "../components/CartPanel";
 import { TransactionSummary } from "../components/TransactionSummary";
 
@@ -7,6 +7,7 @@ export type PosViewProps = {
   medicines: Medicine[];
   knownMedicines: Map<string, Medicine>;
   cart: SaleCartItem[];
+  paymentMethod: PaymentMethod;
   preview: ValidatedCart | null;
   catalogSearch: string;
   catalogSearchInput: string;
@@ -14,16 +15,13 @@ export type PosViewProps = {
   catalogPage: number;
   catalogLimit: number;
   catalogTotal: number;
-  medicineId: string;
-  qty: number;
   isLoading: boolean;
   isSubmitting: boolean;
   onCatalogSearchInputChange: (value: string) => void;
   onCatalogSearchSubmit: (event: FormEvent<HTMLFormElement>) => void;
   onCatalogPageChange: (page: number) => void;
-  onMedicineChange: (medicineId: string) => void;
-  onQtyChange: (qty: number) => void;
-  onAddToCart: (event: FormEvent<HTMLFormElement>) => void;
+  onAddMedicine: (medicineId: string) => void;
+  onPaymentMethodChange: (method: PaymentMethod) => void;
   onUpdateQty: (medicineId: string, qty: number) => void;
   onRemoveFromCart: (medicineId: string) => void;
   onValidate: (event: FormEvent<HTMLFormElement>) => void;
@@ -34,6 +32,7 @@ export function PosView({
   medicines,
   knownMedicines,
   cart,
+  paymentMethod,
   preview,
   catalogSearch,
   catalogSearchInput,
@@ -41,23 +40,20 @@ export function PosView({
   catalogPage,
   catalogLimit,
   catalogTotal,
-  medicineId,
-  qty,
   isLoading,
   isSubmitting,
   onCatalogSearchInputChange,
   onCatalogSearchSubmit,
   onCatalogPageChange,
-  onMedicineChange,
-  onQtyChange,
-  onAddToCart,
+  onAddMedicine,
+  onPaymentMethodChange,
   onUpdateQty,
   onRemoveFromCart,
   onValidate,
   onSubmitSale,
 }: PosViewProps) {
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,1.3fr)_minmax(18rem,0.7fr)]">
+    <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_23rem]">
       <CartPanel
         cart={cart}
         catalogSearch={catalogSearch}
@@ -69,49 +65,64 @@ export function PosView({
         isLoading={isLoading}
         isSubmitting={isSubmitting}
         knownMedicines={knownMedicines}
-        medicineId={medicineId}
         medicines={medicines}
-        onAddToCart={onAddToCart}
+        onAddMedicine={onAddMedicine}
         onCatalogPageChange={onCatalogPageChange}
         onCatalogSearchInputChange={onCatalogSearchInputChange}
         onCatalogSearchSubmit={onCatalogSearchSubmit}
-        onMedicineChange={onMedicineChange}
-        onQtyChange={onQtyChange}
+        onPaymentMethodChange={onPaymentMethodChange}
         onRemoveFromCart={onRemoveFromCart}
         onUpdateQty={onUpdateQty}
         onValidate={onValidate}
-        qty={qty}
+        paymentMethod={paymentMethod}
       />
 
-      <aside className="space-y-5">
+      <aside className="space-y-5 xl:sticky xl:top-6">
         {preview ? (
           <TransactionSummary
             isSubmitting={isSubmitting}
             knownMedicines={knownMedicines}
             onSubmit={onSubmitSale}
+            paymentMethod={paymentMethod}
             preview={preview}
           />
-        ) : null}
-
-        {!preview ? (
-          <section className="panel border-dashed bg-light-surface-container-low">
-            <h3 className="panel-title">Langkah transaksi</h3>
-            <ol className="mt-4 space-y-3 text-sm text-light-on-surface-variant">
-              <li>
-                <span className="font-semibold text-light-on-surface">1.</span> Pilih obat dan
-                jumlah, lalu tekan Tambah.
-              </li>
-              <li>
-                <span className="font-semibold text-light-on-surface">2.</span> Tekan Validasi
-                keranjang untuk memeriksa harga dan stok.
-              </li>
-              <li>
-                <span className="font-semibold text-light-on-surface">3.</span> Simpan penjualan;
-                stok diperbarui dan struk siap dicetak.
-              </li>
+        ) : (
+          <section className="panel">
+            <div className="flex items-start gap-3">
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-2xl bg-light-secondary-container text-light-primary">
+                <span className="font-display text-sm font-bold">01</span>
+              </span>
+              <div>
+                <h3 className="panel-title">Alur transaksi</h3>
+                <p className="mt-1 text-sm text-light-on-surface-variant">
+                  Tiga langkah singkat agar tidak ada item terlewat.
+                </p>
+              </div>
+            </div>
+            <ol className="mt-5 space-y-4">
+              {[
+                ["Pilih obat", "Klik kartu obat untuk menambahkannya ke keranjang."],
+                ["Cek & bayar", "Atur jumlah, pilih metode pembayaran, lalu validasi keranjang."],
+                ["Cetak struk", "Simpan transaksi dan struk langsung siap dicetak."],
+              ].map(([title, detail], index) => (
+                <li className="flex gap-3" key={title}>
+                  <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-light-surface-container-high text-[11px] font-bold text-light-primary">
+                    {index + 1}
+                  </span>
+                  <div>
+                    <p className="text-sm font-semibold text-light-on-surface">{title}</p>
+                    <p className="mt-0.5 text-xs leading-5 text-light-on-surface-variant">
+                      {detail}
+                    </p>
+                  </div>
+                </li>
+              ))}
             </ol>
+            <div className="mt-5 rounded-xl bg-light-surface-container-low px-3.5 py-3 text-xs leading-5 text-light-on-surface-variant">
+              Keranjang tetap tersimpan saat Anda berpindah ke tab Struk atau Riwayat.
+            </div>
           </section>
-        ) : null}
+        )}
       </aside>
     </div>
   );

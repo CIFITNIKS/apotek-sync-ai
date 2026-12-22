@@ -7,7 +7,6 @@ import { StatCard } from "../../components/molecules/StatCard";
 import { TiltCard } from "../../components/organisms/TiltCard";
 import { AUTO_REFRESH_INTERVAL_MS, useAutoRefresh } from "../../hooks/useAutoRefresh";
 import { RestockCard } from "./RestockCard";
-import ActivityFeedCard from "./ActivityFeedCard";
 
 function getLocalDateString(date = new Date()): string {
   const y = date.getFullYear();
@@ -149,10 +148,7 @@ export default function AdminDashboard({ token }: { token: string }) {
         </TiltCard>
       </div>
 
-      <div className="grid gap-5 xl:grid-cols-[1.2fr_0.8fr]">
-        <RestockCard token={token} />
-        <ActivityFeedCard token={token} />
-      </div>
+      <RestockCard token={token} />
 
       <div className="grid gap-5 xl:grid-cols-[1fr]">
         <section className="panel">

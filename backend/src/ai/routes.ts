@@ -1,6 +1,6 @@
 import { Router } from "express";
 import Joi from "joi";
-import { authenticate } from "../auth/middleware.js";
+import { authenticate, requireRoles } from "../auth/middleware.js";
 import type { AuthService } from "../auth/service.js";
 import { ApiError } from "../errors/api-error.js";
 import type { AiServiceConfig, ChatPayload } from "./types.js";
@@ -28,8 +28,9 @@ function buildChatPayload(question: string, userId: string, userRole: string): C
 export function createAiRouter(authService: AuthService, config: AiServiceConfig): Router {
   const router = Router();
   const authenticated = authenticate(authService);
+  const managers = requireRoles("pemilik", "admin");
 
-  router.post("/ai/chat", authenticated, async (request, response) => {
+  router.post("/ai/chat", authenticated, managers, async (request, response) => {
     const { error, value } = chatBodySchema.validate(request.body, {
       abortEarly: false,
       convert: true,

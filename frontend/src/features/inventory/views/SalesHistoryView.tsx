@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { api, type SaleDetail, type SalesListResult } from "../../../api";
+import { api, type PaymentMethod, type SaleDetail, type SalesListResult } from "../../../api";
 import { errorMessage, formatCurrency, formatDateTime } from "../../../format";
+import { Icon } from "../../../components/atoms/Icon";
 
 export type SalesHistoryViewProps = {
   token: string;
@@ -10,72 +11,208 @@ export type SalesHistoryViewProps = {
   onLoadPage: (page: number) => void;
 };
 
-export function SalesHistoryView({ token, salesResult, salesPage, isLoading, onLoadPage }: SalesHistoryViewProps) {
+const PAYMENT_LABELS: Record<PaymentMethod, string> = {
+  tunai: "Tunai",
+  qris: "QRIS",
+  debit: "Debit",
+  transfer: "Transfer",
+};
+
+export function SalesHistoryView({
+  token,
+  salesResult,
+  salesPage,
+  isLoading,
+  onLoadPage,
+}: SalesHistoryViewProps) {
   const [detail, setDetail] = useState<SaleDetail | null>(null);
   const [err, setErr] = useState("");
+  const [openingId, setOpeningId] = useState<string | null>(null);
+
   async function open(id: string) {
     setErr("");
-    try { setDetail(await api.getSale(token, id)); } catch (e) { setErr(errorMessage(e)); }
+    setOpeningId(id);
+    try {
+      setDetail(await api.getSale(token, id));
+    } catch (error: unknown) {
+      setErr(errorMessage(error));
+    } finally {
+      setOpeningId(null);
+    }
   }
+
   return (
-    <div className="panel">
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <h3 className="panel-title">Riwayat penjualan</h3>
-          <p className="mt-1 text-sm text-light-on-surface-variant">Klik transaksi untuk lihat detail item. Harga modal/HPP tidak ditampilkan.</p>
-        </div>
-        <button className="button-secondary" onClick={() => onLoadPage(salesPage)} type="button">Perbarui transaksi</button>
-      </div>
-      {err ? <p className="notice-error mt-3" role="alert">{err}</p> : null}
-      <div className="mt-5 overflow-x-auto">
-        <table className="data-table">
-          <thead><tr><th>No. transaksi</th><th>Waktu</th><th>Kasir</th><th>Status</th><th>Total</th></tr></thead>
-          <tbody>
-            {salesResult?.items.map((sale) => (
-              <tr key={sale.id} className="cursor-pointer hover:bg-light-surface-container-low" onClick={() => void open(sale.id)}>
-                <td className="font-semibold text-primary">{sale.invoiceNo}</td>
-                <td className="whitespace-nowrap">{formatDateTime(sale.createdAt)}</td>
-                <td>{sale.cashierName ?? "-"}</td>
-                <td>{sale.status}</td>
-                <td>{formatCurrency(sale.total)}</td>
-              </tr>
-            ))}
-            {salesResult?.items.length === 0 ? (
-              <tr><td className="py-6 text-center text-light-on-surface-variant" colSpan={5}>Belum ada transaksi.</td></tr>
-            ) : null}
-          </tbody>
-        </table>
-      </div>
-      {salesResult ? (
-        <div className="mt-4 flex items-center justify-between gap-3 text-sm text-light-on-surface-variant">
-          <span>Halaman {salesResult.page} · {salesResult.total} transaksi</span>
-          <div className="flex gap-2">
-            <button className="button-secondary" disabled={salesResult.page <= 1 || isLoading} onClick={() => onLoadPage(salesPage - 1)} type="button">Sebelumnya</button>
-            <button className="button-secondary" disabled={salesResult.page * salesResult.limit >= salesResult.total || isLoading} onClick={() => onLoadPage(salesPage + 1)} type="button">Berikutnya</button>
+    <div className="space-y-5">
+      <section className="panel">
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div className="flex items-start gap-3">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-2xl bg-light-secondary-container text-light-primary">
+              <Icon name="history" />
+            </span>
+            <div>
+              <h3 className="panel-title">Riwayat penjualan</h3>
+              <p className="mt-1 text-sm text-light-on-surface-variant">
+                Klik transaksi untuk melihat detail item. Harga modal/HPP tidak ditampilkan.
+              </p>
+            </div>
           </div>
+          <button
+            className="button-secondary"
+            disabled={isLoading}
+            onClick={() => onLoadPage(salesPage)}
+            type="button"
+          >
+            <Icon className="size-4" name="refresh" />
+            Perbarui
+          </button>
         </div>
-      ) : null}
+
+        {err ? (
+          <p className="notice-error mt-4" role="alert">
+            {err}
+          </p>
+        ) : null}
+
+        <div className="mt-5 overflow-x-auto">
+          <table className="data-table">
+            <thead>
+              <tr>
+                <th>No. transaksi</th>
+                <th>Waktu</th>
+                <th>Kasir</th>
+                <th>Pembayaran</th>
+                <th>Status</th>
+                <th className="text-right">Total</th>
+              </tr>
+            </thead>
+            <tbody>
+              {salesResult?.items.map((sale) => (
+                <tr
+                  className="cursor-pointer transition-colors hover:bg-light-surface-container-low"
+                  key={sale.id}
+                  onClick={() => void open(sale.id)}
+                >
+                  <td className="whitespace-nowrap font-semibold text-light-primary">
+                    {sale.invoiceNo.slice(0, 8).toUpperCase()}
+                  </td>
+                  <td className="whitespace-nowrap">{formatDateTime(sale.createdAt)}</td>
+                  <td>{sale.cashierName ?? "-"}</td>
+                  <td>
+                    <span className="status-badge bg-light-secondary-container text-light-primary">
+                      {sale.paymentMethod ? PAYMENT_LABELS[sale.paymentMethod] : "-"}
+                    </span>
+                  </td>
+                  <td>
+                    <span
+                      className={[
+                        "status-badge",
+                        sale.status === "selesai"
+                          ? "bg-success/10 text-success"
+                          : "bg-light-error-container text-light-on-error-container",
+                      ].join(" ")}
+                    >
+                      {sale.status === "selesai" ? "Selesai" : "Dibatalkan"}
+                    </span>
+                  </td>
+                  <td className="whitespace-nowrap text-right font-semibold">
+                    {formatCurrency(sale.total)}
+                  </td>
+                </tr>
+              ))}
+              {salesResult?.items.length === 0 ? (
+                <tr>
+                  <td className="py-10 text-center text-light-on-surface-variant" colSpan={6}>
+                    Belum ada transaksi.
+                  </td>
+                </tr>
+              ) : null}
+            </tbody>
+          </table>
+        </div>
+
+        {salesResult ? (
+          <div className="mt-4 flex items-center justify-between gap-3 text-xs text-light-on-surface-variant">
+            <span>
+              Halaman {salesResult.page} · {salesResult.total} transaksi
+            </span>
+            <div className="flex gap-2">
+              <button
+                className="button-secondary px-3 py-1.5 text-xs"
+                disabled={salesResult.page <= 1 || isLoading}
+                onClick={() => onLoadPage(salesPage - 1)}
+                type="button"
+              >
+                Sebelumnya
+              </button>
+              <button
+                className="button-secondary px-3 py-1.5 text-xs"
+                disabled={salesResult.page * salesResult.limit >= salesResult.total || isLoading}
+                onClick={() => onLoadPage(salesPage + 1)}
+                type="button"
+              >
+                Berikutnya
+              </button>
+            </div>
+          </div>
+        ) : null}
+      </section>
 
       {detail ? (
-        <div className="mt-5 rounded-xl border border-light-outline-variant/40 p-4">
+        <section className="panel" aria-live="polite">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <h4 className="font-semibold">Detail transaksi: {detail.invoiceNo}</h4>
-              <p className="text-sm text-light-on-surface-variant">{formatDateTime(detail.createdAt)} · {detail.status} · Total {formatCurrency(detail.total)}</p>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-light-primary">
+                Detail transaksi
+              </p>
+              <h4 className="mt-1 break-all font-display text-lg font-bold text-light-on-surface">
+                {detail.invoiceNo}
+              </h4>
+              <p className="mt-1 text-xs text-light-on-surface-variant">
+                {formatDateTime(detail.createdAt)} ·{" "}
+                {PAYMENT_LABELS[detail.paymentMethod ?? "tunai"]} · Total{" "}
+                {formatCurrency(detail.total)}
+              </p>
             </div>
-            <button className="button-secondary" type="button" onClick={() => setDetail(null)}>Tutup</button>
+            <button
+              aria-label="Tutup detail transaksi"
+              className="button-secondary px-3 py-2"
+              onClick={() => setDetail(null)}
+              type="button"
+            >
+              <Icon className="size-4" name="close" />
+            </button>
           </div>
-          <div className="mt-3 overflow-x-auto">
+          <div className="mt-4 overflow-x-auto">
             <table className="data-table">
-              <thead><tr><th>Obat</th><th>Qty</th><th>Harga</th><th>Subtotal</th></tr></thead>
+              <thead>
+                <tr>
+                  <th>Obat</th>
+                  <th>Qty</th>
+                  <th>Harga</th>
+                  <th className="text-right">Subtotal</th>
+                </tr>
+              </thead>
               <tbody>
-                {detail.items.map((it, idx) => (
-                  <tr key={idx}><td>{it.medicineName}</td><td>{it.qty} {it.unit}</td><td>{formatCurrency(it.unitPrice)}</td><td>{formatCurrency(it.subtotal)}</td></tr>
+                {detail.items.map((item, index) => (
+                  <tr key={index}>
+                    <td className="font-medium">{item.medicineName}</td>
+                    <td>
+                      {item.qty} {item.unit}
+                    </td>
+                    <td>{formatCurrency(item.unitPrice)}</td>
+                    <td className="text-right font-semibold">{formatCurrency(item.subtotal)}</td>
+                  </tr>
                 ))}
               </tbody>
             </table>
           </div>
-        </div>
+        </section>
+      ) : null}
+
+      {openingId ? (
+        <p className="text-xs text-light-on-surface-variant" role="status">
+          Memuat detail transaksi...
+        </p>
       ) : null}
     </div>
   );

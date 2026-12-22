@@ -2,7 +2,7 @@ import logging
 import re
 
 from app.schemas.chat import ChatResponse
-from app.services.intent_classifier import classify_intent
+from app.services.intent_classifier import classify_intent, normalize_text
 from app.services.ds_client import (
     get_business_summary,
     get_product_catalog,
@@ -37,7 +37,7 @@ def is_expiry_question(question: str) -> bool:
         r"\bexpiration\b",
     ]
 
-    normalized = question.lower()
+    normalized = normalize_text(question)
     return any(re.search(keyword, normalized) for keyword in keywords)
 
 
@@ -47,7 +47,7 @@ def is_expiry_question(question: str) -> bool:
 
 def extract_product_query(question: str) -> str | None:
     """Ekstrak nama produk; permintaan katalog umum/kategori menghasilkan None."""
-    normalized = re.sub(r"\s+", " ", question.lower().strip())
+    normalized = normalize_text(question)
     normalized = re.sub(r"[?!.,;:]+$", "", normalized).strip()
 
     # Permintaan katalog umum bukan pencarian berdasarkan nama.
@@ -114,7 +114,7 @@ def extract_product_category(question: str) -> str | None:
     Mengekstrak kategori produk berdasarkan kategori
     yang tersedia di dataset DS.
     """
-    normalized = question.lower()
+    normalized = normalize_text(question)
 
     category_mapping = {
         "alat kesehatan": "Alat Kesehatan",
@@ -152,7 +152,7 @@ def extract_product_category(question: str) -> str | None:
 
 def extract_procurement_status(question: str) -> str | None:
     """Ekstrak status rekomendasi pengadaan yang diminta pengguna."""
-    normalized = re.sub(r"\s+", " ", question.lower().strip())
+    normalized = normalize_text(question)
 
     status_patterns = {
         "check_data": [
@@ -186,7 +186,7 @@ def extract_procurement_status(question: str) -> str | None:
 
 def extract_movement_class(question: str) -> str | None:
     """Ekstrak kelas pergerakan stok dari variasi bahasa Indonesia."""
-    normalized = re.sub(r"\s+", " ", question.lower().strip())
+    normalized = normalize_text(question)
 
     patterns = {
         "dead": [
@@ -233,7 +233,7 @@ def extract_movement_class(question: str) -> str | None:
 
 def is_medical_advice_question(question: str) -> bool:
     """Deteksi permintaan saran medis yang bukan cakupan chatbot operasional."""
-    normalized = question.lower()
+    normalized = normalize_text(question)
     patterns = [
         r"\bdosis\b", r"\bberapa\s+(?:mg|ml|tablet|kali)\b",
         r"\baturan\s*pakai\b", r"\bcara\s+minum\b",
@@ -250,14 +250,15 @@ def detect_rule_based_intent(question: str) -> str | None:
     Menangani frasa operasional yang eksplisit ketika confidence SVM rendah.
     Prioritas penting: kecepatan perputaran stok dibedakan dari volume terjual.
     """
-    normalized = re.sub(r"\s+", " ", question.lower().strip())
+    normalized = normalize_text(question)
 
     # Frasa yang secara eksplisit menanyakan kecepatan perputaran/pergerakan.
     movement_patterns = [
         r"\bpaling cepat terjual\b",
         r"\bcepat\s*laku\b",
         r"\bcepat\s*terjual\b",
-        r"\b(?:obat|produk)\s+yang\s+cepat\s+laku\b",
+        r"\b(?:obat|produk|stok|barang)\s+yang\s+cepat\s+laku\b",
+        r"\b(?:obat|produk|stok|barang)\s+yang\s+(?:sedang|lambat)\s+laku\b",
         r"\bpergerakan(?:nya)?\s*(?:stok(?:nya)?\s*)?(?:cepat|sedang|lambat|menengah)\b",
         r"\bperputaran(?:nya)?\s*(?:stok(?:nya)?\s*)?(?:cepat|sedang|lambat|menengah)\b",
         r"\b(?:fast|medium|slow)[ -]?moving\b",
@@ -288,7 +289,7 @@ def detect_rule_based_intent(question: str) -> str | None:
 
 def detect_small_talk(question: str) -> str | None:
     """Respons ramah untuk obrolan ringan tanpa mengarang data operasional."""
-    raw = re.sub(r"\s+", " ", question.lower().strip())
+    raw = normalize_text(question)
     q = re.sub(r"[^a-z0-9\s?!.]", "", raw)
 
     domain_terms = (
@@ -303,6 +304,7 @@ def detect_small_talk(question: str) -> str | None:
         r"^(halo+|hai+|hi+|hey+|helo+|woy|yo)\b",
         r"^ass?alamualaikum\b",
         r"^selamat\s+(pagi|siang|sore|malam)\b",
+        r"^(?:met\s+)?(pagi|siang|sore|malam)(?:[!. ]*)$",
     ]
     if any(re.search(p, q) for p in greetings):
         return (
@@ -311,7 +313,10 @@ def detect_small_talk(question: str) -> str | None:
             "pergerakan stok, atau rekomendasi pengadaan."
         )
 
-    if re.search(r"\bapa kabar\b|\bgimana kabarnya\b|\bkabar gimana\b", q):
+    if re.search(
+        r"\b(?:apa kabar|bagaimana kabarnya|gimana kabarnya|kabar gimana|kabar bagaimana)\b",
+        q,
+    ):
         return (
             "Aku baik, terima kasih sudah tanya. "
             "Kamu mau cek data apotek apa hari ini?"
@@ -320,21 +325,51 @@ def detect_small_talk(question: str) -> str | None:
     if re.search(r"\b(terima kasih|makasih|thanks|thank you|thx)\b", q):
         return "Sama-sama! Kalau ada yang mau dicek lagi, tinggal tanya ya."
 
-    if re.search(r"\b(kamu siapa|siapa kamu|nama kamu|kamu apa)\b", q):
+    if re.search(
+        r"\b(?:kamu|anda)\s+(?:siapa|apa|bot|robot|manusia|ai|asisten)\b"
+        r"|\b(?:siapa|nama)\s+(?:kamu|anda)\b",
+        q,
+    ):
         return (
             "Aku asisten ApotekSync. Aku bisa ngobrol santai, "
             "dan kalau soal operasional aku jawab berdasarkan data apotek."
         )
 
-    if re.search(r"\b(bisa apa|bisa bantu apa|fitur apa|ngapain aja)\b", q):
+    if re.search(
+        r"\b(?:bisa|dapat)\s+(?:apa|bantu apa|ngapain)\b"
+        r"|\b(?:fitur|kemampuan)\s+apa\b"
+        r"|\bngapain\s+aja\b",
+        q,
+    ):
         return (
             "Aku bisa bantu lihat ringkasan bisnis, katalog produk, produk terlaris, "
             "tren penjualan, pergerakan stok, dan rekomendasi pengadaan. "
             "Coba tanya: \"Produk terlaris apa?\""
         )
 
-    if re.search(r"\b(ngobrol|temenin|temani|capek|hehe|haha|wkwk|mantap|keren)\b", q):
+    if re.search(
+        r"\b(?:lagi|sedang)\s+(?:apa|ngapain|sibuk)\b"
+        r"|\bsibuk\s+(?:tidak|ga|gak)\b"
+        r"|\bngapain\s+(?:aja|sekarang)\b",
+        q,
+    ):
+        return (
+            "Aku lagi standby di sini, siap nemenin ngobrol dan bantu cek data apotek. "
+            "Kamu lagi ngapain?"
+        )
+
+    if re.search(
+        r"\b(?:ngobrol|temenin|temani|curhat|cerita|galau|gabut|bosen|bosan|"
+        r"capek|lelah|pusing|hehe|haha|wkwk|mantap|keren)\b",
+        q,
+    ):
         return "Boleh banget ngobrol. Aku siap nemenin sambil bantu cek data apotek kalau kamu butuh."
+
+    if re.search(r"\b(?:udah|sudah|belum)\s+makan\b|\bmakan\s+belum\b", q):
+        return (
+            "Aku asisten virtual, jadi belum makan hehe. "
+            "Kamu sudah makan? Kalau butuh cek data apotek, aku siap bantu."
+        )
 
     if re.fullmatch(r"(oke+|ok+|siap+|baik+|sip+|noted+)([!.\s]*)", q):
         return "Siap. Kalau mau, aku bisa bantu cek data penjualan atau stok."
@@ -348,9 +383,9 @@ def is_clearly_out_of_domain(question: str) -> bool:
     tidak dikenali SVM sebagai intent yang didukung diarahkan ke unsupported.
     Pertanyaan samar yang masih menyebut domain apotek tetap dapat diklarifikasi.
     """
-    normalized = question.lower().strip()
+    normalized = normalize_text(question)
     domain_terms = (
-        "apotek", "obat", "produk", "penjualan", "omzet", "stok",
+        "apotek", "obat", "produk", "penjualan", "omzet", "stok", "barang",
         "persediaan", "pengadaan", "restock", "restok", "pembelian",
         "katalog", "harga", "terjual", "laris", "fast moving",
         "medium moving", "slow moving", "dead stock", "pergerakan",

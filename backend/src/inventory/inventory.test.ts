@@ -187,7 +187,11 @@ describe("inventory endpoints", () => {
 
     expect(response.status).toBe(200);
     expect(response.body).toEqual({ id: categoryId, name: "Kategori Baru" });
-    expect(inventoryRepository.updateCategory).toHaveBeenCalledWith(categoryId, "Kategori Baru", expect.any(String));
+    expect(inventoryRepository.updateCategory).toHaveBeenCalledWith(
+      categoryId,
+      "Kategori Baru",
+      expect.any(String),
+    );
   });
 
   it("allows managers to rename or deactivate a supplier", async () => {
@@ -209,10 +213,14 @@ describe("inventory endpoints", () => {
       name: "Pemasok Nonaktif",
       isActive: false,
     });
-    expect(inventoryRepository.updateSupplier).toHaveBeenCalledWith(supplierId, {
-      name: "Pemasok Nonaktif",
-      isActive: false,
-    }, expect.any(String));
+    expect(inventoryRepository.updateSupplier).toHaveBeenCalledWith(
+      supplierId,
+      {
+        name: "Pemasok Nonaktif",
+        isActive: false,
+      },
+      expect.any(String),
+    );
   });
 
   it("allows managers to update medicine fields and deactivate it", async () => {
@@ -413,6 +421,21 @@ describe("inventory endpoints", () => {
       activeOnly: false,
       page: 2,
       limit: 5,
+    });
+  });
+
+  it("forwards activeOnly when listing stock", async () => {
+    const { accessToken, app, inventoryRepository } = await createInventoryFixture("admin");
+
+    const response = await request(app)
+      .get("/api/v1/inventory/stock?activeOnly=true&page=1&limit=10")
+      .set("Authorization", `Bearer ${accessToken}`);
+
+    expect(response.status).toBe(200);
+    expect(inventoryRepository.listStock).toHaveBeenCalledWith({
+      activeOnly: true,
+      page: 1,
+      limit: 10,
     });
   });
 

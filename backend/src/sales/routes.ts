@@ -7,6 +7,8 @@ import { validateCart } from "./service.js";
 import {
   MAX_SALE_ITEMS,
   MAX_SALE_QTY_PER_ITEM,
+  PAYMENT_METHODS,
+  type PaymentMethod,
   type SaleCartItem,
   type SalesRepository,
   type StockMovementListQuery,
@@ -14,6 +16,7 @@ import {
 
 interface CartInput {
   items: SaleCartItem[];
+  paymentMethod: PaymentMethod;
 }
 
 interface PaginationInput {
@@ -44,6 +47,9 @@ const cartSchema = Joi.object<CartInput>({
     .min(1)
     .max(MAX_SALE_ITEMS)
     .required(),
+  paymentMethod: Joi.string()
+    .valid(...PAYMENT_METHODS)
+    .default("tunai"),
 }).unknown(false);
 
 const paginationSchema = Joi.object<PaginationInput>({
@@ -125,6 +131,7 @@ export function createSalesRouter(authService: AuthService, repository: SalesRep
     const receipt = await repository.createSale({
       cashierId: cashier.id,
       idempotencyKey,
+      paymentMethod: value.paymentMethod,
       items: value.items,
     });
     response.status(201).json(receipt);

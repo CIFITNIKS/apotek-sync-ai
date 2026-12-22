@@ -287,8 +287,31 @@ describe("POST /api/v1/sales", () => {
     expect(salesRepository.createSale).toHaveBeenCalledWith({
       cashierId: "c371b03c-01cb-4d18-83ec-3189812e9dd9",
       idempotencyKey: "synthetic-sale-001",
+      paymentMethod: "tunai",
       items: [{ medicineId: firstMedicineId, qty: 1 }],
     });
+  });
+
+  it("accepts a valid payment method and rejects unknown methods", async () => {
+    const { accessToken, app, salesRepository } = await createSalesFixture();
+
+    const accepted = await request(app)
+      .post("/api/v1/sales")
+      .set("Authorization", `Bearer ${accessToken}`)
+      .set("Idempotency-Key", "synthetic-sale-qris")
+      .send({ items: [{ medicineId: firstMedicineId, qty: 1 }], paymentMethod: "qris" });
+    expect(accepted.status).toBe(201);
+    expect(salesRepository.createSale).toHaveBeenLastCalledWith(
+      expect.objectContaining({ paymentMethod: "qris" }),
+    );
+
+    const rejected = await request(app)
+      .post("/api/v1/sales")
+      .set("Authorization", `Bearer ${accessToken}`)
+      .set("Idempotency-Key", "synthetic-sale-invalid-method")
+      .send({ items: [{ medicineId: firstMedicineId, qty: 1 }], paymentMethod: "kartu-kredit" });
+    expect(rejected.status).toBe(400);
+    expect(rejected.body.error.code).toBe("VALIDATION_ERROR");
   });
 
   it("returns the same in-flight sale for concurrent idempotent requests", async () => {

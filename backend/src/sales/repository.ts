@@ -45,6 +45,7 @@ interface SaleSummaryRow {
   isSynthetic: boolean;
   createdAt: string;
   cashierName?: string | null;
+  paymentMethod?: SaleSummary["paymentMethod"];
 }
 
 interface SalesSummaryRow {
@@ -79,6 +80,7 @@ function mapSaleSummary(row: SaleSummaryRow): SaleSummary {
     isSynthetic: row.isSynthetic,
     createdAt: row.createdAt,
     cashierName: row.cashierName ?? null,
+    paymentMethod: row.paymentMethod,
   };
 }
 
@@ -140,6 +142,7 @@ export function createPgSalesRepository(pool: Pool): SalesRepository {
              s.total::text,
              s.is_synthetic AS "isSynthetic",
              s.created_at::text AS "createdAt",
+             s.payment_method AS "paymentMethod",
              u.name AS "cashierName"
            FROM sales s
            LEFT JOIN users u ON u.id = s.cashier_id
@@ -239,7 +242,8 @@ export function createPgSalesRepository(pool: Pool): SalesRepository {
            status,
            total::text,
            is_synthetic AS "isSynthetic",
-           created_at::text AS "createdAt"
+           created_at::text AS "createdAt",
+           payment_method AS "paymentMethod"
          FROM sales
          WHERE id = $1 AND ($2::uuid IS NULL OR cashier_id = $2)`,
         [id, cashierId],
@@ -339,9 +343,16 @@ export function createPgSalesRepository(pool: Pool): SalesRepository {
       };
     },
 
-    async createSale({ cashierId, idempotencyKey, items }): Promise<SaleReceipt> {
+    async createSale({
+      cashierId,
+      idempotencyKey,
+      items,
+      paymentMethod = "tunai",
+    }): Promise<SaleReceipt> {
       assertUniqueMedicineIds(items);
-      const requestHash = createHash("sha256").update(JSON.stringify(items)).digest("hex");
+      const requestHash = createHash("sha256")
+        .update(JSON.stringify({ items, paymentMethod }))
+        .digest("hex");
       const client = await pool.connect();
       let transactionStarted = false;
 
@@ -463,9 +474,9 @@ export function createPgSalesRepository(pool: Pool): SalesRepository {
 
         const saleResult = await client.query<{ createdAt: string }>(
           `INSERT INTO sales (
-             id, invoice_no, cashier_id, status, total, idempotency_key, is_synthetic
+             id, invoice_no, cashier_id, status, total, idempotency_key, is_synthetic, payment_method
            )
-             VALUES ($1, $2, $3, 'selesai', $4, $5, $6)
+             VALUES ($1, $2, $3, 'selesai', $4, $5, $6, $7)
              RETURNING created_at::text AS "createdAt"`,
           [
             saleId,
@@ -474,6 +485,7 @@ export function createPgSalesRepository(pool: Pool): SalesRepository {
             minorUnitsToDecimalString(totalMinorUnits),
             idempotencyKey,
             isSynthetic,
+            paymentMethod,
           ],
         );
         const createdAt = saleResult.rows[0]?.createdAt;
@@ -528,6 +540,7 @@ export function createPgSalesRepository(pool: Pool): SalesRepository {
           status: "selesai",
           total,
           isSynthetic,
+          paymentMethod,
           items: receiptItems,
         };
         await client.query(
@@ -542,7 +555,7 @@ export function createPgSalesRepository(pool: Pool): SalesRepository {
           action: "SALE_CREATED",
           entityType: "sale",
           entityId: saleId,
-          metadata: { invoiceNo, total, itemCount: receiptItems.length },
+          metadata: { invoiceNo, total, itemCount: receiptItems.length, paymentMethod },
         });
         await client.query("COMMIT");
         transactionStarted = false;

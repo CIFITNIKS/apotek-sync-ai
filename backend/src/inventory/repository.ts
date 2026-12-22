@@ -38,7 +38,9 @@ function normalizeSearch(value: string): string {
 }
 
 function tokenizeSearch(value: string): string[] {
-  const tokens = normalizeSearch(value).split(" ").filter((t) => t.length > 0);
+  const tokens = normalizeSearch(value)
+    .split(" ")
+    .filter((t) => t.length > 0);
   return [...new Set(tokens)].slice(0, 6);
 }
 
@@ -179,7 +181,13 @@ export function createPgInventoryRepository(pool: Pool): InventoryRepository {
           [name],
         );
         const row = result.rows[0];
-        await writeAudit(pool, { actorId, action: "CATEGORY_CREATED", entityType: "category", entityId: row.id, metadata: { name: row.name } });
+        await writeAudit(pool, {
+          actorId,
+          action: "CATEGORY_CREATED",
+          entityType: "category",
+          entityId: row.id,
+          metadata: { name: row.name },
+        });
         return row;
       } catch (error) {
         if (isUniqueViolation(error)) {
@@ -190,7 +198,10 @@ export function createPgInventoryRepository(pool: Pool): InventoryRepository {
     },
 
     async updateCategory(id, name, actorId): Promise<Category | null> {
-      const before = await pool.query<Category>(`SELECT id::text, name FROM categories WHERE id = $1`, [id]);
+      const before = await pool.query<Category>(
+        `SELECT id::text, name FROM categories WHERE id = $1`,
+        [id],
+      );
       if (!before.rows[0]) return null;
       try {
         const result = await pool.query<Category>(
@@ -202,7 +213,13 @@ export function createPgInventoryRepository(pool: Pool): InventoryRepository {
         );
         const row = result.rows[0] ?? null;
         if (row) {
-          await writeAudit(pool, { actorId, action: "CATEGORY_UPDATED", entityType: "category", entityId: id, metadata: { before: { name: before.rows[0].name }, after: { name: row.name } } });
+          await writeAudit(pool, {
+            actorId,
+            action: "CATEGORY_UPDATED",
+            entityType: "category",
+            entityId: id,
+            metadata: { before: { name: before.rows[0].name }, after: { name: row.name } },
+          });
         }
         return row;
       } catch (error) {
@@ -231,7 +248,13 @@ export function createPgInventoryRepository(pool: Pool): InventoryRepository {
           [name, isSynthetic],
         );
         const row = result.rows[0];
-        await writeAudit(pool, { actorId, action: "SUPPLIER_CREATED", entityType: "supplier", entityId: row.id, metadata: { name: row.name, isActive: row.isActive } });
+        await writeAudit(pool, {
+          actorId,
+          action: "SUPPLIER_CREATED",
+          entityType: "supplier",
+          entityId: row.id,
+          metadata: { name: row.name, isActive: row.isActive },
+        });
         return row;
       } catch (error) {
         if (isUniqueViolation(error)) {
@@ -242,7 +265,10 @@ export function createPgInventoryRepository(pool: Pool): InventoryRepository {
     },
 
     async updateSupplier(id, input: UpdateSupplierInput, actorId): Promise<Supplier | null> {
-      const before = await pool.query<Supplier>(`SELECT id::text, name, is_active AS "isActive" FROM suppliers WHERE id = $1`, [id]);
+      const before = await pool.query<Supplier>(
+        `SELECT id::text, name, is_active AS "isActive" FROM suppliers WHERE id = $1`,
+        [id],
+      );
       if (!before.rows[0]) return null;
       try {
         const result = await pool.query<Supplier>(
@@ -256,7 +282,13 @@ export function createPgInventoryRepository(pool: Pool): InventoryRepository {
         );
         const row = result.rows[0] ?? null;
         if (row) {
-          await writeAudit(pool, { actorId, action: "SUPPLIER_UPDATED", entityType: "supplier", entityId: id, metadata: { before: before.rows[0], after: row } });
+          await writeAudit(pool, {
+            actorId,
+            action: "SUPPLIER_UPDATED",
+            entityType: "supplier",
+            entityId: id,
+            metadata: { before: before.rows[0], after: row },
+          });
         }
         return row;
       } catch (error) {
@@ -267,7 +299,12 @@ export function createPgInventoryRepository(pool: Pool): InventoryRepository {
       }
     },
 
-    async listMedicines({ search, activeOnly, page, limit }: MedicineListQuery): Promise<MedicineListResult> {
+    async listMedicines({
+      search,
+      activeOnly,
+      page,
+      limit,
+    }: MedicineListQuery): Promise<MedicineListResult> {
       const offset = (page - 1) * limit;
       const { where, params } = buildSearchWhere(search, activeOnly, 1);
       const limitIdx = params.length + 1;
@@ -337,9 +374,14 @@ export function createPgInventoryRepository(pool: Pool): InventoryRepository {
       return { items: paged, page, limit, total: scored.length };
     },
 
-    async listStock({ search, page, limit }: MedicineListQuery): Promise<StockListResult> {
+    async listStock({
+      search,
+      activeOnly,
+      page,
+      limit,
+    }: MedicineListQuery): Promise<StockListResult> {
       const offset = (page - 1) * limit;
-      const { where, params } = buildSearchWhere(search, undefined, 1);
+      const { where, params } = buildSearchWhere(search, activeOnly, 1);
       const limitIdx = params.length + 1;
       const offsetIdx = params.length + 2;
       const [stockResult, countResult] = await Promise.all([
@@ -447,7 +489,9 @@ export function createPgInventoryRepository(pool: Pool): InventoryRepository {
           score: Math.max(fuzzyScore(q, row.medicineName), fuzzyScore(q, row.categoryName) * 0.7),
         }))
         .filter((entry) => entry.score >= 0.45)
-        .sort((a, b) => b.score - a.score || a.row.medicineName.localeCompare(b.row.medicineName, "id"));
+        .sort(
+          (a, b) => b.score - a.score || a.row.medicineName.localeCompare(b.row.medicineName, "id"),
+        );
       return {
         items: scored.slice(offset, offset + limit).map((entry) => entry.row),
         page,
@@ -457,7 +501,10 @@ export function createPgInventoryRepository(pool: Pool): InventoryRepository {
     },
 
     async createMedicine(input: CreateMedicineInput, actorId: string): Promise<Medicine> {
-      const dup = await pool.query(`SELECT 1 FROM medicines WHERE lower(name) = lower($1) LIMIT 1`, [input.name]);
+      const dup = await pool.query(
+        `SELECT 1 FROM medicines WHERE lower(name) = lower($1) LIMIT 1`,
+        [input.name],
+      );
       if (dup.rowCount) {
         throw new ApiError(409, "CONFLICT", "Obat dengan nama tersebut sudah ada");
       }
@@ -483,7 +530,18 @@ export function createPgInventoryRepository(pool: Pool): InventoryRepository {
           ],
         );
         const row = mapMedicine(result.rows[0]);
-        await writeAudit(pool, { actorId, action: "MEDICINE_CREATED", entityType: "medicine", entityId: row.id, metadata: { name: row.name, categoryId: row.categoryId, unit: row.unit, sellingPrice: row.sellingPrice } });
+        await writeAudit(pool, {
+          actorId,
+          action: "MEDICINE_CREATED",
+          entityType: "medicine",
+          entityId: row.id,
+          metadata: {
+            name: row.name,
+            categoryId: row.categoryId,
+            unit: row.unit,
+            sellingPrice: row.sellingPrice,
+          },
+        });
         return row;
       } catch (error) {
         if (isUniqueViolation(error)) {
@@ -527,7 +585,10 @@ export function createPgInventoryRepository(pool: Pool): InventoryRepository {
         }
 
         if (input.name && input.name.toLowerCase() !== previous.name.toLowerCase()) {
-          const dup = await client.query(`SELECT 1 FROM medicines WHERE lower(name) = lower($1) AND id <> $2 LIMIT 1`, [input.name, id]);
+          const dup = await client.query(
+            `SELECT 1 FROM medicines WHERE lower(name) = lower($1) AND id <> $2 LIMIT 1`,
+            [input.name, id],
+          );
           if (dup.rowCount) {
             throw new ApiError(409, "CONFLICT", "Obat dengan nama tersebut sudah ada");
           }
@@ -568,11 +629,26 @@ export function createPgInventoryRepository(pool: Pool): InventoryRepository {
         const next = mapMedicine(result.rows[0]);
         const beforeMapped = mapMedicine(previous);
         const changed: Record<string, { before: unknown; after: unknown }> = {};
-        for (const key of ["categoryId","categoryName","name","unit","sellingPrice","isActive"] as const) {
-          if (beforeMapped[key] !== next[key]) changed[key] = { before: beforeMapped[key], after: next[key] };
+        for (const key of [
+          "categoryId",
+          "categoryName",
+          "name",
+          "unit",
+          "sellingPrice",
+          "isActive",
+        ] as const) {
+          if (beforeMapped[key] !== next[key])
+            changed[key] = { before: beforeMapped[key], after: next[key] };
         }
         if (Object.keys(changed).length > 0) {
-          await writeAudit(client, { actorId, action: "MEDICINE_UPDATED", entityType: "medicine", entityId: id, reason: input.reason ?? null, metadata: { changed } });
+          await writeAudit(client, {
+            actorId,
+            action: "MEDICINE_UPDATED",
+            entityType: "medicine",
+            entityId: id,
+            reason: input.reason ?? null,
+            metadata: { changed },
+          });
         }
 
         if (input.sellingPrice !== undefined && nextPrice !== previous.sellingPrice) {
@@ -581,7 +657,14 @@ export function createPgInventoryRepository(pool: Pool): InventoryRepository {
              VALUES ($1, $2, $3, $4, $5)`,
             [id, previous.sellingPrice, nextPrice, input.reason, actorId],
           );
-          await writeAudit(client, { actorId, action: "PRICE_CHANGED", entityType: "medicine", entityId: id, reason: input.reason ?? null, metadata: { oldPrice: previous.sellingPrice, newPrice: nextPrice } });
+          await writeAudit(client, {
+            actorId,
+            action: "PRICE_CHANGED",
+            entityType: "medicine",
+            entityId: id,
+            reason: input.reason ?? null,
+            metadata: { oldPrice: previous.sellingPrice, newPrice: nextPrice },
+          });
         }
 
         await client.query("COMMIT");
@@ -706,7 +789,11 @@ export function createPgInventoryRepository(pool: Pool): InventoryRepository {
           const isSynthetic = input.isSynthetic || supplier.isSynthetic || medicine.isSynthetic;
 
           // merge rule: same (medicine, batch_number)
-          const existingBatch = await client.query<{ id: string; expiresOn: string; unitCost: string }>(
+          const existingBatch = await client.query<{
+            id: string;
+            expiresOn: string;
+            unitCost: string;
+          }>(
             `SELECT id::text, expires_on::text AS "expiresOn", unit_cost::text AS "unitCost"
              FROM batches WHERE medicine_id = $1 AND batch_number = $2
              FOR UPDATE`,
@@ -716,7 +803,11 @@ export function createPgInventoryRepository(pool: Pool): InventoryRepository {
           if (existingBatch.rows[0]) {
             const ex = existingBatch.rows[0];
             if (ex.expiresOn !== item.expiresOn) {
-              throw new ApiError(409, "CONFLICT", `Nomor batch ${item.batchNumber} sudah ada dengan tanggal kedaluwarsa berbeda`);
+              throw new ApiError(
+                409,
+                "CONFLICT",
+                `Nomor batch ${item.batchNumber} sudah ada dengan tanggal kedaluwarsa berbeda`,
+              );
             }
             batchId = ex.id;
             await client.query(
@@ -730,7 +821,15 @@ export function createPgInventoryRepository(pool: Pool): InventoryRepository {
                  id, medicine_id, batch_number, qty_on_hand, unit_cost, expires_on, is_synthetic
                )
                VALUES ($1, $2, $3, $4, $5, $6, $7)`,
-              [batchId, item.medicineId, item.batchNumber, item.qty, unitCost, item.expiresOn, isSynthetic],
+              [
+                batchId,
+                item.medicineId,
+                item.batchNumber,
+                item.qty,
+                unitCost,
+                item.expiresOn,
+                isSynthetic,
+              ],
             );
           }
 
@@ -744,7 +843,14 @@ export function createPgInventoryRepository(pool: Pool): InventoryRepository {
                batch_id, medicine_id, movement_type, qty_delta, ref_type, ref_id, actor_id, reason
              )
              VALUES ($1, $2, 'penerimaan', $3, 'goods_receipt', $4, $5, $6)`,
-            [batchId, item.medicineId, item.qty, receiptId, actorId, `Penerimaan faktur ${input.invoiceNo}`],
+            [
+              batchId,
+              item.medicineId,
+              item.qty,
+              receiptId,
+              actorId,
+              `Penerimaan faktur ${input.invoiceNo}`,
+            ],
           );
           resultItems.push({
             medicineId: item.medicineId,
@@ -761,7 +867,12 @@ export function createPgInventoryRepository(pool: Pool): InventoryRepository {
           action: "RECEIPT_CREATED",
           entityType: "goods_receipt",
           entityId: receiptId,
-          metadata: { invoiceNo: input.invoiceNo, supplierId: input.supplierId, itemCount: resultItems.length, totalQty: resultItems.reduce((n,i)=>n+i.qty,0) },
+          metadata: {
+            invoiceNo: input.invoiceNo,
+            supplierId: input.supplierId,
+            itemCount: resultItems.length,
+            totalQty: resultItems.reduce((n, i) => n + i.qty, 0),
+          },
         });
 
         await client.query("COMMIT");
@@ -792,8 +903,15 @@ export function createPgInventoryRepository(pool: Pool): InventoryRepository {
       const offset = (page - 1) * limit;
       const [rows, count] = await Promise.all([
         pool.query<{
-          id: string; invoiceNo: string; supplierId: string; supplierName: string;
-          receivedBy: string; receivedByName: string | null; createdAt: string; itemCount: number; totalQty: number;
+          id: string;
+          invoiceNo: string;
+          supplierId: string;
+          supplierName: string;
+          receivedBy: string;
+          receivedByName: string | null;
+          createdAt: string;
+          itemCount: number;
+          totalQty: number;
         }>(
           `SELECT
              r.id::text,
@@ -821,8 +939,13 @@ export function createPgInventoryRepository(pool: Pool): InventoryRepository {
 
     async findReceiptById(id: string): Promise<ReceiptDetail | null> {
       const head = await pool.query<{
-        id: string; invoiceNo: string; supplierId: string; supplierName: string;
-        receivedBy: string; receivedByName: string | null; createdAt: string;
+        id: string;
+        invoiceNo: string;
+        supplierId: string;
+        supplierName: string;
+        receivedBy: string;
+        receivedByName: string | null;
+        createdAt: string;
       }>(
         `SELECT r.id::text, r.invoice_no AS "invoiceNo", r.supplier_id::text AS "supplierId",
                 s.name AS "supplierName", r.received_by::text AS "receivedBy", u.name AS "receivedByName",
@@ -836,8 +959,14 @@ export function createPgInventoryRepository(pool: Pool): InventoryRepository {
       const receipt = head.rows[0];
       if (!receipt) return null;
       const items = await pool.query<{
-        medicineId: string; medicineName: string; unit: string; batchId: string;
-        batchNumber: string; qty: number; unitCost: string; expiresOn: string;
+        medicineId: string;
+        medicineName: string;
+        unit: string;
+        batchId: string;
+        batchNumber: string;
+        qty: number;
+        unitCost: string;
+        expiresOn: string;
       }>(
         `SELECT i.medicine_id::text AS "medicineId", m.name AS "medicineName", m.unit,
                 i.batch_id::text AS "batchId", b.batch_number AS "batchNumber",
@@ -858,12 +987,18 @@ export function createPgInventoryRepository(pool: Pool): InventoryRepository {
       };
     },
 
-    async createStockAdjustment(input: StockAdjustmentInput, actorId: string): Promise<StockAdjustmentResult> {
+    async createStockAdjustment(
+      input: StockAdjustmentInput,
+      actorId: string,
+    ): Promise<StockAdjustmentResult> {
       const client = await pool.connect();
       try {
         await client.query("BEGIN");
         const batchRes = await client.query<{
-          id: string; medicineId: string; batchNumber: string; qtyOnHand: number;
+          id: string;
+          medicineId: string;
+          batchNumber: string;
+          qtyOnHand: number;
         }>(
           `SELECT id::text, medicine_id::text AS "medicineId", batch_number AS "batchNumber", qty_on_hand AS "qtyOnHand"
            FROM batches WHERE id = $1 FOR UPDATE`,
@@ -873,7 +1008,10 @@ export function createPgInventoryRepository(pool: Pool): InventoryRepository {
         if (!batch) throw new ApiError(404, "NOT_FOUND", "Batch tidak ditemukan");
         const delta = input.qtyPhysical - batch.qtyOnHand;
         if (delta !== 0) {
-          await client.query(`UPDATE batches SET qty_on_hand = $1, updated_at = now() WHERE id = $2`, [input.qtyPhysical, batch.id]);
+          await client.query(
+            `UPDATE batches SET qty_on_hand = $1, updated_at = now() WHERE id = $2`,
+            [input.qtyPhysical, batch.id],
+          );
           await client.query(
             `INSERT INTO stock_movements (batch_id, medicine_id, movement_type, qty_delta, reason, ref_type, ref_id, actor_id)
              VALUES ($1, $2, 'opname', $3, $4, 'stock_adjustment', $1, $5)`,
@@ -886,10 +1024,23 @@ export function createPgInventoryRepository(pool: Pool): InventoryRepository {
           entityType: "batch",
           entityId: batch.id,
           reason: input.reason,
-          metadata: { medicineId: batch.medicineId, batchNumber: batch.batchNumber, qtyBefore: batch.qtyOnHand, qtyAfter: input.qtyPhysical, delta },
+          metadata: {
+            medicineId: batch.medicineId,
+            batchNumber: batch.batchNumber,
+            qtyBefore: batch.qtyOnHand,
+            qtyAfter: input.qtyPhysical,
+            delta,
+          },
         });
         await client.query("COMMIT");
-        return { batchId: batch.id, medicineId: batch.medicineId, batchNumber: batch.batchNumber, qtyBefore: batch.qtyOnHand, qtyAfter: input.qtyPhysical, delta };
+        return {
+          batchId: batch.id,
+          medicineId: batch.medicineId,
+          batchNumber: batch.batchNumber,
+          qtyBefore: batch.qtyOnHand,
+          qtyAfter: input.qtyPhysical,
+          delta,
+        };
       } catch (error) {
         await rollback(client);
         throw error;
@@ -898,12 +1049,19 @@ export function createPgInventoryRepository(pool: Pool): InventoryRepository {
       }
     },
 
-  async updateBatchExpiry(id: string, input: BatchExpiryUpdateInput, actorId: string): Promise<BatchExpiryUpdateResult> {
+    async updateBatchExpiry(
+      id: string,
+      input: BatchExpiryUpdateInput,
+      actorId: string,
+    ): Promise<BatchExpiryUpdateResult> {
       const client = await pool.connect();
       try {
         await client.query("BEGIN");
         const batchRes = await client.query<{
-          id: string; medicineId: string; batchNumber: string; expiresOn: string;
+          id: string;
+          medicineId: string;
+          batchNumber: string;
+          expiresOn: string;
         }>(
           `SELECT id::text, medicine_id::text AS "medicineId", batch_number AS "batchNumber", expires_on::text AS "expiresOn"
            FROM batches WHERE id = $1 FOR UPDATE`,
@@ -914,7 +1072,10 @@ export function createPgInventoryRepository(pool: Pool): InventoryRepository {
         const expiresOnBefore = batch.expiresOn;
         const changed = expiresOnBefore !== input.expiresOn;
         if (changed) {
-          await client.query(`UPDATE batches SET expires_on = $1, updated_at = now() WHERE id = $2`, [input.expiresOn, batch.id]);
+          await client.query(
+            `UPDATE batches SET expires_on = $1, updated_at = now() WHERE id = $2`,
+            [input.expiresOn, batch.id],
+          );
         }
         await writeAudit(client, {
           actorId,
@@ -922,10 +1083,22 @@ export function createPgInventoryRepository(pool: Pool): InventoryRepository {
           entityType: "batch",
           entityId: batch.id,
           reason: input.reason,
-          metadata: { expiresOnBefore, expiresOnAfter: input.expiresOn, changed, batchNumber: batch.batchNumber },
+          metadata: {
+            expiresOnBefore,
+            expiresOnAfter: input.expiresOn,
+            changed,
+            batchNumber: batch.batchNumber,
+          },
         });
         await client.query("COMMIT");
-        return { batchId: batch.id, medicineId: batch.medicineId, batchNumber: batch.batchNumber, expiresOnBefore, expiresOnAfter: input.expiresOn, changed };
+        return {
+          batchId: batch.id,
+          medicineId: batch.medicineId,
+          batchNumber: batch.batchNumber,
+          expiresOnBefore,
+          expiresOnAfter: input.expiresOn,
+          changed,
+        };
       } catch (error) {
         await rollback(client);
         throw error;
@@ -934,13 +1107,20 @@ export function createPgInventoryRepository(pool: Pool): InventoryRepository {
       }
     },
 
-  async listStockMovements(query: { page: number; limit: number }) {
+    async listStockMovements(query: { page: number; limit: number }) {
       const offset = (query.page - 1) * query.limit;
       const [rows, count] = await Promise.all([
         pool.query<{
-          id: string; medicine_name: string; batch_number: string | null; movement_type: string;
-          qty_delta: number; reason: string | null; ref_type: string | null; ref_id: string | null;
-          actor_name: string | null; created_at: Date;
+          id: string;
+          medicine_name: string;
+          batch_number: string | null;
+          movement_type: string;
+          qty_delta: number;
+          reason: string | null;
+          ref_type: string | null;
+          ref_id: string | null;
+          actor_name: string | null;
+          created_at: Date;
         }>(
           `SELECT sm.id::text, m.name AS medicine_name, b.batch_number, sm.movement_type,
                   sm.qty_delta::int AS qty_delta, sm.reason, sm.ref_type, sm.ref_id::text,
@@ -974,7 +1154,7 @@ export function createPgInventoryRepository(pool: Pool): InventoryRepository {
       };
     },
 
-  async listExpiringBatches(withinDays: number): Promise<ExpiringBatch[]> {
+    async listExpiringBatches(withinDays: number): Promise<ExpiringBatch[]> {
       const result = await pool.query<ExpiringBatch>(
         `SELECT
            b.id::text,

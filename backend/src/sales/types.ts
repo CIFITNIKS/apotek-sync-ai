@@ -1,5 +1,7 @@
 export const MAX_SALE_QTY_PER_ITEM = 100;
 export const MAX_SALE_ITEMS = 100;
+export const PAYMENT_METHODS = ["tunai", "qris", "debit", "transfer"] as const;
+export type PaymentMethod = (typeof PAYMENT_METHODS)[number];
 
 export interface SaleCartItem {
   medicineId: string;
@@ -34,6 +36,7 @@ export interface SaleReceipt {
   status: "selesai";
   total: number;
   isSynthetic: boolean;
+  paymentMethod?: PaymentMethod;
   items: SaleReceiptItem[];
 }
 
@@ -45,6 +48,7 @@ export interface SaleSummary {
   isSynthetic: boolean;
   createdAt: string;
   cashierName?: string | null;
+  paymentMethod?: PaymentMethod;
 }
 
 export interface SaleDetail extends SaleSummary {
@@ -125,6 +129,7 @@ export interface StockMovementListResult {
 export interface CreateSaleInput {
   cashierId: string;
   idempotencyKey: string;
+  paymentMethod?: PaymentMethod;
   items: SaleCartItem[];
 }
 

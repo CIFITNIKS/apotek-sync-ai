@@ -2,6 +2,7 @@
 import logging
 import os
 import re
+from difflib import get_close_matches
 from functools import lru_cache
 from pathlib import Path
 
@@ -23,11 +24,11 @@ load_dotenv(dotenv_path=ENV_PATH)
 
 INTENT_CLASSIFIER = os.getenv(
     "INTENT_CLASSIFIER",
-    "keyword",
+    "svm",
 ).strip().lower()
 
 SVM_CONFIDENCE_THRESHOLD = float(
-    os.getenv("INTENT_SVM_CONFIDENCE_THRESHOLD", "0.60")
+    os.getenv("INTENT_SVM_CONFIDENCE_THRESHOLD", "0.55")
 )
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
@@ -128,14 +129,108 @@ UNSUPPORTED_KEYWORDS = [
     "rekomendasi terapi",
 ]
 
+CHAT_WORD_ALIASES = {
+    "yg": "yang",
+    "dg": "dengan",
+    "dgn": "dengan",
+    "utk": "untuk",
+    "brp": "berapa",
+    "bln": "bulan",
+    "thn": "tahun",
+    "tdk": "tidak",
+    "gak": "tidak",
+    "ga": "tidak",
+    "nggak": "tidak",
+    "enggak": "tidak",
+    "aja": "saja",
+    "smua": "semua",
+    "prduk": "produk",
+    "prod": "produk",
+    "obt": "obat",
+    "terlariss": "terlaris",
+    "lmbt": "lambat",
+    "udh": "sudah",
+    "udah": "sudah",
+    "blm": "belum",
+    "lg": "lagi",
+    "skrg": "sekarang",
+    "bgt": "banget",
+    "gmn": "gimana",
+    "parasetamol": "paracetamol",
+    "paretamol": "paracetamol",
+    "amoksisilin": "amoxicillin",
+    "restok": "restock",
+    "kadaluarsa": "kedaluwarsa",
+    "expired": "kedaluwarsa",
+    "expire": "kedaluwarsa",
+}
+
+TYPO_VOCABULARY = tuple(sorted({
+    *re.findall(
+        r"[a-z]+",
+        " ".join(
+            [
+                keyword
+                for keywords in INTENT_KEYWORDS.values()
+                for keyword in keywords
+            ]
+            + UNSUPPORTED_KEYWORDS
+            + [
+                "apotek", "produk", "obat", "barang", "tersedia", "dijual",
+                "harga", "jual", "beli", "dibeli", "dipesan", "pesan", "segera",
+                "habis", "kekurangan", "persediaan", "bulanan", "mingguan",
+                "bulan", "minggu", "tren", "omzet", "keuntungan", "laba",
+                "penghasilan", "pendapatan", "laporan", "ringkasan", "bisnis",
+                "kondisi", "performa", "kinerja", "vitamin", "suplemen",
+                "tablet", "kapsul", "sirup", "suspensi", "injeksi", "cairan",
+                "infus", "suppositoria", "tetes", "topikal", "krim", "salep",
+                "gel", "alat", "kesehatan", "lainnya", "kategori", "jenis",
+                "daftar", "katalog", "cari", "carikan", "tampilkan", "lihat",
+                "detail", "informasi", "semua", "kedaluwarsa", "dosis", "minum",
+                "aturan", "pakai", "diagnosis", "terapi", "resep", "penyakit",
+                "gejala", "mengobati", "menyembuhkan", "paracetamol", "sanmol",
+                "amoxicillin", "paramex", "paratusin", "alpara", "salbutamol",
+                "imboost", "promag", "komix", "bodrex", "mixagrip", "gudang",
+                "pengadaan", "pembelian", "pemesanan", "penjualan", "terjual",
+                "laku", "laris", "terlaris", "paling", "banyak", "tertinggi",
+                "terbanyak", "cepat", "lambat", "sedang", "menengah", "bergerak",
+                "pergerakan", "perputaran", "probabilitas", "peluang", "prediksi",
+                "rekomendasi", "analisis", "naik", "turun", "meningkat",
+                "menurun", "dead", "stock",
+            ],
+        ),
+    ),
+    *CHAT_WORD_ALIASES.values(),
+}))
+
+TYPO_VOCABULARY_SET = frozenset(TYPO_VOCABULARY)
+
 
 # ============================================================
 # TEXT NORMALIZATION
 # ============================================================
 
+@lru_cache(maxsize=1024)
+def _correct_token(token: str) -> str:
+    if token in CHAT_WORD_ALIASES:
+        return CHAT_WORD_ALIASES[token]
+
+    if token.isdigit() or len(token) < 4 or token in TYPO_VOCABULARY_SET:
+        return token
+
+    match = get_close_matches(token, TYPO_VOCABULARY, n=1, cutoff=0.84)
+    return match[0] if match else token
+
+
 def normalize_text(text: str) -> str:
-    """Normalisasi teks pertanyaan."""
-    return re.sub(r"\s+", " ", text.lower().strip())
+    """Normalisasi teks dan koreksi salah ketik/singkatan umum."""
+    lowered = text.lower().strip()
+    corrected = re.sub(
+        r"[a-z0-9]+",
+        lambda match: _correct_token(match.group(0)),
+        lowered,
+    )
+    return re.sub(r"\s+", " ", corrected).strip()
 
 
 def unsupported_result() -> dict:

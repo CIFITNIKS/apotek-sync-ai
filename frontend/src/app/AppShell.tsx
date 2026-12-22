@@ -1,4 +1,4 @@
-﻿import { useState } from "react";
+﻿import { useEffect, useState } from "react";
 import type { Session } from "../api";
 import { AppShellLayout } from "../components/layouts/AppShellLayout";
 import { PageHeader } from "../components/molecules/PageHeader";
@@ -12,19 +12,19 @@ import { useRealtimeUpdates } from "../hooks/useRealtimeUpdates";
 const ownerNav: ShellNavItem[] = [
   { key: "dashboard", icon: "dashboard", label: "Dashboard" },
   { key: "sales", icon: "history", label: "Penjualan" },
-  { key: "master", icon: "medication", label: "Master data" },
+  { key: "master", icon: "medication", label: "Master obat" },
   { key: "receipt", icon: "package", label: "Penerimaan" },
-  { key: "stock", icon: "inventory", label: "Stok & Batch" },
-  { key: "audit", icon: "shield", label: "Riwayat" },
+  { key: "stock", icon: "inventory", label: "Stok & batch" },
+  { key: "audit", icon: "shield", label: "Aktivitas" },
 ];
 
 const adminNav: ShellNavItem[] = [
   { key: "dashboard", icon: "dashboard", label: "Dashboard" },
   { key: "sales", icon: "history", label: "Penjualan" },
-  { key: "master", icon: "medication", label: "Master data" },
+  { key: "master", icon: "medication", label: "Master obat" },
   { key: "receipt", icon: "package", label: "Penerimaan" },
-  { key: "stock", icon: "inventory", label: "Stok & Batch" },
-  { key: "audit", icon: "shield", label: "Riwayat" },
+  { key: "stock", icon: "inventory", label: "Stok & batch" },
+  { key: "audit", icon: "shield", label: "Aktivitas" },
 ];
 
 const cashierNav: ShellNavItem[] = [
@@ -47,23 +47,41 @@ export function AppShell({ session, onLogout }: { session: Session; onLogout: ()
   const roleLabel = isCashier ? "Kasir" : role === "pemilik" ? "Pemilik" : "Admin";
   const [activeView, setActiveView] = useState<string>(isCashier ? "pos" : "dashboard");
 
+  useEffect(() => {
+    setActiveView(isCashier ? "pos" : "dashboard");
+  }, [isCashier, session.user.id]);
+
   const header = isCashier
     ? activeView === "struk"
-      ? { eyebrow: "Kasir", title: "Struk penjualan", description: "Struk terakhir pada sesi ini. Cetak saat pelanggan membutuhkannya." }
+      ? {
+          eyebrow: "Kasir",
+          title: "Struk penjualan",
+          description: "Periksa struk transaksi terakhir lalu cetak untuk pelanggan.",
+        }
       : activeView === "history"
-        ? { eyebrow: "Kasir", title: "Riwayat penjualan", description: "Riwayat transaksi yang Anda catat." }
-        : { eyebrow: "Kasir", title: "Transaksi penjualan", description: "Cari obat, validasi keranjang, lalu simpan penjualan. Cepat dan rapi." }
+        ? {
+            eyebrow: "Kasir",
+            title: "Riwayat penjualan",
+            description: "Lihat transaksi yang pernah Anda catat beserta detail itemnya.",
+          }
+        : {
+            eyebrow: "Kasir",
+            title: "Transaksi penjualan",
+            description:
+              "Pilih obat dari kartu, atur keranjang, pilih pembayaran, lalu cetak struk.",
+          }
     : activeView === "dashboard"
       ? role === "pemilik"
         ? {
             eyebrow: "Area pemilik",
             title: "Dashboard pemilik",
-            description: "Pantau omzet, saran obat, dan performa apotek dalam satu halaman.",
+            description: "Fokus pada omzet, laba, dan keputusan stok penting apotek.",
           }
         : {
             eyebrow: "Area admin",
             title: "Dashboard admin",
-            description: "Pantau stok, kedaluwarsa, dan aktivitas operasional hari ini.",
+            description:
+              "Pantau hal penting hari ini: stok menipis, batch kedaluwarsa, dan rekomendasi pengadaan.",
           }
       : {
           eyebrow: "Operasional",
@@ -79,15 +97,34 @@ export function AppShell({ session, onLogout }: { session: Session; onLogout: ()
                     : "Stok & batch",
           description:
             activeView === "sales"
-              ? "Lihat riwayat transaksi yang sudah tercatat."
+              ? "Cari dan periksa transaksi yang sudah tercatat."
               : activeView === "master"
-                ? "Kelola kategori, pemasok, dan daftar obat."
+                ? "Kelola kategori, pemasok, dan daftar obat dengan rapi."
                 : activeView === "receipt"
                   ? "Catat penerimaan barang per faktur dan batch."
                   : activeView === "audit"
-                    ? "Jejak audit tindakan penting (siapa, kapan, apa) untuk transparansi."
+                    ? "Jejak audit tindakan penting: siapa, kapan, dan alasannya."
                     : "Pantau stok tersedia, batch FEFO, dan kedaluwarsa.",
         };
+
+  const realtimeBadge = (
+    <span
+      className={[
+        "inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-[11px] font-semibold",
+        realtimeStatus === "connected"
+          ? "border-light-secondary-container bg-light-secondary-container text-light-on-secondary-container"
+          : "border-light-outline-variant/60 bg-light-surface-container-low text-light-on-surface-variant",
+      ].join(" ")}
+    >
+      <span
+        className={[
+          "size-1.5 rounded-full",
+          realtimeStatus === "connected" ? "bg-success" : "bg-warning",
+        ].join(" ")}
+      />
+      {realtimeStatus === "connected" ? "Pembaruan langsung aktif" : "Menyambungkan pembaruan..."}
+    </span>
+  );
 
   return (
     <AppShellLayout
@@ -97,23 +134,25 @@ export function AppShell({ session, onLogout }: { session: Session; onLogout: ()
       onNavigate={setActiveView}
       user={{ name: session.user.name, roleLabel }}
     >
-      <PageHeader description={header.description} eyebrow={header.eyebrow} title={header.title} />
-      <p className="mb-3 text-xs text-light-on-surface-variant" role="status">
-        {realtimeStatus === "connected"
-          ? "Pembaruan langsung tersambung"
-          : "Menyambungkan pembaruan langsung..."}
-      </p>
+      <PageHeader
+        actions={realtimeBadge}
+        description={header.description}
+        eyebrow={header.eyebrow}
+        title={header.title}
+      />
+
       {isCashier ? (
-        activeView === "history" ? (
-          <CashierHistoryPanel token={session.accessToken} />
-        ) : (
-          <CashierPanel
-            onNewSale={() => setActiveView("pos")}
-            onReceiptReady={() => setActiveView("struk")}
-            token={session.accessToken}
-            view={activeView === "struk" ? "struk" : "pos"}
-          />
-        )
+        <>
+          <div className={activeView === "history" ? "hidden" : undefined}>
+            <CashierPanel
+              onNewSale={() => setActiveView("pos")}
+              onReceiptReady={() => setActiveView("struk")}
+              token={session.accessToken}
+              view={activeView === "struk" ? "struk" : "pos"}
+            />
+          </div>
+          {activeView === "history" ? <CashierHistoryPanel token={session.accessToken} /> : null}
+        </>
       ) : isManagerTab(activeView) ? (
         <ManagerPanel
           activeTab={activeView}
@@ -121,6 +160,7 @@ export function AppShell({ session, onLogout }: { session: Session; onLogout: ()
           token={session.accessToken}
         />
       ) : null}
+
       {!isCashier ? <ChatBubble token={session.accessToken} /> : null}
     </AppShellLayout>
   );

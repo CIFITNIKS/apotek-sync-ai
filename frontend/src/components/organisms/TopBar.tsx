@@ -11,31 +11,31 @@ export type TopBarProps = {
 
 export function TopBar({ items, activeKey, user, onNavigate, onLogout }: TopBarProps) {
   return (
-    <header className="no-print sticky top-0 z-30 border-b border-light-outline-variant/60 bg-light-surface-container-lowest/95 backdrop-blur lg:hidden">
+    <header className="no-print sticky top-0 z-30 border-b border-light-outline-variant/50 bg-light-surface-container-lowest/85 backdrop-blur-xl lg:hidden">
       <div className="flex items-center gap-3 px-4 py-3">
-        <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-light-primary text-light-on-primary">
+        <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-light-primary text-light-on-primary">
           <Icon className="size-5" name="medication" />
         </span>
         <div className="min-w-0 flex-1">
-          <p className="truncate font-display text-title-lg font-bold leading-none text-light-on-surface">
-            ApotekSync AI
+          <p className="truncate font-display text-[16px] font-bold leading-none text-light-on-surface">
+            ApotekSync
           </p>
-          <p className="mt-0.5 truncate text-label-sm text-light-on-surface-variant">
+          <p className="mt-1 truncate text-[11px] text-light-on-surface-variant">
             {user.name} · {user.roleLabel}
           </p>
         </div>
         <button
-          className="flex size-10 items-center justify-center rounded-full text-light-on-surface-variant transition duration-120 ease-out hover:bg-light-surface-container-low hover:text-light-on-surface"
+          className="flex size-9 items-center justify-center rounded-full text-light-on-surface-variant transition hover:bg-light-surface-container-low hover:text-light-on-surface"
           onClick={onLogout}
           title="Keluar"
           type="button"
         >
-          <Icon className="size-5" name="logout" />
+          <Icon className="size-[18px]" name="logout" />
           <span className="sr-only">Keluar</span>
         </button>
       </div>
 
-      <nav className="flex gap-1 overflow-x-auto px-2 pb-2">
+      <nav className="flex gap-1 overflow-x-auto px-3 pb-2">
         {items.map((item) => (
           <div className="shrink-0" key={item.key}>
             <NavItem

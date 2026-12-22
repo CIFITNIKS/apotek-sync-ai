@@ -77,6 +77,18 @@ describe("audit endpoints", () => {
     expect(auditRepository.list).not.toHaveBeenCalled();
   });
 
+  it("rejects impossible calendar dates before querying audit logs", async () => {
+    const { accessToken, app, auditRepository } = await createAuditFixture("pemilik");
+
+    const response = await request(app)
+      .get("/api/v1/audit/logs?from=2026-99-99")
+      .set("Authorization", `Bearer ${accessToken}`);
+
+    expect(response.status).toBe(400);
+    expect(response.body.error.code).toBe("VALIDATION_ERROR");
+    expect(auditRepository.list).not.toHaveBeenCalled();
+  });
+
   it("returns recent activity with the requested limit", async () => {
     const { accessToken, app, auditRepository } = await createAuditFixture("admin");
 

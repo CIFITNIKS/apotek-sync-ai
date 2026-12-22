@@ -1,6 +1,7 @@
 import { Fragment, type FormEvent } from "react";
 import type { Category, Medicine, PriceHistoryEntry, Supplier } from "../../../api";
 import { formatCurrency } from "../../../format";
+import { Icon } from "../../../components/atoms/Icon";
 
 export type MasterViewProps = {
   categories: Category[];
@@ -73,35 +74,85 @@ export function MasterView({
 }: MasterViewProps) {
   return (
     <div className="space-y-6">
-      <div className="grid gap-5 lg:grid-cols-3">
+      <div className="grid gap-5 xl:grid-cols-3">
         <form className="panel space-y-4" onSubmit={onSubmitCategory}>
-          <h3 className="panel-title">Tambah kategori</h3>
+          <div className="flex items-start gap-3">
+            <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-light-secondary-container text-light-primary">
+              <Icon className="size-4" name="tag" />
+            </span>
+            <div>
+              <h3 className="panel-title">Tambah kategori</h3>
+              <p className="mt-0.5 text-xs text-light-on-surface-variant">
+                Kelompokkan obat agar mudah dicari.
+              </p>
+            </div>
+          </div>
           <label className="field-label">
             Nama kategori
-            <input className="field" maxLength={100} name="name" required />
+            <input
+              className="field"
+              maxLength={100}
+              name="name"
+              placeholder="Contoh: Analgesik"
+              required
+            />
           </label>
-          <button className="button-primary" disabled={isSubmitting} type="submit">
+          <button className="button-primary w-full" disabled={isSubmitting} type="submit">
+            <Icon className="size-4" name="plus" />
             Simpan kategori
           </button>
         </form>
 
         <form className="panel space-y-4" onSubmit={onSubmitSupplier}>
-          <h3 className="panel-title">Tambah pemasok</h3>
+          <div className="flex items-start gap-3">
+            <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-light-tertiary-container text-light-on-tertiary-container">
+              <Icon className="size-4" name="store" />
+            </span>
+            <div>
+              <h3 className="panel-title">Tambah pemasok</h3>
+              <p className="mt-0.5 text-xs text-light-on-surface-variant">
+                Digunakan saat mencatat penerimaan barang.
+              </p>
+            </div>
+          </div>
           <label className="field-label">
             Nama pemasok
-            <input className="field" maxLength={160} name="name" required />
+            <input
+              className="field"
+              maxLength={160}
+              name="name"
+              placeholder="Contoh: PT Sumber Sehat"
+              required
+            />
           </label>
 
-          <button className="button-primary" disabled={isSubmitting} type="submit">
+          <button className="button-primary w-full" disabled={isSubmitting} type="submit">
+            <Icon className="size-4" name="plus" />
             Simpan pemasok
           </button>
         </form>
 
         <form className="panel space-y-4" onSubmit={onSubmitMedicine}>
-          <h3 className="panel-title">Tambah obat</h3>
+          <div className="flex items-start gap-3">
+            <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-light-secondary-container text-light-primary">
+              <Icon className="size-4" name="medication" />
+            </span>
+            <div>
+              <h3 className="panel-title">Tambah obat</h3>
+              <p className="mt-0.5 text-xs text-light-on-surface-variant">
+                Obat baru langsung aktif untuk penjualan.
+              </p>
+            </div>
+          </div>
           <label className="field-label">
-            Nama
-            <input className="field" maxLength={200} name="name" required />
+            Nama obat
+            <input
+              className="field"
+              maxLength={200}
+              name="name"
+              placeholder="Contoh: Paracetamol 500 mg"
+              required
+            />
           </label>
           <label className="field-label">
             Kategori
@@ -125,6 +176,7 @@ export function MasterView({
                 className="field"
                 min="0"
                 name="sellingPrice"
+                placeholder="0"
                 required
                 step="0.01"
                 type="number"
@@ -133,22 +185,31 @@ export function MasterView({
           </div>
 
           <button
-            className="button-primary"
+            className="button-primary w-full"
             disabled={isSubmitting || categories.length === 0}
             type="submit"
           >
+            <Icon className="size-4" name="plus" />
             Simpan obat
           </button>
+          {categories.length === 0 ? (
+            <p className="text-xs text-warning">Tambahkan minimal satu kategori terlebih dahulu.</p>
+          ) : null}
         </form>
       </div>
 
-      <div className="grid gap-5 lg:grid-cols-2">
+      <div className="grid gap-5 xl:grid-cols-2">
         <section className="panel">
-          <h3 className="panel-title">Daftar kategori</h3>
-          <ul className="mt-4 space-y-3">
+          <div className="mb-3 flex items-center justify-between gap-3">
+            <h3 className="panel-title">Daftar kategori</h3>
+            <span className="rounded-full bg-light-surface-container-low px-2.5 py-1 text-[11px] font-semibold text-light-on-surface-variant">
+              {categories.length} kategori
+            </span>
+          </div>
+          <ul className="divide-y divide-light-outline-variant/40">
             {categories.map((category) => (
               <li
-                className="flex flex-wrap items-center justify-between gap-3 border-b border-light-outline-variant/60 pb-3"
+                className="flex flex-wrap items-center justify-between gap-3 py-3 first:pt-1"
                 key={category.id}
               >
                 {editingCategoryId === category.id ? (
@@ -167,15 +228,26 @@ export function MasterView({
                       name="name"
                       required
                     />
-                    <button className="button-primary" disabled={isSubmitting} type="submit">
+                    <button
+                      className="button-primary px-3 py-2 text-xs"
+                      disabled={isSubmitting}
+                      type="submit"
+                    >
                       Simpan
+                    </button>
+                    <button
+                      className="button-secondary px-3 py-2 text-xs"
+                      onClick={() => onEditCategory("")}
+                      type="button"
+                    >
+                      Batal
                     </button>
                   </form>
                 ) : (
                   <>
-                    <span className="font-medium">{category.name}</span>
+                    <span className="font-medium text-light-on-surface">{category.name}</span>
                     <button
-                      className="text-sm font-semibold text-light-primary"
+                      className="rounded-full px-3 py-1.5 text-xs font-semibold text-light-primary transition hover:bg-light-secondary-container"
                       onClick={() => onEditCategory(category.id)}
                       type="button"
                     >
@@ -186,7 +258,7 @@ export function MasterView({
               </li>
             ))}
             {categories.length === 0 ? (
-              <li className="text-sm text-light-on-surface-variant">Belum ada kategori.</li>
+              <li className="py-4 text-sm text-light-on-surface-variant">Belum ada kategori.</li>
             ) : null}
           </ul>
           <p className="mt-3 text-xs text-light-on-surface-variant">
@@ -195,10 +267,15 @@ export function MasterView({
         </section>
 
         <section className="panel">
-          <h3 className="panel-title">Daftar pemasok</h3>
-          <ul className="mt-4 space-y-3">
+          <div className="mb-3 flex items-center justify-between gap-3">
+            <h3 className="panel-title">Daftar pemasok</h3>
+            <span className="rounded-full bg-light-surface-container-low px-2.5 py-1 text-[11px] font-semibold text-light-on-surface-variant">
+              {suppliers.length} pemasok
+            </span>
+          </div>
+          <ul className="divide-y divide-light-outline-variant/40">
             {suppliers.map((supplier) => (
-              <li className="border-b border-light-outline-variant/60 pb-3" key={supplier.id}>
+              <li className="py-3 first:pt-1" key={supplier.id}>
                 {editingSupplierId === supplier.id ? (
                   <form
                     className="space-y-3"
@@ -219,11 +296,15 @@ export function MasterView({
                       Aktif untuk penerimaan
                     </label>
                     <div className="flex gap-2">
-                      <button className="button-primary" disabled={isSubmitting} type="submit">
+                      <button
+                        className="button-primary px-3 py-2 text-xs"
+                        disabled={isSubmitting}
+                        type="submit"
+                      >
                         Simpan
                       </button>
                       <button
-                        className="button-secondary"
+                        className="button-secondary px-3 py-2 text-xs"
                         onClick={onCancelEditSupplier}
                         type="button"
                       >
@@ -233,14 +314,21 @@ export function MasterView({
                   </form>
                 ) : (
                   <div className="flex flex-wrap items-center justify-between gap-3">
-                    <span>
-                      <span className="font-medium">{supplier.name}</span>
-                      <span className="ml-2 text-xs text-light-on-surface-variant">
+                    <span className="flex flex-wrap items-center gap-2">
+                      <span className="font-medium text-light-on-surface">{supplier.name}</span>
+                      <span
+                        className={[
+                          "status-badge",
+                          supplier.isActive
+                            ? "bg-success/10 text-success"
+                            : "bg-light-surface-container-high text-light-on-surface-variant",
+                        ].join(" ")}
+                      >
                         {supplier.isActive ? "Aktif" : "Nonaktif"}
                       </span>
                     </span>
                     <button
-                      className="text-sm font-semibold text-light-primary"
+                      className="rounded-full px-3 py-1.5 text-xs font-semibold text-light-primary transition hover:bg-light-secondary-container"
                       onClick={() => onEditSupplier(supplier.id)}
                       type="button"
                     >
@@ -251,38 +339,56 @@ export function MasterView({
               </li>
             ))}
             {suppliers.length === 0 ? (
-              <li className="text-sm text-light-on-surface-variant">Belum ada pemasok.</li>
+              <li className="py-4 text-sm text-light-on-surface-variant">Belum ada pemasok.</li>
             ) : null}
           </ul>
         </section>
       </div>
 
-      <div className="panel">
+      <section className="panel">
         <div className="mb-4 flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <h3 className="panel-title">Daftar obat</h3>
-            <p className="mt-1 text-sm text-light-on-surface-variant">{medicineTotal} hasil</p>
+          <div className="flex items-start gap-3">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-2xl bg-light-secondary-container text-light-primary">
+              <Icon name="medication" />
+            </span>
+            <div>
+              <h3 className="panel-title">Daftar obat</h3>
+              <p className="mt-1 text-sm text-light-on-surface-variant">
+                {medicineTotal} obat · halaman {medicinePage}
+              </p>
+            </div>
           </div>
           <form className="flex w-full gap-2 sm:w-auto" onSubmit={onSearchSubmit}>
             <label className="sr-only" htmlFor="medicine-search">
               Cari obat
             </label>
-            <div className="relative min-w-0 sm:w-72">
+            <div className="relative min-w-0 flex-1 sm:w-72">
+              <Icon
+                className="pointer-events-none absolute left-3.5 top-1/2 size-[18px] -translate-y-1/2 text-light-outline"
+                name="search"
+              />
               <input
-                className="field w-full pr-9"
+                className="field w-full pl-10 pr-9"
                 id="medicine-search"
                 onChange={(event) => onSearchChange(event.target.value)}
-                placeholder="Ketik nama/kategori (langsung muncul)..."
+                placeholder="Cari nama atau kategori..."
                 type="search"
                 value={search}
               />
               {search ? (
-                <button aria-label="Hapus pencarian" className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full px-2 py-1 text-xs text-light-on-surface-variant hover:bg-light-surface-container-high" onClick={() => onSearchChange("")} type="button">
-                  ?
+                <button
+                  aria-label="Hapus pencarian"
+                  className="absolute right-2 top-1/2 flex size-7 -translate-y-1/2 items-center justify-center rounded-full text-light-on-surface-variant hover:bg-light-surface-container-high"
+                  onClick={() => onSearchChange("")}
+                  type="button"
+                >
+                  <Icon className="size-3.5" name="close" />
                 </button>
               ) : null}
             </div>
-            <button className="button-secondary shrink-0" type="submit">Cari</button>
+            <button className="button-secondary shrink-0" type="submit">
+              Cari
+            </button>
           </form>
         </div>
         <div className="overflow-x-auto">
@@ -304,26 +410,39 @@ export function MasterView({
                     <td className="font-semibold">{medicine.name}</td>
                     <td>{medicine.categoryName}</td>
                     <td>{medicine.unit}</td>
-                    <td>{formatCurrency(medicine.sellingPrice)}</td>
-                    <td>{medicine.isActive ? "Aktif" : "Nonaktif"}</td>
+                    <td className="whitespace-nowrap font-semibold text-light-primary">
+                      {formatCurrency(medicine.sellingPrice)}
+                    </td>
                     <td>
-                      <div className="flex gap-2 whitespace-nowrap">
+                      <span
+                        className={[
+                          "status-badge",
+                          medicine.isActive
+                            ? "bg-success/10 text-success"
+                            : "bg-light-surface-container-high text-light-on-surface-variant",
+                        ].join(" ")}
+                      >
+                        {medicine.isActive ? "Aktif" : "Nonaktif"}
+                      </span>
+                    </td>
+                    <td>
+                      <div className="flex flex-wrap gap-1.5 whitespace-nowrap">
                         <button
-                          className="text-sm font-semibold text-light-primary hover:opacity-80"
+                          className="rounded-full px-3 py-1.5 text-xs font-semibold text-light-primary transition hover:bg-light-secondary-container"
                           onClick={() => onToggleEditMedicine(medicine.id)}
                           type="button"
                         >
                           Ubah data
                         </button>
                         <button
-                          className="text-sm font-semibold text-light-primary hover:opacity-80"
+                          className="rounded-full px-3 py-1.5 text-xs font-semibold text-light-primary transition hover:bg-light-secondary-container"
                           onClick={() => onToggleEditPrice(medicine.id)}
                           type="button"
                         >
                           Ubah harga
                         </button>
                         <button
-                          className="text-sm font-semibold text-light-on-surface-variant hover:text-light-on-surface"
+                          className="rounded-full px-3 py-1.5 text-xs font-semibold text-light-on-surface-variant transition hover:bg-light-surface-container-high hover:text-light-on-surface"
                           onClick={() => onTogglePriceHistory(medicine.id)}
                           type="button"
                         >
@@ -336,7 +455,7 @@ export function MasterView({
                     <tr>
                       <td className="bg-light-surface-container-low" colSpan={6}>
                         <form
-                          className="grid gap-3 sm:grid-cols-2"
+                          className="grid gap-3 py-1 sm:grid-cols-2"
                           onSubmit={(event) => onSubmitMedicineUpdate(event, medicine)}
                         >
                           <label className="field-label">
@@ -404,6 +523,7 @@ export function MasterView({
                               disabled={isSubmitting}
                               type="submit"
                             >
+                              <Icon className="size-4" name="check" />
                               Simpan perubahan
                             </button>
                             <button
@@ -422,7 +542,7 @@ export function MasterView({
                     <tr>
                       <td className="bg-light-surface-container-low" colSpan={6}>
                         <form
-                          className="grid gap-3 sm:grid-cols-[12rem_minmax(0,1fr)_auto]"
+                          className="grid gap-3 py-1 sm:grid-cols-[12rem_minmax(0,1fr)_auto]"
                           onSubmit={(event) => onSubmitPriceUpdate(event, medicine.id)}
                         >
                           <label className="field-label">
@@ -446,9 +566,19 @@ export function MasterView({
                             disabled={isSubmitting}
                             type="submit"
                           >
+                            <Icon className="size-4" name="check" />
                             Simpan harga
                           </button>
                         </form>
+                        <div className="pb-2">
+                          <button
+                            className="button-secondary px-3 py-2 text-xs"
+                            onClick={() => onToggleEditPrice(medicine.id)}
+                            type="button"
+                          >
+                            Batal
+                          </button>
+                        </div>
                       </td>
                     </tr>
                   ) : null}
@@ -456,7 +586,7 @@ export function MasterView({
               ))}
               {medicines.length === 0 ? (
                 <tr>
-                  <td className="py-6 text-center text-light-on-surface-variant" colSpan={6}>
+                  <td className="py-10 text-center text-light-on-surface-variant" colSpan={6}>
                     Belum ada data obat.
                   </td>
                 </tr>
@@ -464,13 +594,13 @@ export function MasterView({
             </tbody>
           </table>
         </div>
-        <div className="mt-4 flex items-center justify-between gap-3 text-sm text-light-on-surface-variant">
+        <div className="mt-4 flex items-center justify-between gap-3 text-xs text-light-on-surface-variant">
           <span>
             Halaman {medicinePage} · {medicineTotal} obat
           </span>
           <div className="flex gap-2">
             <button
-              className="button-secondary"
+              className="button-secondary px-3 py-1.5 text-xs"
               disabled={medicinePage <= 1 || isLoading}
               onClick={() => onLoadPage(medicinePage - 1)}
               type="button"
@@ -478,7 +608,7 @@ export function MasterView({
               Sebelumnya
             </button>
             <button
-              className="button-secondary"
+              className="button-secondary px-3 py-1.5 text-xs"
               disabled={medicinePage * medicineLimit >= medicineTotal || isLoading}
               onClick={() => onLoadPage(medicinePage + 1)}
               type="button"
@@ -488,32 +618,59 @@ export function MasterView({
           </div>
         </div>
         {priceHistoryMedicineId ? (
-          <div className="mt-5 border-t border-light-outline-variant/60 pt-5">
-            <h4 className="font-semibold">
-              Riwayat harga — {medicines.find((item) => item.id === priceHistoryMedicineId)?.name}
-            </h4>
+          <div className="mt-5 rounded-2xl border border-light-outline-variant/50 bg-light-surface-container-low p-4">
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-light-primary">
+                  Riwayat harga
+                </p>
+                <h4 className="mt-1 text-title-md text-light-on-surface">
+                  {medicines.find((item) => item.id === priceHistoryMedicineId)?.name}
+                </h4>
+              </div>
+              <button
+                aria-label="Tutup riwayat harga"
+                className="button-secondary px-3 py-1.5 text-xs"
+                onClick={() => onTogglePriceHistory(priceHistoryMedicineId)}
+                type="button"
+              >
+                Tutup
+              </button>
+            </div>
             {priceHistory.length > 0 ? (
-              <ul className="mt-3 space-y-2 text-sm text-light-on-surface-variant">
+              <ul className="mt-3 space-y-2 text-sm">
                 {priceHistory.map((entry) => (
-                  <li className="flex flex-wrap justify-between gap-2" key={entry.id}>
-                    <span>
+                  <li
+                    className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-light-surface-container-lowest px-3 py-2.5"
+                    key={entry.id}
+                  >
+                    <span className="text-light-on-surface">
                       {entry.oldPrice === null ? "Harga awal" : formatCurrency(entry.oldPrice)} →{" "}
-                      {formatCurrency(entry.newPrice)} · {entry.reason ?? "Tanpa alasan"}
+                      <span className="font-semibold text-light-primary">
+                        {formatCurrency(entry.newPrice)}
+                      </span>
+                      <span className="text-light-on-surface-variant">
+                        {" "}
+                        · {entry.reason ?? "Tanpa alasan"}
+                      </span>
                     </span>
-                    <time dateTime={entry.createdAt}>
+                    <time
+                      className="text-xs text-light-on-surface-variant"
+                      dateTime={entry.createdAt}
+                    >
                       {new Date(entry.createdAt).toLocaleString("id-ID")}
                     </time>
                   </li>
                 ))}
               </ul>
             ) : (
-              <p className="mt-2 text-sm text-light-on-surface-variant">
+              <p className="mt-3 rounded-xl bg-light-surface-container-lowest p-3 text-sm text-light-on-surface-variant">
                 Belum ada perubahan harga.
               </p>
             )}
           </div>
         ) : null}
-      </div>
+      </section>
     </div>
   );
 }

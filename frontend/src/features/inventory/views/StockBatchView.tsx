@@ -1,5 +1,6 @@
 import { useState } from "react";
 import type { ExpiringBatch, MedicineStock, StockListResult } from "../../../api";
+import { Icon } from "../../../components/atoms/Icon";
 
 export type StockBatchViewProps = {
   stockResult: StockListResult | null;
@@ -49,54 +50,85 @@ export function StockBatchView({
     setReasonDraft("");
   }
 
+  const expiredCount = expiringBatches.filter((batch) => batch.isExpired).length;
+  const stockTotalUnits =
+    stockResult?.items.reduce((sum, medicine) => sum + medicine.stockTotal, 0) ?? 0;
+
   return (
-    <div className="space-y-6">
-      <div className="panel">
+    <div className="space-y-5">
+      <section className="panel">
         <div className="flex flex-wrap items-start justify-between gap-4">
-          <div>
-            <h3 className="panel-title">Stok obat dan batch</h3>
-            <p className="mt-1 text-sm text-light-on-surface-variant">
-              Stok terbaru dari backend, termasuk perubahan setelah transaksi kasir.
-            </p>
+          <div className="flex items-start gap-3">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-2xl bg-light-secondary-container text-light-primary">
+              <Icon name="inventory" />
+            </span>
+            <div>
+              <h3 className="panel-title">Stok obat dan batch</h3>
+              <p className="mt-1 text-sm text-light-on-surface-variant">
+                Stok terbaru dari backend, termasuk perubahan setelah transaksi kasir.
+              </p>
+            </div>
           </div>
-          <button className="button-secondary" onClick={onStockRefresh} type="button">
+          <button
+            className="button-secondary"
+            disabled={isLoading}
+            onClick={onStockRefresh}
+            type="button"
+          >
+            <Icon className="size-4" name="refresh" />
             Perbarui stok
           </button>
         </div>
-        <form
-          className="mt-5 flex flex-wrap items-end gap-3"
-          onSubmit={(event) => {
-            event.preventDefault();
-            onStockSearchSubmit();
-          }}
-        >
-          <label className="field-label min-w-56 flex-1">
-            Cari obat
-            <div className="relative">
+
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
+          <form
+            className="flex min-w-0 flex-1 flex-wrap items-center gap-2"
+            onSubmit={(event) => {
+              event.preventDefault();
+              onStockSearchSubmit();
+            }}
+          >
+            <label className="relative min-w-56 flex-1 sm:max-w-md">
+              <span className="sr-only">Cari stok obat</span>
+              <Icon
+                className="pointer-events-none absolute left-3.5 top-1/2 size-[18px] -translate-y-1/2 text-light-outline"
+                name="search"
+              />
               <input
-                className="field w-full pr-9"
+                className="field w-full pl-10 pr-9"
                 onChange={(event) => onStockSearchChange(event.target.value)}
-                placeholder="Ketik nama obat (langsung muncul, tahan typo)..."
+                placeholder="Cari nama obat..."
                 type="search"
                 value={stockSearch}
               />
               {stockSearch ? (
-                <button aria-label="Hapus pencarian" className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full px-2 py-1 text-xs text-light-on-surface-variant hover:bg-light-surface-container-high" onClick={() => onStockSearchChange("")} type="button">
-                  ×
+                <button
+                  aria-label="Hapus pencarian stok"
+                  className="absolute right-2 top-1/2 flex size-7 -translate-y-1/2 items-center justify-center rounded-full text-light-on-surface-variant hover:bg-light-surface-container-high"
+                  onClick={() => onStockSearchChange("")}
+                  type="button"
+                >
+                  <Icon className="size-3.5" name="close" />
                 </button>
               ) : null}
-            </div>
-          </label>
-          <button className="button-primary" type="submit">Cari</button>
-        </form>
-        <div className="mt-5 overflow-x-auto">
+            </label>
+            <button className="button-secondary" type="submit">
+              Cari
+            </button>
+          </form>
+          <span className="rounded-full bg-light-surface-container-low px-3 py-1.5 text-xs font-medium text-light-on-surface-variant">
+            {stockResult?.total ?? 0} obat · {stockTotalUnits} unit tersedia
+          </span>
+        </div>
+
+        <div className="mt-4 overflow-x-auto">
           <table className="data-table">
             <thead>
               <tr>
                 <th>Obat</th>
                 <th>Kategori</th>
                 <th>Stok total</th>
-                <th>Batch / sisa / expiry</th>
+                <th>Batch / sisa / kedaluwarsa</th>
               </tr>
             </thead>
             <tbody>
@@ -104,20 +136,31 @@ export function StockBatchView({
                 <tr key={medicine.medicineId}>
                   <td className="font-semibold">{medicine.medicineName}</td>
                   <td>{medicine.categoryName}</td>
-                  <td>
+                  <td className="whitespace-nowrap font-semibold text-light-primary">
                     {medicine.stockTotal} {medicine.unit}
                   </td>
                   <td>
                     {medicine.batches.length > 0 ? (
-                      <ul className="space-y-1">
+                      <div className="flex flex-wrap gap-1.5">
                         {medicine.batches.map((batch) => (
-                          <li key={batch.id}>
-                            {batch.batchNumber}: {batch.qtyOnHand} {medicine.unit} ·{" "}
-                            {batch.expiresOn}
-                            {batch.isExpired ? " · EXPIRED" : ""}
-                          </li>
+                          <span
+                            className={[
+                              "inline-flex items-center gap-1.5 rounded-lg border px-2 py-1 text-[11px] font-medium",
+                              batch.isExpired
+                                ? "border-light-error/30 bg-light-error-container text-light-on-error-container"
+                                : "border-light-outline-variant/50 bg-light-surface-container-low text-light-on-surface-variant",
+                            ].join(" ")}
+                            key={batch.id}
+                          >
+                            <span className="font-semibold">{batch.batchNumber}</span>
+                            <span>
+                              {batch.qtyOnHand} {medicine.unit}
+                            </span>
+                            <span>· {batch.expiresOn}</span>
+                            {batch.isExpired ? <span className="font-bold">EXPIRED</span> : null}
+                          </span>
                         ))}
-                      </ul>
+                      </div>
                     ) : (
                       <span className="text-light-on-surface-variant">Belum ada stok batch</span>
                     )}
@@ -126,7 +169,7 @@ export function StockBatchView({
               ))}
               {stockResult?.items.length === 0 ? (
                 <tr>
-                  <td className="py-6 text-center text-light-on-surface-variant" colSpan={4}>
+                  <td className="py-10 text-center text-light-on-surface-variant" colSpan={4}>
                     Obat tidak ditemukan.
                   </td>
                 </tr>
@@ -134,14 +177,15 @@ export function StockBatchView({
             </tbody>
           </table>
         </div>
+
         {stockResult ? (
-          <div className="mt-4 flex items-center justify-between gap-3 text-sm text-light-on-surface-variant">
+          <div className="mt-4 flex items-center justify-between gap-3 text-xs text-light-on-surface-variant">
             <span>
               Halaman {stockResult.page} · {stockResult.total} obat
             </span>
             <div className="flex gap-2">
               <button
-                className="button-secondary"
+                className="button-secondary px-3 py-1.5 text-xs"
                 disabled={stockResult.page <= 1 || isLoading}
                 onClick={() => onLoadStockPage(stockPage - 1)}
                 type="button"
@@ -149,7 +193,7 @@ export function StockBatchView({
                 Sebelumnya
               </button>
               <button
-                className="button-secondary"
+                className="button-secondary px-3 py-1.5 text-xs"
                 disabled={stockResult.page * stockResult.limit >= stockResult.total || isLoading}
                 onClick={() => onLoadStockPage(stockPage + 1)}
                 type="button"
@@ -159,40 +203,52 @@ export function StockBatchView({
             </div>
           </div>
         ) : null}
-      </div>
+      </section>
 
-      <div className="panel">
-        <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <h3 className="panel-title">Batch mendekati atau melewati expiry</h3>
-            <p className="mt-1 text-sm text-light-on-surface-variant">
-              Daftar mencakup batch expired dan batch dengan stok yang masih tersedia. Tanggal bisa diperbarui dengan alasan wajib.
-            </p>
+      <section className="panel">
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div className="flex items-start gap-3">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-2xl bg-light-tertiary-container text-light-on-tertiary-container">
+              <Icon name="alert" />
+            </span>
+            <div>
+              <h3 className="panel-title">Batch mendekati atau melewati kedaluwarsa</h3>
+              <p className="mt-1 max-w-2xl text-sm text-light-on-surface-variant">
+                Mencakup batch kedaluwarsa dan batch berstok yang perlu dipantau. Tanggal dapat
+                diperbarui dengan alasan wajib.
+              </p>
+            </div>
           </div>
-          <form
-            className="flex items-end gap-2"
-            onSubmit={(event) => {
-              event.preventDefault();
-              onExpiryRefresh();
-            }}
-          >
-            <label className="field-label">
-              Dalam (hari)
-              <input
-                className="field w-24"
-                max="365"
-                min="0"
-                onChange={(event) => onWithinDaysChange(Number(event.target.value))}
-                type="number"
-                value={withinDays}
-              />
-            </label>
-            <button className="button-secondary" type="submit">
-              Perbarui
-            </button>
-          </form>
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="rounded-full bg-light-surface-container-low px-3 py-1.5 text-xs text-light-on-surface-variant">
+              {expiringBatches.length} batch · {expiredCount} kedaluwarsa
+            </span>
+            <form
+              className="flex items-end gap-2"
+              onSubmit={(event) => {
+                event.preventDefault();
+                onExpiryRefresh();
+              }}
+            >
+              <label className="field-label">
+                Dalam (hari)
+                <input
+                  className="field w-24"
+                  max="365"
+                  min="0"
+                  onChange={(event) => onWithinDaysChange(Number(event.target.value))}
+                  type="number"
+                  value={withinDays}
+                />
+              </label>
+              <button className="button-secondary" type="submit">
+                Perbarui
+              </button>
+            </form>
+          </div>
         </div>
-        <div className="overflow-x-auto">
+
+        <div className="mt-4 overflow-x-auto">
           <table className="data-table">
             <thead>
               <tr>
@@ -210,20 +266,24 @@ export function StockBatchView({
                 return (
                   <tr key={batch.id}>
                     <td className="font-semibold">{batch.medicineName}</td>
-                    <td>{batch.batchNumber}</td>
+                    <td className="font-mono text-xs">{batch.batchNumber}</td>
                     <td>{batch.qtyOnHand}</td>
-                    <td>{batch.expiresOn}</td>
+                    <td className="whitespace-nowrap">{batch.expiresOn}</td>
                     <td>
                       <span
-                        className={batch.isExpired ? "status-badge status-danger" : "status-badge"}
+                        className={
+                          batch.isExpired
+                            ? "status-badge bg-light-error-container text-light-on-error-container"
+                            : "status-badge bg-light-tertiary-container text-light-on-tertiary-container"
+                        }
                       >
-                        {batch.isExpired ? "Expired" : "Perlu dipantau"}
+                        {batch.isExpired ? "Kedaluwarsa" : "Perlu dipantau"}
                       </span>
                     </td>
                     <td>
                       {isEditing ? (
                         <form
-                          className="flex flex-wrap items-end gap-2"
+                          className="flex flex-wrap items-end gap-2 py-1"
                           onSubmit={(event) => {
                             event.preventDefault();
                             void submitEdit(batch.id);
@@ -264,10 +324,11 @@ export function StockBatchView({
                         </form>
                       ) : (
                         <button
-                          className="button-secondary"
+                          className="button-secondary px-3 py-1.5 text-xs"
                           onClick={() => startEdit(batch)}
                           type="button"
                         >
+                          <Icon className="size-3.5" name="calendar" />
                           Ubah expiry
                         </button>
                       )}
@@ -277,7 +338,7 @@ export function StockBatchView({
               })}
               {expiringBatches.length === 0 ? (
                 <tr>
-                  <td className="py-6 text-center text-light-on-surface-variant" colSpan={6}>
+                  <td className="py-10 text-center text-light-on-surface-variant" colSpan={6}>
                     Tidak ada batch pada rentang yang dipilih.
                   </td>
                 </tr>
@@ -285,7 +346,7 @@ export function StockBatchView({
             </tbody>
           </table>
         </div>
-      </div>
+      </section>
     </div>
   );
 }
