@@ -1,12 +1,15 @@
 ﻿import { useEffect, useState } from "react";
-import type { Session } from "../api";
+import type { SaleReceipt, Session } from "../api";
 import { AppShellLayout } from "../components/layouts/AppShellLayout";
 import { PageHeader } from "../components/molecules/PageHeader";
 import type { ShellNavItem } from "../components/molecules/NavItem";
 import ManagerPanel, { type ManagerTab } from "../features/inventory/ManagerPanel";
 import CashierPanel from "../features/sales/CashierPanel";
 import CashierHistoryPanel from "../features/sales/CashierHistoryPanel";
+import { readStoredReceipt, storeReceipt } from "../features/sales/receiptStorage";
+import { Icon } from "../components/atoms/Icon";
 import { ChatBubble } from "../components/organisms/ChatBubble";
+import { QuickGuide } from "../components/organisms/QuickGuide";
 import { useRealtimeUpdates } from "../hooks/useRealtimeUpdates";
 
 const ownerNav: ShellNavItem[] = [
@@ -46,10 +49,29 @@ export function AppShell({ session, onLogout }: { session: Session; onLogout: ()
   const items = isCashier ? cashierNav : role === "pemilik" ? ownerNav : adminNav;
   const roleLabel = isCashier ? "Kasir" : role === "pemilik" ? "Pemilik" : "Admin";
   const [activeView, setActiveView] = useState<string>(isCashier ? "pos" : "dashboard");
+  const [guideOpen, setGuideOpen] = useState(false);
+  const [cashierReceipt, setCashierReceipt] = useState<SaleReceipt | null>(() =>
+    isCashier ? readStoredReceipt(session.user.id) : null,
+  );
 
   useEffect(() => {
     setActiveView(isCashier ? "pos" : "dashboard");
+    setCashierReceipt(isCashier ? readStoredReceipt(session.user.id) : null);
   }, [isCashier, session.user.id]);
+
+  function updateCashierReceipt(receipt: SaleReceipt | null) {
+    setCashierReceipt(receipt);
+    if (isCashier) {
+      storeReceipt(session.user.id, receipt);
+    }
+  }
+
+  function handleLogout() {
+    if (isCashier) {
+      storeReceipt(session.user.id, null);
+    }
+    onLogout();
+  }
 
   const header = isCashier
     ? activeView === "struk"
@@ -126,42 +148,77 @@ export function AppShell({ session, onLogout }: { session: Session; onLogout: ()
     </span>
   );
 
+  const headerActions = (
+    <div className="flex flex-wrap items-center gap-2">
+      <button
+        className="button-secondary px-3 py-1.5 text-xs"
+        onClick={() => setGuideOpen(true)}
+        title="Buka panduan cepat penggunaan aplikasi"
+        type="button"
+      >
+        <Icon className="size-4" name="info" />
+        Panduan
+      </button>
+      {realtimeBadge}
+    </div>
+  );
+
   return (
-    <AppShellLayout
-      activeKey={activeView}
-      items={items}
-      onLogout={onLogout}
-      onNavigate={setActiveView}
-      user={{ name: session.user.name, roleLabel }}
-    >
-      <PageHeader
-        actions={realtimeBadge}
-        description={header.description}
-        eyebrow={header.eyebrow}
-        title={header.title}
-      />
-
-      {isCashier ? (
-        <>
-          <div className={activeView === "history" ? "hidden" : undefined}>
-            <CashierPanel
-              onNewSale={() => setActiveView("pos")}
-              onReceiptReady={() => setActiveView("struk")}
-              token={session.accessToken}
-              view={activeView === "struk" ? "struk" : "pos"}
-            />
-          </div>
-          {activeView === "history" ? <CashierHistoryPanel token={session.accessToken} /> : null}
-        </>
-      ) : isManagerTab(activeView) ? (
-        <ManagerPanel
-          activeTab={activeView}
-          role={role === "pemilik" ? "pemilik" : "admin"}
-          token={session.accessToken}
+    <>
+      <AppShellLayout
+        activeKey={activeView}
+        items={items}
+        onLogout={handleLogout}
+        onNavigate={setActiveView}
+        onOpenGuide={() => setGuideOpen(true)}
+        user={{ name: session.user.name, roleLabel }}
+      >
+        <PageHeader
+          actions={headerActions}
+          description={header.description}
+          eyebrow={header.eyebrow}
+          title={header.title}
         />
-      ) : null}
 
-      {!isCashier ? <ChatBubble token={session.accessToken} /> : null}
-    </AppShellLayout>
+        {isCashier ? (
+          <>
+            <div className={activeView === "history" ? "hidden" : undefined}>
+              <CashierPanel
+                onNewSale={() => setActiveView("pos")}
+                onReceiptChange={updateCashierReceipt}
+                onReceiptReady={() => setActiveView("struk")}
+                receipt={cashierReceipt}
+                token={session.accessToken}
+                view={activeView === "struk" ? "struk" : "pos"}
+              />
+            </div>
+            {activeView === "history" ? (
+              <CashierHistoryPanel
+                onShowReceipt={(receipt) => {
+                  updateCashierReceipt(receipt);
+                  setActiveView("struk");
+                }}
+                token={session.accessToken}
+              />
+            ) : null}
+          </>
+        ) : isManagerTab(activeView) ? (
+          <ManagerPanel
+            activeTab={activeView}
+            role={role === "pemilik" ? "pemilik" : "admin"}
+            token={session.accessToken}
+          />
+        ) : null}
+
+        {!isCashier ? <ChatBubble token={session.accessToken} /> : null}
+      </AppShellLayout>
+      <QuickGuide
+        activeView={activeView}
+        onClose={() => setGuideOpen(false)}
+        onNavigate={setActiveView}
+        open={guideOpen}
+        role={role}
+      />
+    </>
   );
 }

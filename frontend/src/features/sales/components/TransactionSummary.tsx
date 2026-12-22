@@ -24,13 +24,14 @@ export function TransactionSummary({
   const totalUnits = preview.items.reduce((sum, item) => sum + item.qty, 0);
 
   return (
-    <section className="panel border-light-primary/20">
+    <section className="panel hero-surface border-light-primary/25">
       <div className="flex items-start gap-3">
-        <span className="flex size-10 shrink-0 items-center justify-center rounded-2xl bg-light-secondary-container text-light-primary">
+        <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-light-primary text-light-on-primary shadow-[0_10px_22px_rgba(13,90,80,0.24)]">
           <Icon name="receipt" />
         </span>
         <div>
-          <h3 className="panel-title">Periksa total transaksi</h3>
+          <p className="eyebrow">Langkah 3 dari 3</p>
+          <h3 className="panel-title mt-2">Periksa total transaksi</h3>
           <p className="mt-1 text-sm text-light-on-surface-variant">
             {preview.items.length} jenis obat · {totalUnits} unit
           </p>
@@ -55,12 +56,15 @@ export function TransactionSummary({
         ))}
       </ul>
 
-      <div className="mt-4 flex items-center justify-between rounded-xl bg-light-surface-container-low px-3.5 py-3">
+      <div className="mt-4 flex items-center justify-between rounded-xl border border-light-primary/10 bg-light-secondary-container/55 px-3.5 py-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.35)]">
         <span className="flex items-center gap-2 text-xs font-medium text-light-on-surface-variant">
           <Icon className="size-4 text-light-primary" name={paymentOption.icon} />
           Metode pembayaran
         </span>
-        <span className="text-sm font-semibold text-light-on-surface">{paymentOption.label}</span>
+        <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-light-on-surface">
+          <Icon className="size-3.5 text-light-primary" name="check" />
+          {paymentOption.label}
+        </span>
       </div>
 
       <div className="mt-4 flex items-center justify-between border-t border-light-outline-variant/60 pt-4">

@@ -1,5 +1,11 @@
 import { useState } from "react";
-import { api, type PaymentMethod, type SaleDetail, type SalesListResult } from "../../../api";
+import {
+  api,
+  type PaymentMethod,
+  type SaleDetail,
+  type SaleReceipt,
+  type SalesListResult,
+} from "../../../api";
 import { errorMessage, formatCurrency, formatDateTime } from "../../../format";
 import { Icon } from "../../../components/atoms/Icon";
 
@@ -9,6 +15,7 @@ export type SalesHistoryViewProps = {
   salesPage: number;
   isLoading: boolean;
   onLoadPage: (page: number) => void;
+  onShowReceipt?: (receipt: SaleReceipt) => void;
 };
 
 const PAYMENT_LABELS: Record<PaymentMethod, string> = {
@@ -24,10 +31,31 @@ export function SalesHistoryView({
   salesPage,
   isLoading,
   onLoadPage,
+  onShowReceipt,
 }: SalesHistoryViewProps) {
   const [detail, setDetail] = useState<SaleDetail | null>(null);
   const [err, setErr] = useState("");
   const [openingId, setOpeningId] = useState<string | null>(null);
+
+  function toReceipt(sale: SaleDetail): SaleReceipt {
+    return {
+      id: sale.id,
+      invoiceNo: sale.invoiceNo,
+      createdAt: sale.createdAt,
+      status: "selesai",
+      total: sale.total,
+      isSynthetic: sale.isSynthetic,
+      paymentMethod: sale.paymentMethod ?? "tunai",
+      items: sale.items.map((item) => ({
+        medicineId: item.medicineId,
+        medicineName: item.medicineName,
+        unit: item.unit,
+        qty: item.qty,
+        unitPrice: item.unitPrice,
+        subtotal: item.subtotal,
+      })),
+    };
+  }
 
   async function open(id: string) {
     setErr("");
@@ -86,6 +114,16 @@ export function SalesHistoryView({
               </tr>
             </thead>
             <tbody>
+              {isLoading && !salesResult ? (
+                <tr>
+                  <td className="py-10 text-center text-light-on-surface-variant" colSpan={6}>
+                    <span className="inline-flex items-center gap-2">
+                      <Icon className="size-4 animate-spin" name="loader" />
+                      Memuat riwayat transaksi...
+                    </span>
+                  </td>
+                </tr>
+              ) : null}
               {salesResult?.items.map((sale) => (
                 <tr
                   className="cursor-pointer transition-colors hover:bg-light-surface-container-low"
@@ -119,7 +157,7 @@ export function SalesHistoryView({
                   </td>
                 </tr>
               ))}
-              {salesResult?.items.length === 0 ? (
+              {salesResult && !isLoading && salesResult.items.length === 0 ? (
                 <tr>
                   <td className="py-10 text-center text-light-on-surface-variant" colSpan={6}>
                     Belum ada transaksi.
@@ -173,14 +211,26 @@ export function SalesHistoryView({
                 {formatCurrency(detail.total)}
               </p>
             </div>
-            <button
-              aria-label="Tutup detail transaksi"
-              className="button-secondary px-3 py-2"
-              onClick={() => setDetail(null)}
-              type="button"
-            >
-              <Icon className="size-4" name="close" />
-            </button>
+            <div className="flex flex-wrap items-center gap-2">
+              {onShowReceipt && detail.status === "selesai" ? (
+                <button
+                  className="button-primary px-3.5 py-2 text-xs"
+                  onClick={() => onShowReceipt(toReceipt(detail))}
+                  type="button"
+                >
+                  <Icon className="size-4" name="receipt" />
+                  Tampilkan struk
+                </button>
+              ) : null}
+              <button
+                aria-label="Tutup detail transaksi"
+                className="button-secondary px-3 py-2"
+                onClick={() => setDetail(null)}
+                type="button"
+              >
+                <Icon className="size-4" name="close" />
+              </button>
+            </div>
           </div>
           <div className="mt-4 overflow-x-auto">
             <table className="data-table">

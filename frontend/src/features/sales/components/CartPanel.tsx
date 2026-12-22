@@ -77,7 +77,8 @@ export function CartPanel({
               <Icon name="medication" />
             </span>
             <div>
-              <h3 className="panel-title">Pilih obat</h3>
+              <p className="eyebrow">Langkah 1</p>
+              <h3 className="panel-title mt-2">Pilih obat</h3>
               <p className="mt-1 text-sm text-light-on-surface-variant">
                 Klik kartu obat untuk menambahkan 1 unit ke keranjang.
               </p>
@@ -161,8 +162,8 @@ export function CartPanel({
                   className={[
                     "group relative flex flex-col rounded-2xl border p-4 text-left transition duration-150",
                     inCart > 0
-                      ? "border-light-primary/35 bg-light-secondary-container/60 shadow-[0_8px_20px_rgba(13,90,80,0.08)]"
-                      : "border-light-outline-variant/60 bg-light-surface-container-lowest hover:-translate-y-0.5 hover:border-light-primary/30 hover:shadow-[0_12px_26px_rgba(13,90,80,0.08)]",
+                      ? "border-light-primary/40 bg-light-secondary-container/70 ring-1 ring-light-primary/10 shadow-[0_12px_28px_rgba(13,90,80,0.12)]"
+                      : "border-light-outline-variant/60 bg-light-surface-container-lowest hover:-translate-y-0.5 hover:border-light-primary/35 hover:bg-light-surface-container-low/60 hover:shadow-[0_16px_32px_rgba(13,90,80,0.11)]",
                     isPendingSearch ? "opacity-60" : "",
                   ].join(" ")}
                   disabled={isPendingSearch}
@@ -227,7 +228,8 @@ export function CartPanel({
       <form className="panel" onSubmit={onValidate}>
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <h3 className="panel-title">Keranjang</h3>
+            <p className="eyebrow">Langkah 2</p>
+            <h3 className="panel-title mt-2">Keranjang</h3>
             <p className="mt-1 text-sm text-light-on-surface-variant">
               {cart.length} jenis obat · total dihitung ulang oleh backend saat validasi.
             </p>
@@ -305,28 +307,43 @@ export function CartPanel({
         )}
 
         <div className="mt-5">
-          <p className="text-label-lg text-light-on-surface">Metode pembayaran</p>
-          <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <p className="text-label-lg text-light-on-surface">Metode pembayaran</p>
+            <p className="text-[11px] text-light-on-surface-variant">
+              Pilih satu metode sebelum validasi
+            </p>
+          </div>
+          <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4" role="group" aria-label="Metode pembayaran">
             {PAYMENT_METHOD_OPTIONS.map((option) => {
               const active = paymentMethod === option.value;
               return (
                 <button
                   aria-pressed={active}
                   className={[
-                    "flex items-center gap-2 rounded-xl border px-3 py-2.5 text-left transition",
+                    "relative flex items-center gap-2 rounded-xl border px-3 py-2.5 text-left transition duration-150",
                     active
-                      ? "border-light-primary bg-light-secondary-container text-light-primary shadow-sm"
-                      : "border-light-outline-variant/70 bg-light-surface-container-lowest text-light-on-surface-variant hover:border-light-primary/40 hover:text-light-primary",
+                      ? "border-light-primary bg-light-secondary-container text-light-primary shadow-[0_8px_20px_rgba(13,80,70,0.14)] ring-1 ring-light-primary/15"
+                      : "border-light-outline-variant/70 bg-light-surface-container-lowest text-light-on-surface-variant hover:-translate-y-px hover:border-light-primary/40 hover:text-light-primary hover:shadow-[0_8px_18px_rgba(13,80,70,0.08)]",
                   ].join(" ")}
                   key={option.value}
                   onClick={() => onPaymentMethodChange(option.value)}
                   type="button"
                 >
-                  <Icon className="size-4 shrink-0" name={option.icon} />
-                  <span>
+                  <span
+                    className={[
+                      "flex size-7 shrink-0 items-center justify-center rounded-lg",
+                      active
+                        ? "bg-light-primary text-light-on-primary"
+                        : "bg-light-surface-container-low text-light-on-surface-variant",
+                    ].join(" ")}
+                  >
+                    <Icon className="size-4" name={option.icon} />
+                  </span>
+                  <span className="min-w-0 flex-1">
                     <span className="block text-xs font-semibold">{option.label}</span>
                     <span className="block text-[10px] opacity-70">{option.detail}</span>
                   </span>
+                  {active ? <Icon className="size-3.5 shrink-0" name="check" /> : null}
                 </button>
               );
             })}

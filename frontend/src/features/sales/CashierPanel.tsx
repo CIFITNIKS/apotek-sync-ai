@@ -17,11 +17,15 @@ import { DATA_UPDATED_EVENT } from "../../hooks/useRealtimeUpdates";
 export default function CashierPanel({
   token,
   view,
+  receipt,
+  onReceiptChange,
   onReceiptReady,
   onNewSale,
 }: {
   token: string;
   view: "pos" | "struk";
+  receipt: SaleReceipt | null;
+  onReceiptChange: (receipt: SaleReceipt | null) => void;
   onReceiptReady?: () => void;
   onNewSale?: () => void;
 }) {
@@ -35,7 +39,6 @@ export default function CashierPanel({
   const [cart, setCart] = useState<SaleCartItem[]>([]);
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>("tunai");
   const [preview, setPreview] = useState<ValidatedCart | null>(null);
-  const [receipt, setReceipt] = useState<SaleReceipt | null>(null);
   const [error, setError] = useState("");
   const [catalogError, setCatalogError] = useState("");
   const [success, setSuccess] = useState("");
@@ -116,7 +119,6 @@ export default function CashierPanel({
 
   function invalidatePreview() {
     setPreview(null);
-    setReceipt(null);
     setSuccess("");
     idempotencyKeyRef.current = null;
   }
@@ -194,7 +196,7 @@ export default function CashierPanel({
         cart,
         paymentMethod,
       );
-      setReceipt({
+      onReceiptChange({
         ...createdReceipt,
         paymentMethod: createdReceipt.paymentMethod ?? paymentMethod,
       });
@@ -214,7 +216,7 @@ export default function CashierPanel({
   function startNewSale() {
     setCart([]);
     setPreview(null);
-    setReceipt(null);
+    onReceiptChange(null);
     setPaymentMethod("tunai");
     setError("");
     setSuccess("");

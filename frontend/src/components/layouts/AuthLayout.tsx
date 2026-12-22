@@ -3,16 +3,20 @@ import { Icon } from "../atoms/Icon";
 
 export function AuthLayout({ children }: { children: ReactNode }) {
   return (
-    <main className="flex min-h-screen items-center justify-center bg-light-background px-4 py-6 sm:px-6 lg:px-8">
-      <div className="grid w-full max-w-5xl overflow-hidden rounded-[30px] border border-light-outline-variant/50 bg-light-surface-container-lowest shadow-[0_30px_80px_rgba(10,50,43,0.12)] lg:grid-cols-[1.05fr_0.95fr]">
-        <aside className="relative hidden flex-col justify-between overflow-hidden bg-light-primary p-10 text-light-on-primary lg:flex">
+    <main className="auth-shell flex min-h-screen items-center justify-center px-4 py-6 sm:px-6 lg:px-8">
+      <div className="auth-card grid w-full max-w-5xl overflow-hidden rounded-[30px] border border-light-outline-variant/50 bg-light-surface-container-lowest">
+        <aside className="auth-hero relative hidden flex-col justify-between overflow-hidden bg-light-primary p-10 text-light-on-primary lg:flex">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -right-24 -top-24 size-72 rounded-full border border-white/10"
+            className="auth-orb pointer-events-none absolute -right-24 -top-24 size-72 rounded-full border border-white/15 bg-white/[0.035] shadow-[inset_0_0_60px_rgba(255,255,255,0.08)]"
           />
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -bottom-28 -left-16 size-80 rounded-full bg-white/5"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute right-12 top-1/2 size-40 rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.16),transparent_68%)] blur-2xl"
           />
           <div className="relative">
             <div className="flex items-center gap-3">
@@ -50,7 +54,7 @@ export function AuthLayout({ children }: { children: ReactNode }) {
           </p>
         </aside>
         <section className="flex items-center justify-center px-5 py-10 sm:px-10 lg:px-12">
-          {children}
+          <div className="w-full max-w-sm">{children}</div>
         </section>
       </div>
     </main>

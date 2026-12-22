@@ -238,7 +238,7 @@ export default function OwnerDashboard({ token = "" }: { token?: string }) {
       initial={{ opacity: 0, y: 8 }}
       transition={{ duration: 0.28, ease: "easeOut" }}
     >
-      <div className="dashboard-toolbar panel no-print">
+      <div className="dashboard-toolbar panel hero-surface no-print">
         <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
           <div className="flex items-start gap-3">
             <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-light-secondary-container text-light-primary">
